@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+// Trigger route reload for admin dashboard modules
 import { getMyProfile } from "@/action/user/user.action";
 import { AppSidebar } from "@/components/modules/Dashboard/AppSideBar";
 import { SiteHeader } from "@/components/modules/Dashboard/site-header";

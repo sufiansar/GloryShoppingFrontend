@@ -27,7 +27,9 @@ import {
   Award,
   Home,
   MessageSquare,
+  Ticket,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -72,6 +74,7 @@ interface ProductDetailsPageProps {
   relatedProducts: Product[];
   variants?: Variant[];
   reviews?: ReviewItem[];
+  applicableCoupons?: any[];
 }
 
 export default function ProductDetailsPage({
@@ -79,6 +82,7 @@ export default function ProductDetailsPage({
   relatedProducts,
   variants = [],
   reviews = [],
+  applicableCoupons = [],
 }: ProductDetailsPageProps) {
   const router = useRouter();
 
@@ -415,6 +419,45 @@ export default function ProductDetailsPage({
                </div>
                <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Inclusive of taxes • Global Shipping available</p>
             </div>
+
+            {/* Applicable Coupon Offers */}
+            {applicableCoupons && applicableCoupons.length > 0 && (
+              <div className="bg-pink-50/70 border border-pink-100/80 rounded-2xl p-4 space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Ticket className="w-4 h-4 text-pink-600" />
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-700">
+                    Applicable Coupon Offers
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {applicableCoupons.map((c) => (
+                    <div
+                      key={c.id}
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-pink-200/80 text-xs shadow-xs"
+                    >
+                      <span className="font-bold text-slate-900 tracking-wide font-mono">
+                        {c.code}
+                      </span>
+                      <span className="text-pink-600 font-bold text-[11px]">
+                        {c.discountType === "PERCENTAGE"
+                          ? `${c.discountValue}% OFF`
+                          : `৳${c.discountValue} OFF`}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(c.code);
+                          toast.success(`Copied coupon code ${c.code}!`);
+                        }}
+                        className="ml-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-pink-100/70 hover:bg-pink-200 text-pink-700 transition-colors cursor-pointer"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Variants Selector */}
             {productVariants.length > 0 && (

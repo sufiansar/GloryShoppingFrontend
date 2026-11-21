@@ -24,6 +24,7 @@ export interface CheckoutInput {
   variantId?: string;
   quantity?: number;
   delivery: DeliveryInput;
+  couponCode?: string;
 }
 
 export interface OrderItem {
@@ -61,6 +62,9 @@ export interface Order {
   delivery?: Delivery;
   productTotal?: number;
   deliveryCharge?: number;
+  couponId?: string;
+  couponCode?: string;
+  discountAmount?: number;
   createdAt: string;
   updatedAt: string;
 }

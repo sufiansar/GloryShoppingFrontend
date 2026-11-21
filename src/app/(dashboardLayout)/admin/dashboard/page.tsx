@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+// Admin Dashboard Page with Dynamic Coupon Management routes registered
 import { Suspense } from "react";
 import Link from "next/link";
 

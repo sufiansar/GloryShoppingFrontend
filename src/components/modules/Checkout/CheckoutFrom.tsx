@@ -53,6 +53,9 @@ import {
   CheckCircle,
   Clock,
   ArrowLeft,
+  Ticket,
+  Tag,
+  X,
 } from "lucide-react";
 import {
   CheckoutInput,
@@ -61,6 +64,7 @@ import {
 } from "@/types/checkout.interface";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { validateCouponAction } from "@/action/coupon/coupon.action";
 
 // Delivery charge constants (Fallbacks)
 const DEFAULT_DELIVERY_CHARGES = {
@@ -120,6 +124,56 @@ export function CheckoutForm({
   );
   const [directQuantity, setDirectQuantity] = useState(initialDirectQuantity);
   const [shippingConfigs, setShippingConfigs] = useState<any[]>([]);
+  const [couponInput, setCouponInput] = useState("");
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+
+  const handleApplyCoupon = async () => {
+    if (!couponInput.trim()) {
+      toast.error("Please enter a coupon code");
+      return;
+    }
+
+    setIsApplyingCoupon(true);
+    try {
+      const payload: any = { code: couponInput.trim() };
+
+      if (watchCheckoutType === "CART") {
+        if (cartItemIds && cartItemIds.length > 0) {
+          payload.cartItemIds = cartItemIds;
+        } else {
+          payload.items = cartItems.map((item) => ({
+            variantId: item.variantId,
+            quantity: item.quantity,
+          }));
+        }
+      } else if (watchCheckoutType === "DIRECT" && selectedVariant) {
+        payload.variantId = selectedVariant;
+        payload.quantity = directQuantity;
+      }
+
+      const res = await validateCouponAction(payload);
+
+      if (res.success && res.data) {
+        setAppliedCoupon(res.data);
+        toast.success(
+          `Coupon '${res.data.coupon.code}' applied! You saved ৳${res.data.discountAmount.toFixed(2)}`,
+        );
+      } else {
+        toast.error(res.message || "Invalid coupon code");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to validate coupon");
+    } finally {
+      setIsApplyingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    toast.info("Coupon removed");
+  };
 
   // Fetch shipping configurations & track begin_checkout
   useEffect(() => {
@@ -177,29 +231,30 @@ export function CheckoutForm({
 
   // Calculate totals based on checkout type
   const calculateTotals = () => {
+    let productTotal = 0;
     if (watchCheckoutType === "CART") {
-      const productTotal = cartItems.reduce(
+      productTotal = cartItems.reduce(
         (sum, item) => sum + (item.price || 0) * item.quantity,
         0,
       );
-      return {
-        productTotal,
-        deliveryCharge,
-        grandTotal: productTotal + deliveryCharge,
-      };
     } else {
       // Direct checkout
       const variant = availableVariants.find((v) => v.id === selectedVariant);
-      const productTotal = variant ? variant.price * directQuantity : 0;
-      return {
-        productTotal,
-        deliveryCharge,
-        grandTotal: productTotal + deliveryCharge,
-      };
+      productTotal = variant ? variant.price * directQuantity : 0;
     }
+
+    const discount = appliedCoupon?.discountAmount || 0;
+    const finalGrandTotal = Math.max(0, productTotal - discount) + deliveryCharge;
+
+    return {
+      productTotal,
+      deliveryCharge,
+      discountAmount: discount,
+      grandTotal: finalGrandTotal,
+    };
   };
 
-  const { productTotal, grandTotal } = calculateTotals();
+  const { productTotal, grandTotal, discountAmount } = calculateTotals();
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     // Validate based on checkout type
@@ -238,6 +293,9 @@ export function CheckoutForm({
       const checkoutInput: CheckoutInput = {
         type: watchCheckoutType,
         delivery: deliveryData,
+        ...(appliedCoupon?.coupon?.code && {
+          couponCode: appliedCoupon.coupon.code,
+        }),
       };
 
       if (watchCheckoutType === "CART" && cartItemIds) {
@@ -856,12 +914,89 @@ export function CheckoutForm({
 
                   <div className="py-2 border-t border-dashed border-slate-200" />
 
+                  {/* Coupon Code Section */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Ticket className="w-4 h-4 text-slate-400" />
+                      <span className="text-xs font-black uppercase tracking-wider text-slate-700">
+                        Have a Coupon?
+                      </span>
+                    </div>
+
+                    {appliedCoupon ? (
+                      <div className="flex items-center justify-between p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-2xl">
+                        <div className="flex items-center gap-2.5">
+                          <Tag className="w-4 h-4 text-emerald-600" />
+                          <div>
+                            <span className="font-bold text-xs text-emerald-800 tracking-wide">
+                              {appliedCoupon.coupon.code}
+                            </span>
+                            <span className="ml-2 text-[11px] font-semibold text-emerald-600">
+                              (-৳{appliedCoupon.discountAmount.toFixed(2)})
+                            </span>
+                          </div>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={handleRemoveCoupon}
+                          className="h-7 w-7 p-0 text-slate-400 hover:text-red-500 hover:bg-white rounded-full cursor-pointer"
+                          title="Remove coupon"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <div className="flex gap-2">
+                        <Input
+                          placeholder="Enter coupon code"
+                          value={couponInput}
+                          onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                          className="uppercase text-xs font-semibold h-10 rounded-xl"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              handleApplyCoupon();
+                            }
+                          }}
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={handleApplyCoupon}
+                          disabled={isApplyingCoupon || !couponInput.trim()}
+                          className="h-10 px-4 text-xs font-bold shrink-0 rounded-xl hover:bg-slate-50 cursor-pointer"
+                        >
+                          {isApplyingCoupon ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            "Apply"
+                          )}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="py-2 border-t border-dashed border-slate-200" />
+
                   {/* Pricing Breakdown */}
                   <div className="space-y-4">
                     <div className="flex justify-between items-center text-sm font-bold text-slate-500 uppercase tracking-widest">
                       <span>Subtotal</span>
                       <span className="text-slate-900 font-black">৳{productTotal.toFixed(2)}</span>
                     </div>
+
+                    {discountAmount > 0 && (
+                      <div className="flex justify-between items-center text-emerald-600 font-bold text-sm">
+                        <div className="flex items-center gap-1.5">
+                          <Tag className="w-3.5 h-3.5" />
+                          <span>Coupon Discount</span>
+                        </div>
+                        <span>-৳{discountAmount.toFixed(2)}</span>
+                      </div>
+                    )}
+
                     <div className="flex justify-between items-center">
                       <div className="flex flex-col">
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">Shipping</span>

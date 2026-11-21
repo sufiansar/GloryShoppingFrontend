@@ -16,6 +16,10 @@ import {
   Home,
   Heart,
   Shield,
+  Ticket,
+  Tag,
+  X,
+  Loader2,
 } from "lucide-react";
 import { useCart } from "@/providers/CartProvider";
 import {
@@ -23,6 +27,12 @@ import {
   updateCartItem,
   removeCartItem,
 } from "@/action/addToCart/addToCart.action";
+import {
+  applyCouponToCartAction,
+  removeCouponFromCartAction,
+} from "@/action/coupon/coupon.action";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 interface CartItem {
   id: string;
@@ -40,6 +50,9 @@ export default function CartPage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const [couponInput, setCouponInput] = useState("");
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const { refreshCartCount } = useCart();
 
   const baseColor = "oklch(52.801% 0.15987 344.323)";
@@ -105,6 +118,9 @@ export default function CartPage() {
 
       console.log("[CartPage] Normalized items:", normalizedItems);
       setCartItems(normalizedItems);
+      if (result?.data?.appliedCoupon || result?.appliedCoupon) {
+        setAppliedCoupon(result?.data?.appliedCoupon || result?.appliedCoupon);
+      }
       setError(null);
     } catch (err) {
       console.error("Error fetching cart:", err);
@@ -184,12 +200,47 @@ export default function CartPage() {
     }
   };
 
+  const handleApplyCoupon = async () => {
+    if (!couponInput.trim()) {
+      toast.error("Please enter a coupon code");
+      return;
+    }
+    setIsApplyingCoupon(true);
+    try {
+      const res = await applyCouponToCartAction(couponInput.trim());
+      if (res.success && res.data) {
+        setAppliedCoupon(res.data);
+        toast.success(
+          `Coupon '${res.data.coupon.code}' applied! You saved ৳${res.data.discountAmount.toFixed(2)}`,
+        );
+      } else {
+        toast.error(res.message || "Invalid coupon code");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to apply coupon");
+    } finally {
+      setIsApplyingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = async () => {
+    try {
+      await removeCouponFromCartAction();
+      setAppliedCoupon(null);
+      setCouponInput("");
+      toast.info("Coupon removed");
+    } catch {
+      setAppliedCoupon(null);
+    }
+  };
+
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
 
-  const total = subtotal;
+  const discountAmount = appliedCoupon?.discountAmount || 0;
+  const total = Math.max(0, subtotal - discountAmount);
 
   if (isLoading) {
     return (
@@ -492,6 +543,73 @@ export default function CartPage() {
                       <span>Bag total</span>
                       <span className="text-slate-800">৳{subtotal.toFixed(2)}</span>
                     </div>
+
+                    {discountAmount > 0 && (
+                      <div className="flex justify-between items-center text-emerald-600 font-bold">
+                        <div className="flex items-center gap-1.5">
+                          <Tag className="w-4 h-4" />
+                          <span>Coupon Discount</span>
+                        </div>
+                        <span>-৳{discountAmount.toFixed(2)}</span>
+                      </div>
+                    )}
+
+                    {/* Coupon Input Area */}
+                    <div className="pt-2">
+                      {appliedCoupon ? (
+                        <div className="flex items-center justify-between p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-2xl">
+                          <div className="flex items-center gap-2">
+                            <Tag className="w-4 h-4 text-emerald-600" />
+                            <div>
+                              <span className="font-bold text-xs text-emerald-800 tracking-wide">
+                                {appliedCoupon?.coupon?.code || appliedCoupon?.code}
+                              </span>
+                              <span className="ml-2 text-[11px] font-semibold text-emerald-600">
+                                (-৳{discountAmount.toFixed(2)})
+                              </span>
+                            </div>
+                          </div>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={handleRemoveCoupon}
+                            className="h-7 w-7 p-0 text-slate-400 hover:text-red-500 hover:bg-white rounded-full cursor-pointer"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Coupon code"
+                            value={couponInput}
+                            onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                            className="uppercase text-xs font-semibold h-11 rounded-2xl"
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleApplyCoupon();
+                              }
+                            }}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={handleApplyCoupon}
+                            disabled={isApplyingCoupon || !couponInput.trim()}
+                            className="h-11 px-4 text-xs font-bold shrink-0 rounded-2xl hover:bg-slate-50 cursor-pointer"
+                          >
+                            {isApplyingCoupon ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              "Apply"
+                            )}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+
                     <div className="pt-6 border-t border-slate-100 flex justify-between items-end">
                       <div className="space-y-1">
                         <span className="text-sm font-bold text-slate-400 uppercase tracking-[0.1em]">Final amount</span>

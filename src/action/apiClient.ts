@@ -21,6 +21,7 @@ export const makeApiCall = async <T>(
     endpoint.startsWith("/cart") ||
     endpoint.startsWith("/order") ||
     endpoint.startsWith("/checkout") ||
+    endpoint.startsWith("/coupon") ||
     endpoint.startsWith("/user") ||
     endpoint.startsWith("/profile") ||
     endpoint.startsWith("/chat") ||

@@ -126,6 +126,12 @@ export const superAdminNavItems: NavSection[] = [
         icon: "ShoppingCart",
         roles: ["SUPER_ADMIN"],
       },
+      {
+        title: "Coupon Management",
+        href: "/admin/dashboard/coupons",
+        icon: "Ticket",
+        roles: ["SUPER_ADMIN", "ADMIN"],
+      },
     ],
   },
 ];

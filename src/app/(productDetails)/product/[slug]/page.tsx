@@ -4,6 +4,7 @@ import {
   getProductBySlug,
 } from "@/action/product/product.action";
 import { getReviewsByProduct } from "@/action/review/review.action";
+import { getApplicableCouponsAction } from "@/action/coupon/coupon.action";
 import ProductDetailsPage from "@/components/modules/PublicProduct/ProductDetailsPage";
 import { notFound } from "next/navigation";
 
@@ -95,6 +96,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const reviews = (await getReviewsByProduct(product.id)) || [];
+  const couponsResult = await getApplicableCouponsAction(product.id);
+  const applicableCoupons = couponsResult?.data || [];
 
   // Fetch related products from same category
   let relatedProducts = [];
@@ -217,6 +220,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         product={product}
         relatedProducts={relatedProducts}
         reviews={Array.isArray(reviews) ? reviews : []}
+        applicableCoupons={applicableCoupons}
       />
     </>
   );
