@@ -90,6 +90,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://gloryshoppingbd.com",
   },
+  verification: {
+    google: "1LOo4EP0TJAaEu3Cs1zPReVemcAesBoYu2gFiL4ezDM",
+  },
 };
 
 export default function RootLayout({
