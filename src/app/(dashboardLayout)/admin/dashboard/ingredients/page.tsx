@@ -4,14 +4,14 @@ import IngredientTable from"@/components/modules/Ingredients/IngredientTable";
 import React from"react";
 
 interface PageProps {
- searchParams: {
+ searchParams: Promise<{
  page?: string;
  search?: string;
- };
+ }>;
 }
 
 export default async function IngredientsPage({ searchParams }: PageProps) {
- const { page ="1", search =""} = searchParams;
+ const { page ="1", search =""} = await searchParams;
  const query = new URLSearchParams({
  page,
  limit:"10",

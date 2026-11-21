@@ -374,7 +374,8 @@ export const navItems: NavItem[] = [
       { title: "Accessories Special", href: "/categorys/accessories-special" },
       { title: "Super Special", href: "/categorys/super-special" },
       { title: "Combo Special", href: "/categorys/combo-special" },
-
+      { title: "Summer Special", href: "/categorys/summer-special" },
+      { title: "Winter Special", href: "/categorys/winter-special" },
     ],
   },
   {

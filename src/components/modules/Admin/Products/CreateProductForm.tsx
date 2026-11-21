@@ -41,6 +41,7 @@ export default function CreateProductForm() {
  isActive: true,
  brandId:"",
  categoryId:"",
+ secondaryCategoryId:"",
  thumbleImage:"",
  variants: [] as any[],
  skinTypes: [] as string[],
@@ -122,6 +123,7 @@ export default function CreateProductForm() {
  isActive: formData.isActive,
  brandId: formData.brandId,
  categoryId: formData.categoryId,
+ secondaryCategoryId: formData.secondaryCategoryId || undefined,
  thumbleImage: formData.thumbleImage,
  variants: formData.variants.map((v) => ({
  ...v,
@@ -152,73 +154,86 @@ export default function CreateProductForm() {
  };
 
  return (
- <div className="w-full max-w-5xl mx-auto pb-32">
- <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-6 md:p-10 lg:p-14 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 dark:border-slate-800">
- <Stepper currentStep={currentStep} steps={steps} />
+  <div className="w-full space-y-6 pb-20">
+    <Stepper
+      currentStep={currentStep}
+      steps={steps}
+      onStepClick={(stepId) => {
+        if (stepId < currentStep) {
+          setCurrentStep(stepId);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }}
+    />
 
- <div className="mt-12">
- {currentStep === 1 && (
- <BasicInfoStep
- formData={formData}
- setFormData={setFormData}
- handleChange={handleChange}
- handleSwitchChange={handleSwitchChange}
- />
- )}
- {currentStep === 2 && <BrandCategoryStep formData={formData} handleChange={handleChange} setFormData={setFormData} />}
- {currentStep === 3 && <VariantsStep formData={formData} setFormData={setFormData} />}
- {currentStep === 4 && <SkinTypesStep formData={formData} setFormData={setFormData} />}
- {currentStep === 5 && <SkinConcernsStep formData={formData} setFormData={setFormData} />}
- {currentStep === 6 && <IngredientsStep formData={formData} setFormData={setFormData} />}
- {currentStep === 7 && <ReviewStep formData={formData} />}
- </div>
+    <div>
+      {currentStep === 1 && (
+        <BasicInfoStep
+          formData={formData}
+          setFormData={setFormData}
+          handleChange={handleChange}
+          handleSwitchChange={handleSwitchChange}
+        />
+      )}
+      {currentStep === 2 && <BrandCategoryStep formData={formData} handleChange={handleChange} setFormData={setFormData} />}
+      {currentStep === 3 && <VariantsStep formData={formData} setFormData={setFormData} />}
+      {currentStep === 4 && <SkinTypesStep formData={formData} setFormData={setFormData} />}
+      {currentStep === 5 && <SkinConcernsStep formData={formData} setFormData={setFormData} />}
+      {currentStep === 6 && <IngredientsStep formData={formData} setFormData={setFormData} />}
+      {currentStep === 7 && <ReviewStep formData={formData} />}
+    </div>
 
- {/* Global Action Bar */}
- <div className="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-6">
- {currentStep > 1 ? (
- <Button
- type="button"
- variant="outline"
- onClick={handlePrev}
- disabled={isSubmitting}
- className="rounded-2xl h-14 px-8 border-slate-200 dark:border-slate-700 font-medium text-sm"
- >
- <ArrowLeft className="h-4 w-4 mr-2"/>
- Back
- </Button>
- ) : (
- <Button
- type="button"
- variant="ghost"
- onClick={() => router.back()}
- disabled={isSubmitting}
- className="rounded-2xl h-14 px-8 text-sm font-medium text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700"
- >
- Cancel
- </Button>
- )}
+    {/* Normalized Bottom Action Bar */}
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex items-center justify-between gap-4">
+      {currentStep > 1 ? (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={handlePrev}
+          disabled={isSubmitting}
+          className="rounded-xl h-12 min-w-[150px] px-6 border-gray-200 dark:border-slate-700 font-semibold text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-800 cursor-pointer shrink-0 whitespace-nowrap"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Step {currentStep - 1}
+        </Button>
+      ) : (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => router.back()}
+          disabled={isSubmitting}
+          className="rounded-xl h-12 min-w-[120px] px-6 border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white cursor-pointer shrink-0 whitespace-nowrap"
+        >
+          Cancel
+        </Button>
+      )}
 
- {currentStep < 7 ? (
- <Button
- type="button"
- onClick={handleNext}
- className="rounded-2xl h-14 px-10 bg-primary-custom text-white font-medium text-sm shadow-xl shadow-primary-custom/20 hover:shadow-primary-custom/40 transition-all hover:scale-[1.02] active:scale-[0.98] border-none"
- >
- Continue
- <ArrowRight className="h-4 w-4 ml-2"/>
- </Button>
- ) : (
- <Button
- type="button"
- onClick={handleSubmit}
- disabled={isSubmitting}
- className="rounded-2xl h-14 px-10 bg-primary-custom text-white font-medium text-sm shadow-xl shadow-primary-custom/20 hover:shadow-primary-custom/40 transition-all active:scale-[0.98] disabled:opacity-50 border-none"
- >
- {isSubmitting ?"Creating...":"Confirm & Create"}
- </Button>
- )}
- </div>
- </div>
- </div>
+      <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-gray-500">
+        <span>Step {currentStep} of {steps.length}:</span>
+        <span className="text-[#ca428b] font-bold">{steps[currentStep - 1]?.title}</span>
+      </div>
+
+      {currentStep < 7 ? (
+        <Button
+          type="button"
+          onClick={handleNext}
+          className="rounded-xl h-12 min-w-[190px] px-8 bg-[#ca428b] hover:bg-[#b03577] text-white font-semibold text-sm shadow-md shadow-[#ca428b]/20 transition-all cursor-pointer shrink-0 whitespace-nowrap flex items-center justify-center gap-2"
+        >
+          Next: {steps[currentStep]?.title}
+          <ArrowRight className="h-4 w-4 ml-2" />
+        </Button>
+      ) : (
+        <Button
+          type="button"
+          onClick={handleSubmit}
+          disabled={isSubmitting}
+          className="rounded-xl h-12 min-w-[220px] px-9 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-50 cursor-pointer shrink-0 whitespace-nowrap flex items-center justify-center gap-2"
+        >
+          <CheckCircle2 className="h-5 w-5 mr-1" />
+          {isSubmitting ? "Publishing..." : "Publish Product"}
+        </Button>
+      )}
+    </div>
+  </div>
  );
 }

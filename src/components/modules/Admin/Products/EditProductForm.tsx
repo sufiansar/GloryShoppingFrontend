@@ -53,8 +53,12 @@ export default function EditProductForm({ product }: EditProductFormProps) {
  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
  null,
  );
+ const [selectedSecondaryCategory, setSelectedSecondaryCategory] = useState<Category | null>(
+ null,
+ );
  const [brandDialogOpen, setBrandDialogOpen] = useState(false);
  const [categoryDialogOpen, setCategoryDialogOpen] = useState(false);
+ const [secondaryCategoryDialogOpen, setSecondaryCategoryDialogOpen] = useState(false);
 
  // Form states
  const [formData, setFormData] = useState({
@@ -106,6 +110,18 @@ export default function EditProductForm({ product }: EditProductFormProps) {
  name: product.categoryName,
  });
  }
+
+ if (product.secondaryCategory) {
+ setSelectedSecondaryCategory({
+ id: product.secondaryCategory.id || product.secondaryCategoryId || "",
+ name: product.secondaryCategory.name,
+ });
+ } else if (product.secondaryCategoryId) {
+ setSelectedSecondaryCategory({
+ id: product.secondaryCategoryId,
+ name: "Secondary Category",
+ });
+ }
  }, [product]);
 
  const handleSubmit = async (e: React.FormEvent) => {
@@ -139,6 +155,11 @@ export default function EditProductForm({ product }: EditProductFormProps) {
  }
  if (selectedCategory?.id) {
  formDataObj.append("categoryId", selectedCategory.id);
+ }
+ if (selectedSecondaryCategory?.id) {
+ formDataObj.append("secondaryCategoryId", selectedSecondaryCategory.id);
+ } else {
+ formDataObj.append("secondaryCategoryId", "");
  }
 
  // Handle image
@@ -382,6 +403,68 @@ export default function EditProductForm({ product }: EditProductFormProps) {
  <div className="flex flex-col items-center gap-2">
  <Plus className="h-5 w-5 text-slate-400 group-hover:text-primary-custom transition-colors"/>
  <span className="text-sm font-medium text-slate-500">Select Category</span>
+ </div>
+ </Button>
+ )}
+ </div>
+
+ {/* Secondary Category Selection (Optional) */}
+ <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-6 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-5">
+ <div className="flex items-center justify-between">
+ <div className="flex items-center gap-2">
+ <Folder className="h-4 w-4 text-[#ca428b]"/>
+ <Label className="text-sm font-medium text-slate-400">
+ Secondary Category <span className="text-xs font-normal text-muted-foreground">(Optional)</span>
+ </Label>
+ </div>
+ {selectedSecondaryCategory && (
+ <div className="flex items-center gap-1">
+ <Button
+ type="button"
+ variant="ghost"
+ size="sm"
+ onClick={() => setSelectedSecondaryCategory(null)}
+ className="rounded-xl h-8 text-[9px] font-medium text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
+ >
+ Remove
+ </Button>
+ <Button
+ type="button"
+ variant="ghost"
+ size="sm"
+ onClick={() => setSecondaryCategoryDialogOpen(true)}
+ className="rounded-xl h-8 text-[9px] font-medium text-primary-custom hover:bg-primary-custom/10"
+ >
+ Change
+ </Button>
+ </div>
+ )}
+ </div>
+
+ {selectedSecondaryCategory ? (
+ <div className="relative group transition-all duration-500 overflow-hidden bg-white/60 dark:bg-slate-800/40 border border-primary-custom/20 rounded-2xl p-4 shadow-sm">
+ <div className="flex items-center gap-4 relative z-10">
+ <div className="h-12 w-12 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center border border-white">
+ <Folder className="h-6 w-6 text-[#ca428b]"/>
+ </div>
+ <div className="flex-1 truncate">
+ <h3 className="font-medium text-slate-900 dark:text-white truncate">{selectedSecondaryCategory.name}</h3>
+ <p className="text-xs font-bold text-slate-400 truncate">
+ Secondary Category
+ </p>
+ </div>
+ </div>
+ </div>
+ ) : (
+ <Button
+ type="button"
+ variant="outline"
+ className="w-full h-24 border-dashed border-2 border-primary/40 dark:border-primary/40 bg-white/20 dark:bg-slate-800/10 rounded-2xl hover:border-primary-custom hover:bg-white/40 transition-all group"
+ onClick={() => setSecondaryCategoryDialogOpen(true)}
+ >
+ <div className="flex flex-col items-center gap-2">
+ <Plus className="h-5 w-5 text-slate-400 group-hover:text-primary-custom transition-colors"/>
+ <span className="text-sm font-medium text-slate-500">Select Secondary Category (Optional)</span>
  </div>
  </Button>
  )}
@@ -663,6 +746,12 @@ export default function EditProductForm({ product }: EditProductFormProps) {
  open={categoryDialogOpen}
  onOpenChange={setCategoryDialogOpen}
  onSelect={setSelectedCategory}
+ />
+
+ <CategorySelectionDialog
+ open={secondaryCategoryDialogOpen}
+ onOpenChange={setSecondaryCategoryDialogOpen}
+ onSelect={setSelectedSecondaryCategory}
  />
  </>
  );

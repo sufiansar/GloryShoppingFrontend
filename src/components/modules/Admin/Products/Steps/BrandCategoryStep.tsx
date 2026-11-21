@@ -26,6 +26,7 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  // Popover states
  const [openBrand, setOpenBrand] = useState(false);
  const [openCategory, setOpenCategory] = useState(false);
+ const [openSecondaryCategory, setOpenSecondaryCategory] = useState(false);
 
  // Dialog states
  const [showBrandForm, setShowBrandForm] = useState(false);
@@ -52,8 +53,14 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  fetchAllCategories("limit=100")
  ]);
  
- if (brandsRes?.data) setBrands(brandsRes.data);
- if (categoriesRes?.data) setCategories(categoriesRes.data);
+ if (brandsRes?.data) {
+   const bList = Array.isArray(brandsRes.data.data) ? brandsRes.data.data : Array.isArray(brandsRes.data) ? brandsRes.data : [];
+   setBrands(bList);
+ }
+ if (categoriesRes?.data) {
+   const cList = Array.isArray(categoriesRes.data.data) ? categoriesRes.data.data : Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
+   setCategories(cList);
+ }
  } catch (error) {
  console.error("Failed to fetch brands or categories", error);
  } finally {
@@ -114,7 +121,7 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
 
  const res = await createCategoriesAction(payload);
  if (res?.data?.id || res?.success) {
- const newItem = res.data || res;
+ const newItem = res.data?.id ? res.data : (res.data || res);
  toast.success("Category created successfully!");
  setCategories((prev) => [newItem, ...prev]);
  setFormData?.({ ...formData, categoryId: newItem.id });
@@ -122,26 +129,26 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  setNewCategoryName("");
  setNewCategoryDesc("");
  } else {
- toast.error("Failed to create category");
+ toast.error(res?.message || "Failed to create category");
  }
- } catch (error) {
+ } catch (error: any) {
  console.error(error);
- toast.error("Failed to create category");
+ toast.error(error?.message || "Failed to create category");
  } finally {
  setIsCreatingCategory(false);
  }
  };
 
  return (
- <div className="space-y-8 animate-in fade-in duration-500">
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-6">
- <div className="flex items-center gap-3 mb-6">
- <div className="h-10 w-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center border border-indigo-500/20">
- <Tags className="h-5 w-5 text-indigo-500"/>
+ <div className="space-y-6 animate-in fade-in duration-300">
+ <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-6">
+ <div className="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-slate-800">
+ <div className="h-10 w-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-[#ca428b] flex items-center justify-center border border-pink-100 dark:border-pink-900/40 shrink-0">
+ <Tags className="h-5 w-5" />
  </div>
  <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Brand & Category</h2>
- <p className="text-sm font-medium text-slate-400 -mt-1">Select organization details</p>
+ <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Brand & Category</h2>
+ <p className="text-xs text-gray-500 dark:text-gray-400">Select the manufacturer brand and product categories</p>
  </div>
  </div>
 
@@ -151,10 +158,10 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
  
  {/* BRAND SELECTION */}
- <div className="space-y-2 flex flex-col">
- <Label className="text-sm font-medium text-slate-400 flex items-center gap-2 ml-1">
- <Building2 className="h-4 w-4 text-primary-custom"/>
- Brand *
+ <div className="space-y-1.5 flex flex-col">
+ <Label className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+ <Building2 className="h-3.5 w-3.5 text-[#ca428b]"/>
+ Brand <span className="text-rose-500">*</span>
  </Label>
  <Popover open={openBrand} onOpenChange={setOpenBrand}>
  <PopoverTrigger asChild>
@@ -162,7 +169,7 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  variant="outline"
  role="combobox"
  aria-expanded={openBrand}
- className="w-full h-14 px-4 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold border border-slate-200 dark:border-slate-700 justify-between"
+ className="w-full h-11 px-4 bg-white dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700 justify-between text-sm font-normal text-gray-800 dark:text-gray-200 cursor-pointer"
  >
  {formData.brandId
  ? brands.find((b) => b.id === formData.brandId)?.name ||"Selected Brand"
@@ -236,10 +243,10 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  </div>
 
  {/* CATEGORY SELECTION */}
- <div className="space-y-2 flex flex-col">
- <Label className="text-sm font-medium text-slate-400 flex items-center gap-2 ml-1">
- <Folder className="h-4 w-4 text-primary-custom"/>
- Category *
+ <div className="space-y-1.5 flex flex-col">
+ <Label className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+ <Folder className="h-3.5 w-3.5 text-[#ca428b]"/>
+ Primary Category <span className="text-rose-500">*</span>
  </Label>
  <Popover open={openCategory} onOpenChange={setOpenCategory}>
  <PopoverTrigger asChild>
@@ -247,11 +254,11 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  variant="outline"
  role="combobox"
  aria-expanded={openCategory}
- className="w-full h-14 px-4 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold border border-slate-200 dark:border-slate-700 justify-between"
+ className="w-full h-11 px-4 bg-white dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700 justify-between text-sm font-normal text-gray-800 dark:text-gray-200 cursor-pointer"
  >
  {formData.categoryId
  ? categories.find((c) => c.id === formData.categoryId)?.name ||"Selected Category"
- :"Search category..."}
+ :"Select a category..."}
  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50"/>
  </Button>
  </PopoverTrigger>
@@ -318,6 +325,76 @@ export default function BrandCategoryStep({ formData, handleChange, setFormData 
  </div>
  </DialogContent>
  </Dialog>
+ </div>
+
+ {/* SECONDARY CATEGORY SELECTION (OPTIONAL) */}
+ <div className="space-y-1.5 flex flex-col md:col-span-2 pt-4 border-t border-gray-100 dark:border-slate-800">
+ <div className="flex items-center justify-between">
+ <Label className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+ <Folder className="h-3.5 w-3.5 text-[#ca428b]"/>
+ Secondary Category <span className="text-xs text-[#ca428b] font-medium lowercase">(Special Category Only)</span>
+ </Label>
+ {formData.secondaryCategoryId && (
+ <Button
+ type="button"
+ variant="ghost"
+ size="sm"
+ onClick={() => setFormData?.({ ...formData, secondaryCategoryId: "" })}
+ className="h-7 px-2 text-xs text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+ >
+ Remove Secondary Category
+ </Button>
+ )}
+ </div>
+ <Popover open={openSecondaryCategory} onOpenChange={setOpenSecondaryCategory}>
+ <PopoverTrigger asChild>
+ <Button
+ variant="outline"
+ role="combobox"
+ aria-expanded={openSecondaryCategory}
+ className="w-full h-11 px-4 bg-white dark:bg-slate-800/60 rounded-xl border border-gray-200 dark:border-slate-700 justify-between text-sm font-normal text-gray-800 dark:text-gray-200 cursor-pointer"
+ >
+ {formData.secondaryCategoryId
+ ? categories.find((c) => c.id === formData.secondaryCategoryId)?.name || "Selected Secondary Category"
+ : "Select special category (optional)..."}
+ <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50"/>
+ </Button>
+ </PopoverTrigger>
+ <PopoverContent className="w-[300px] p-0" align="start">
+ <Command>
+ <CommandInput placeholder="Search special category..."/>
+ <CommandList>
+ <CommandEmpty>No category found.</CommandEmpty>
+ <CommandGroup>
+ {categories
+ .filter((c) => {
+   const isNotPrimary = c.id !== formData.categoryId;
+   const isSpecial = c.name.toLowerCase().includes("special") || (c.slug && c.slug.toLowerCase().includes("special"));
+   return isNotPrimary && isSpecial;
+ })
+ .map((c) => (
+ <CommandItem
+ key={c.id}
+ value={c.name}
+ onSelect={() => {
+ setFormData?.({ ...formData, secondaryCategoryId: c.id });
+ setOpenSecondaryCategory(false);
+ }}
+ >
+ <Check
+ className={cn(
+ "mr-2 h-4 w-4",
+ formData.secondaryCategoryId === c.id ? "opacity-100" : "opacity-0"
+ )}
+ />
+ {c.name}
+ </CommandItem>
+ ))}
+ </CommandGroup>
+ </CommandList>
+ </Command>
+ </PopoverContent>
+ </Popover>
  </div>
  
  </div>

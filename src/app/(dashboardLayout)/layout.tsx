@@ -48,8 +48,8 @@ export default async function AdminDashboard({
         <SidebarInset className="bg-slate-50 flex flex-col flex-1 overflow-y-auto scrollbar-premium h-screen">
           <SiteHeader userInfo={userInfo} />
           <div className="flex-1 bg-slate-50 shadow-none border-none outline-none ring-0">
-            <div className="mx-auto w-full max-w-7xl animate-in fade-in slide-in-from-bottom-4 duration-1000 shadow-none">
-              <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8 shadow-none">
+            <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-1000 shadow-none">
+              <div className="flex flex-col gap-6 p-4 md:p-6 shadow-none">
                 {children}
               </div>
             </div>

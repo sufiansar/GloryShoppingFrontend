@@ -4,8 +4,12 @@ import Link from "next/link";
 import { ArrowLeft, Home, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Change Password",
-  description: "Change your account password",
+  title: "Change Password | Glory Shopping BD",
+  description: "Change your account password securely.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function ChangePasswordPage() {

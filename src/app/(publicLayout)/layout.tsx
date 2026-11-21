@@ -10,7 +10,7 @@ export default async function PublicLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div>
+    <div className="relative min-h-screen">
       <SecondaryNavbar />
       <Navbar />
       <WhatsAppFloatEnhanced />

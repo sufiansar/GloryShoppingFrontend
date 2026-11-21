@@ -1,126 +1,123 @@
-import { Label } from"@/components/ui/label";
-import { Checkbox } from"@/components/ui/checkbox";
-import { Pill } from"lucide-react";
-import { useEffect, useState } from"react";
-import { getAllIngredients, createIngreadtAction } from"@/action/ingredian/ingrediant.action";
-import { Input } from"@/components/ui/input";
-import { Button } from"@/components/ui/button";
-import { Textarea } from"@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from"@/components/ui/dialog";
-import { toast } from"sonner";
+import { Label } from "@/components/ui/label";
+import { Pill, Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getAllIngredients, createIngreadtAction } from "@/action/ingredian/ingrediant.action";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 interface IngredientsStepProps {
- formData: any;
- setFormData: (data: any) => void;
+  formData: any;
+  setFormData: (data: any) => void;
 }
 
 export default function IngredientsStep({ formData, setFormData }: IngredientsStepProps) {
- const [ingredients, setIngredients] = useState<any[]>([]);
- const [loading, setLoading] = useState(true);
- const [showForm, setShowForm] = useState(false);
- const [isCreating, setIsCreating] = useState(false);
- const [newIngredient, setNewIngredient] = useState({
- name:"",
- description:"",
- benefits:"",
- sideEffects:"",
- usage:"",
- precautions:"",
- safetyLevel:"SAFE",
- });
+  const [ingredients, setIngredients] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [newIngredient, setNewIngredient] = useState({
+    name: "",
+    description: "",
+    benefits: "",
+    sideEffects: "",
+    usage: "",
+    precautions: "",
+    safetyLevel: "SAFE",
+  });
 
- useEffect(() => {
- const fetchIngredients = async () => {
- setLoading(true);
- try {
- const res = await getAllIngredients("limit=100");
- if (res?.data) {
- setIngredients(res.data);
- }
- } catch (error) {
- console.error("Failed to fetch ingredients", error);
- } finally {
- setLoading(false);
- }
- };
+  useEffect(() => {
+    const fetchIngredients = async () => {
+      setLoading(true);
+      try {
+        const res = await getAllIngredients("limit=100");
+        if (res?.data) {
+          setIngredients(res.data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch ingredients", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
- fetchIngredients();
- }, []);
+    fetchIngredients();
+  }, []);
 
- const handleCheckboxChange = (id: string) => {
- const currentList = formData.ingredients || [];
- const index = currentList.indexOf(id);
- 
- let newList = [...currentList];
- if (index === -1) {
- newList.push(id);
- } else {
- newList.splice(index, 1);
- }
+  const handleToggle = (id: string) => {
+    setFormData((prev: any) => {
+      const currentList = prev.ingredients || [];
+      const exists = currentList.includes(id);
+      const updated = exists
+        ? currentList.filter((item: string) => item !== id)
+        : [...currentList, id];
+      return { ...prev, ingredients: updated };
+    });
+  };
 
- setFormData({ ...formData, ingredients: newList });
- };
-
- const handleCreate = async () => {
- if (!newIngredient.name.trim()) {
- toast.error("Name is required");
- return;
- }
- try {
- setIsCreating(true);
- const payload = {
- ...newIngredient,
- name: newIngredient.name.trim(),
- isActive: true,
- };
- const res = await createIngreadtAction(payload);
- if (res?.data?.id || res?.success) {
- const newItem = res.data || res;
- toast.success("Ingredient created successfully!");
- setIngredients((prev) => [newItem, ...prev]);
- setNewIngredient({
- name:"",
- description:"",
- benefits:"",
- sideEffects:"",
- usage:"",
- precautions:"",
- safetyLevel:"SAFE",
- });
- setShowForm(false);
- // Automatically select the new ingredient
- handleCheckboxChange(newItem.id);
- } else {
- toast.error("Failed to create ingredient");
- }
- } catch (error) {
- console.error(error);
- toast.error("Failed to create ingredient");
- } finally {
- setIsCreating(false);
- }
- };
+  const handleCreate = async () => {
+    if (!newIngredient.name.trim()) {
+      toast.error("Name is required");
+      return;
+    }
+    try {
+      setIsCreating(true);
+      const payload = {
+        ...newIngredient,
+        name: newIngredient.name.trim(),
+        isActive: true,
+      };
+      const res = await createIngreadtAction(payload);
+      if (res?.data?.id || res?.success) {
+        const newItem = res.data || res;
+        toast.success("Ingredient created successfully!");
+        setIngredients((prev) => [newItem, ...prev]);
+        setNewIngredient({
+          name: "",
+          description: "",
+          benefits: "",
+          sideEffects: "",
+          usage: "",
+          precautions: "",
+          safetyLevel: "SAFE",
+        });
+        setShowForm(false);
+        // Automatically select the new ingredient
+        handleToggle(newItem.id);
+      } else {
+        toast.error("Failed to create ingredient");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to create ingredient");
+    } finally {
+      setIsCreating(false);
+    }
+  };
 
  return (
- <div className="space-y-8 animate-in fade-in duration-500">
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-6">
- <div className="flex items-center gap-3 mb-6">
- <div className="h-10 w-10 rounded-xl bg-teal-500/10 dark:bg-teal-500/20 flex items-center justify-center border border-teal-500/20">
- <Pill className="h-5 w-5 text-teal-500"/>
- </div>
- <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Active Ingredients</h2>
- <p className="text-sm font-medium text-slate-400 -mt-1">Select components</p>
- </div>
- </div>
+  <div className="space-y-6 animate-in fade-in duration-300">
+  <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-6">
+  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-gray-100 dark:border-slate-800">
+  <div className="flex items-center gap-3">
+  <div className="h-10 w-10 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 flex items-center justify-center border border-teal-100 dark:border-teal-900/40 shrink-0">
+  <Pill className="h-5 w-5"/>
+  </div>
+  <div>
+  <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Active Ingredients</h2>
+  <p className="text-xs text-gray-500 dark:text-gray-400">Select key active ingredients included in this formulation</p>
+  </div>
+  </div>
 
- <div className="mb-6">
- <Dialog open={showForm} onOpenChange={setShowForm}>
- <DialogTrigger asChild>
- <Button variant="outline"className="w-full sm:w-auto">
- + Add New Ingredient
- </Button>
- </DialogTrigger>
+  <Dialog open={showForm} onOpenChange={setShowForm}>
+  <DialogTrigger asChild>
+  <Button className="h-10 px-4 rounded-xl text-xs font-semibold bg-[#ca428b] hover:bg-[#b03577] text-white cursor-pointer">
+  + Add New Ingredient
+  </Button>
+  </DialogTrigger>
  <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
  <DialogHeader>
  <DialogTitle>Add New Ingredient</DialogTitle>
@@ -200,23 +197,47 @@ export default function IngredientsStep({ formData, setFormData }: IngredientsSt
  {loading ? (
  <div className="flex justify-center p-12"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-custom"/></div>
  ) : ingredients.length === 0 ? (
- <p className="text-sm text-slate-500 text-center py-12">No ingredients found.</p>
+ <p className="text-sm text-gray-400 text-center py-8">No ingredients found.</p>
  ) : (
- <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
- {ingredients.map((ingredient) => (
- <div key={ingredient.id} className="flex items-start space-x-3 p-4 rounded-2xl hover:bg-white/50 dark:hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700 bg-white/20 dark:bg-slate-900/20">
- <Checkbox 
- id={`ing-${ingredient.id}`} 
- checked={formData.ingredients?.includes(ingredient.id)}
- onCheckedChange={() => handleCheckboxChange(ingredient.id)}
- className="mt-1 data-[state=checked]:bg-teal-500 data-[state=checked]:border-teal-500"
- />
- <div className="grid gap-1.5 leading-none cursor-pointer flex-1"onClick={() => handleCheckboxChange(ingredient.id)}>
- <Label htmlFor={`ing-${ingredient.id}`} className="text-sm font-bold cursor-pointer">{ingredient.name}</Label>
- </div>
- </div>
- ))}
- </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+          {ingredients.map((ingredient) => {
+            const isSelected = (formData.ingredients || []).includes(ingredient.id);
+            return (
+              <button
+                key={ingredient.id}
+                type="button"
+                onClick={() => handleToggle(ingredient.id)}
+                className={cn(
+                  "flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer select-none",
+                  isSelected
+                    ? "bg-pink-50/70 dark:bg-pink-950/30 border-pink-300 dark:border-pink-800 shadow-xs"
+                    : "bg-gray-50/60 dark:bg-slate-800/40 border-gray-200/80 dark:border-slate-700/70 hover:bg-gray-100/60 dark:hover:bg-slate-800"
+                )}
+              >
+                <div
+                  className={cn(
+                    "w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0",
+                    isSelected
+                      ? "bg-[#ca428b] border-[#ca428b] text-white"
+                      : "border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800"
+                  )}
+                >
+                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                </div>
+                <span
+                  className={cn(
+                    "text-xs font-semibold flex-1 transition-colors",
+                    isSelected
+                      ? "text-[#ca428b] dark:text-pink-300 font-bold"
+                      : "text-gray-800 dark:text-gray-200"
+                  )}
+                >
+                  {ingredient.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
  )}
  </div>
  </div>

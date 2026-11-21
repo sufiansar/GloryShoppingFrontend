@@ -139,7 +139,7 @@ export const getBrandBySlugWithProducts = async (
     const sortBy = searchParams.get("sortBy") || "createdAt";
     const sortOrder = searchParams.get("sortOrder") || "desc";
     const searchTerm = searchParams.get("searchTerm") || "";
-    let builtQueryString = `?page=${page}&limit=${limit}&sortBy=${sortBy}&sortOrder=${sortOrder}`;
+    let builtQueryString = `page=${page}&limit=${limit}&sortBy=${sortBy}&sortOrder=${sortOrder}`;
     if (searchTerm) {
       builtQueryString += `&searchTerm=${encodeURIComponent(searchTerm)}`;
     }

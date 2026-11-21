@@ -5,28 +5,40 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { Product } from "@/types/product.interface";
-import { bestProucts } from "@/action/stats/stats.action";
 import ProductCard from "./ProductCard";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import { getAllProducts } from "@/action/product/product.action";
 
-export default function BestProductSlider() {
-  const [products, setProducts] = useState<Product[]>([]);
+interface BestProductSliderProps {
+  initialProducts?: Product[];
+}
+
+export default function BestProductSlider({
+  initialProducts = [],
+}: BestProductSliderProps) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [error, setError] = useState(false);
   const timer = useRef<any>(null);
 
   useEffect(() => {
+    if (initialProducts.length > 0) {
+      setProducts(initialProducts);
+      return;
+    }
+
     const fetchProducts = async () => {
       try {
-        const result = await getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc");
+        const result = await getAllProducts(
+          "limit=15&sortBy=createdAt&sortOrder=desc"
+        );
         setProducts(result?.data || []);
       } catch {
         setError(true);
       }
     };
     fetchProducts();
-  }, []);
+  }, [initialProducts]);
 
   const [sliderRef, slider] = useKeenSlider<HTMLDivElement>({
     loop: true,
@@ -56,12 +68,12 @@ export default function BestProductSlider() {
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl md:text-3xl font-bold uppercase">
+        <h2 className="text-xl md:text-3xl font-bold uppercase tracking-tight">
           New Arrivals
         </h2>
 
         <Link className="text-pink-500 border-pink-500" href="/product">
-          <Button variant="outline" className="gap-2 ">
+          <Button variant="outline" className="gap-2">
             See More <ChevronRight className="h-4 w-4" />
           </Button>
         </Link>
@@ -70,15 +82,28 @@ export default function BestProductSlider() {
       {error ? (
         <p className="text-red-600 text-center">Failed to load products</p>
       ) : products.length > 0 ? (
-        <div ref={sliderRef} className="keen-slider cursor-grab w-full overflow-hidden">
+        <div
+          ref={sliderRef}
+          className="keen-slider cursor-grab w-full overflow-hidden"
+        >
           {products.map((product) => (
-            <div key={product.id} className="keen-slider__slide w-full min-w-0 h-auto">
+            <div
+              key={product.id}
+              className="keen-slider__slide w-full min-w-0 h-auto"
+            >
               <ProductCard product={product} />
             </div>
           ))}
         </div>
       ) : (
-        <p className="text-center text-gray-500">No products found</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
+          {[...Array(5)].map((_, i) => (
+            <div
+              key={i}
+              className="h-64 bg-gray-100 rounded-lg animate-pulse"
+            />
+          ))}
+        </div>
       )}
     </section>
   );

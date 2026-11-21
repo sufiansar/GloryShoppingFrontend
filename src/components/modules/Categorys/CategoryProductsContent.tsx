@@ -95,13 +95,25 @@ export default function CategoryProductsContent({
         result,
       );
       if (result && result.data) {
-        setProducts(result.data);
+        const productList = Array.isArray(result.data.data)
+          ? result.data.data
+          : Array.isArray(result.data)
+          ? result.data
+          : [];
+        setProducts(productList);
+
+        const meta = result.data.meta || result.meta;
+        const total = meta?.total ?? (result.total || productList.length);
+        const limitNum = Number(limit) || meta?.limit || 12;
+
         setPagination({
-          currentPage: result.page || 1,
+          currentPage: meta?.page || result.page || Number(page) || 1,
           totalPages:
-            result.totalPages || Math.ceil(result.total / result.limit),
-          totalItems: result.total || 0,
-          itemsPerPage: result.limit || 12,
+            meta?.totalPages ||
+            Math.ceil(total / limitNum) ||
+            1,
+          totalItems: total,
+          itemsPerPage: limitNum,
         });
       }
     } catch (err) {

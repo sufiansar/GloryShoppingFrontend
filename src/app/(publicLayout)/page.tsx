@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getSections } from "@/action/section/section.action";
 import { fetchAllCategories } from "@/action/categories/categories.action";
 import CategoryMarquee from "@/components/modules/category.marquee";
@@ -6,11 +7,11 @@ import HeroSliderWrapper from "@/components/modules/Sections/HeroSectionSlider";
 import { SkincareMarquee } from "@/components/SkincareMarquee";
 import { Button } from "@/components/ui/button";
 import ProductsPage from "./product/page";
-import { Filter, Grid, List, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Section } from "@/types/section.interface";
 import BestProductSlider from "@/components/modules/PublicProduct/NewArrivals";
 import { navItems } from "@/components/Shared/NavItems/Navitems";
-import { getAllProductByCategory } from "@/action/product/product.action";
+import { getAllProductByCategory, getAllProducts } from "@/action/product/product.action";
 import { Category } from "@/types/categorys.interface";
 import Link from "next/link";
 import ProductFilters from "@/components/modules/PublicProduct/ProductFilters";
@@ -33,22 +34,24 @@ const MainCategoryGroup = async ({
       .map((sub: any) => sub.href.split("/").pop()) || [];
 
   const subCategories = allCategories.filter((cat: any) =>
-    subCategorySlugs.includes(cat.slug),
+    subCategorySlugs.includes(cat.slug)
   );
 
-  const categoryIds = [mainCategory.id, ...subCategories.map((c) => c.id)];
+  const categoryIds = [mainCategory.id, ...subCategories.map((c) => c.id)].filter(
+    Boolean
+  );
 
   try {
     const productResponses = await Promise.all(
-      categoryIds.map((id) => getAllProductByCategory("limit=15", id || "")),
+      categoryIds.map((id) => getAllProductByCategory("limit=15", id || ""))
     );
 
     const allProducts = productResponses.flatMap(
-      (res) => res?.data?.data || res?.data || [],
+      (res) => res?.data?.data || res?.data || []
     );
 
     const uniqueProducts = Array.from(
-      new Map(allProducts.map((p) => [p.id, p])).values(),
+      new Map(allProducts.map((p) => [p.id, p])).values()
     );
 
     if (uniqueProducts.length === 0) return null;
@@ -68,6 +71,19 @@ const MainCategoryGroup = async ({
   }
 };
 
+function CategoryGroupSkeleton() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 p-4 md:p-6 mb-4 md:mb-8 animate-pulse">
+      <div className="h-7 bg-gray-200 rounded w-48 mb-6" />
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="h-64 bg-gray-100 rounded-lg" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const PublicPage = async ({
   searchParams,
 }: {
@@ -85,11 +101,18 @@ const PublicPage = async ({
   const limit = params.limit || "15";
 
   try {
-    const sectionsResponse = await getSections();
-    const allSections = sectionsResponse?.data || [];
+    // Parallel data fetching for instant above-the-fold render
+    const [sectionsResponse, allCategoriesResult, bestProductsResult] =
+      await Promise.all([
+        getSections(),
+        fetchAllCategories("limit=100"),
+        getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc"),
+      ]);
 
-    const allCategoriesResult = await fetchAllCategories("limit=100");
-    const allCategories = allCategoriesResult?.data || [];
+    const allSections = sectionsResponse?.data || [];
+    const allCategories =
+      allCategoriesResult?.data?.data || allCategoriesResult?.data || [];
+    const initialBestProducts = bestProductsResult?.data || [];
 
     const heroSections = allSections
       .filter(
@@ -97,7 +120,7 @@ const PublicPage = async ({
           section.type === "HERO" &&
           section.isVisible !== false &&
           section.images &&
-          section.images.length > 0,
+          section.images.length > 0
       )
       .sort((a: Section, b: Section) => {
         const dateA = new Date(a.createdAt || 0).getTime();
@@ -107,15 +130,30 @@ const PublicPage = async ({
 
     const heroSection: Section | undefined = heroSections[0];
 
+    const curatedNavItems = navItems.filter((item) =>
+      [
+        "SKINCARE",
+        "PERFUME",
+        "MOM & BABY",
+        "SUPPLEMENT",
+        "HAIR AND BEAUTY",
+        "ACCESSORIES",
+      ].includes(item.title)
+    );
+
     return (
-      <div className="flex flex-col min-h-screen">
-        {/* Integrated First Screen: Hero Slider + Brand Marquee (Pink Bar) ONLY */}
+      <main className="flex flex-col min-h-screen">
+        {/* Semantic accessibility H1 for SEO */}
+        <h1 className="sr-only">
+          Glory Shopping BD | Authentic Beauty, Skincare & Cosmetics in Bangladesh
+        </h1>
+
+        {/* Integrated First Screen: Hero Slider + Brand Marquee */}
         <div className="hidden md:flex flex-col bg-white">
-          <div className="h-[5px] w-full bg-white flex-none" /> {/* Explicit 5px Top Gap */}
-          
+          <div className="h-[5px] w-full bg-white flex-none" />
           <div className="flex-none md:h-[470px]">
             {heroSection ? (
-              <section className="w-full h-full">
+              <section className="w-full h-full" aria-label="Featured Promotions">
                 <HeroSliderWrapper
                   section={heroSection}
                   autoPlay={true}
@@ -131,53 +169,46 @@ const PublicPage = async ({
             ) : (
               <section className="p-2 h-full">
                 <div className="container mx-auto h-full bg-linear-to-r from-gray-100 to-gray-200 rounded-xl flex items-center justify-center">
-                  <p className="text-gray-500">No hero slides available</p>
+                  <p className="text-gray-500">Welcome to Glory Shopping BD</p>
                 </div>
               </section>
             )}
           </div>
 
-          <div className="h-[5px] w-full bg-white flex-none" /> {/* Explicit 5px Bottom Gap */}
-          
+          <div className="h-[5px] w-full bg-white flex-none" />
+
           <div className="flex-none">
             <SkincareMarquee />
           </div>
         </div>
 
-        {/* Category Cards start here (requires scrolling) */}
+        {/* Category Cards Showcase */}
         <div className="z-30 bg-white">
           <CategoryMarquee categories={allCategories} />
         </div>
 
         <div className="max-w-[1600px] mx-auto px-2 md:px-4 py-2 md:py-6 w-full overflow-x-hidden">
+          {/* Best Products (New Arrivals) - Pre-rendered on server for zero CLS */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 md:p-6 mb-3 md:mb-8 w-full overflow-hidden">
-            <BestProductSlider />
+            <BestProductSlider initialProducts={initialBestProducts} />
           </div>
-          {navItems
-            .filter((item) =>
-              [
-                "SKINCARE",
-                "PERFUME",
-                "MOM & BABY",
-                "SUPPLEMENT",
-                "HAIR AND BEAUTY",
-                "ACCESSORIES",
-              ].includes(item.title),
-            )
-            .map((mainItem) => (
+
+          {/* Curated Category Showcases streamed with Suspense */}
+          {curatedNavItems.map((mainItem) => (
+            <Suspense key={mainItem.title} fallback={<CategoryGroupSkeleton />}>
               <MainCategoryGroup
-                key={mainItem.title}
                 mainItem={mainItem}
                 allCategories={allCategories}
               />
-            ))}
+            </Suspense>
+          ))}
         </div>
 
         <div className="max-w-[1600px] mx-auto px-2 md:px-4 py-4 md:py-8 mb-2 flex flex-col md:flex-row items-center justify-between gap-4 w-full overflow-hidden">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
               RECOMMENDED FOR YOU
-            </h1>
+            </h2>
           </div>
           <div className="flex gap-4 items-center">
             <Link href="/product">
@@ -193,8 +224,9 @@ const PublicPage = async ({
             <ProductFilters />
           </div>
         </div>
+
         <ProductsPage searchParams={Promise.resolve({ ...params, limit })} />
-      </div>
+      </main>
     );
   } catch (error) {
     console.error("Error in PublicPage:", error);

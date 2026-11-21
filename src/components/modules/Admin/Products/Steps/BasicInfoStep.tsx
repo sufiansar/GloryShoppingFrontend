@@ -57,199 +57,321 @@ export default function BasicInfoStep({ formData, setFormData, handleChange, han
 
  return (
  <div className="space-y-8 animate-in fade-in duration-500">
- {/* Basic Information */}
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-6">
- <div className="flex items-center gap-3 mb-2">
- <div className="h-10 w-10 rounded-xl bg-primary-custom/10 dark:bg-primary-custom/20 flex items-center justify-center border border-primary-custom/20">
- <Package className="h-5 w-5 text-primary-custom"/>
- </div>
- <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Basic Information</h2>
- <p className="text-sm font-medium text-slate-400 -mt-1">Primary Product Details</p>
- </div>
- </div>
+  {/* Basic Information Card */}
+  <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-5">
+    <div className="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-slate-800">
+      <div className="h-10 w-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-[#ca428b] flex items-center justify-center border border-pink-100 dark:border-pink-900/40 shrink-0">
+        <Package className="h-5 w-5" />
+      </div>
+      <div>
+        <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Basic Information</h2>
+        <p className="text-xs text-gray-500 dark:text-gray-400">Primary Product Details (Name, descriptions, and slug)</p>
+      </div>
+    </div>
 
- <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
- <div className="space-y-2">
- <Label htmlFor="name"className="text-sm font-medium text-slate-400 ml-1">Product Name *</Label>
- <Input id="name"name="name"value={formData.name} onChange={handleChange} placeholder="Enter product name"required className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- <div className="space-y-2">
- <Label htmlFor="slug"className="text-sm font-medium text-slate-400 ml-1">Slug</Label>
- <div className="relative group/input">
- <Hash className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within/input:text-primary-custom transition-colors"/>
- <Input id="slug"name="slug"value={formData.slug} onChange={handleChange} placeholder="product-slug"className="h-14 pl-11 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- </div>
- </div>
- <div className="space-y-2">
- <Label htmlFor="description"className="text-sm font-medium text-slate-400 ml-1">Description</Label>
- <Textarea id="description"name="description"value={formData.description} onChange={handleChange} placeholder="Enter product description"rows={3} className="bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- <div className="space-y-2">
- <Label htmlFor="shortDesc"className="text-sm font-medium text-slate-400 ml-1">Short Description</Label>
- <Textarea id="shortDesc"name="shortDesc"value={formData.shortDesc} onChange={handleChange} placeholder="Brief description for listings"rows={2} className="bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- <div className="space-y-2">
- <Label htmlFor="longDesc"className="text-sm font-medium text-slate-400 ml-1">Long Description</Label>
- <Textarea id="longDesc"name="longDesc"value={formData.longDesc} onChange={handleChange} placeholder="Detailed product description"rows={4} className="bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- </div>
-
-
-
- {/* Pricing & Logic Area */}
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-6">
- <div className="flex items-center gap-3">
- <div className="h-10 w-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center border border-emerald-500/20">
- <DollarSign className="h-5 w-5 text-emerald-500"/>
- </div>
- <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Pricing & Stock</h2>
- </div>
- </div>
-
- <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
- <div className="space-y-2">
- <Label htmlFor="price"className="text-sm font-medium text-slate-400 flex items-center gap-2 ml-1">Base Price (৳) *</Label>
- <div className="relative group/input">
- <Input id="price"name="price"type="number"step="0.01"value={formData.price} onChange={handleChange} placeholder="0.00"required className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- </div>
- <div className="space-y-2">
- <Label htmlFor="discount"className="text-sm font-medium text-slate-400 ml-1">Discount (%)</Label>
- <Input id="discount"name="discount"type="number"step="0.01"value={formData.discount} onChange={handleChange} placeholder="0"className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- <div className="space-y-2">
- <Label htmlFor="stock"className="text-sm font-medium text-slate-400 ml-1">Stock *</Label>
- <Input id="stock"name="stock"type="number"value={formData.stock} onChange={handleChange} placeholder="0"required className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-inner font-bold"/>
- </div>
- </div>
- </div>
-
- {/* Thumbnail Upload */}
- <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl p-8 rounded-[3rem] border border-white/50 dark:border-slate-800/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] space-y-8 relative overflow-hidden group/card">
- 
- {/* Subtle background glow effect */}
- <div className="absolute top-0 right-0 w-64 h-64 bg-primary-custom/5 rounded-full blur-3xl opacity-50 pointer-events-none"/>
-
- <div className="flex items-center justify-between relative z-10">
- <div className="flex items-center gap-3">
- <div className="h-12 w-12 rounded-2xl bg-primary-custom/10 flex items-center justify-center border border-primary-custom/20 shadow-inner">
- <ImageIcon className="h-5 w-5 text-primary-custom"/>
- </div>
- <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Main Thumbnail</h2>
- <p className="text-sm font-medium text-slate-400 mt-0.5">High-quality image</p>
- </div>
- </div>
- <div className="flex gap-3">
- <Button type="button"variant="outline"onClick={handleAddImageUrl} className="h-10 px-4 rounded-xl font-bold text-xs bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm"title="Add URL">
- <Plus className="h-4 w-4 mr-2"/>
- Add URL
- </Button>
- <Button type="button"onClick={() => document.getElementById("image-upload")?.click()} className="h-10 px-4 rounded-xl font-bold text-xs bg-primary-custom hover:bg-primary-custom/90 text-white shadow-md shadow-primary-custom/20"title="Upload File">
- <Upload className="h-4 w-4 mr-2"/>
- Upload Image
- </Button>
- <Input type="file"accept="image/*"onChange={handleImageUpload} className="hidden"id="image-upload"disabled={isUploading} />
- </div>
- </div>
-
- <div className="relative z-10 w-full">
- {formData.thumbleImage ? (
- <div className="relative group w-full h-72 rounded-[2.5rem] overflow-hidden shadow-2xl ring-1 ring-white/50 border border-slate-200/50 dark:border-slate-700/50 bg-slate-100 dark:bg-slate-800">
- <Image src={formData.thumbleImage} alt="Thumbnail preview"fill className="object-cover md:object-contain transition-transform duration-700 group-hover:scale-105"/>
- <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
- <Button type="button"variant="destructive"className="h-12 w-12 rounded-full shadow-2xl scale-0 group-hover:scale-100 transition-transform duration-500 delay-100"onClick={() => setFormData({ ...formData, thumbleImage:""})}>
- <X className="h-6 w-6"/>
- </Button>
- </div>
- </div>
- ) : (
- <div 
- className="w-full h-72 rounded-[2.5rem] border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-white dark:hover:bg-slate-800 hover:border-primary-custom/50 cursor-pointer flex flex-col items-center justify-center relative group transition-all duration-500 overflow-hidden"
- onClick={() => document.getElementById("image-upload")?.click()}
- >
- {isUploading ? (
- <div className="flex flex-col items-center gap-4">
- <div className="relative w-16 h-16">
- <div className="absolute inset-0 rounded-full border-4 border-slate-200 dark:border-slate-700"></div>
- <div className="absolute inset-0 rounded-full border-4 border-primary-custom border-t-transparent animate-spin"></div>
- </div>
- <p className="text-xs font-medium text-primary-custom animate-pulse">Uploading Image...</p>
- </div>
- ) : (
- <>
- <div className="absolute inset-0 bg-gradient-to-br from-primary-custom/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"/>
- <div className="h-24 w-24 rounded-3xl bg-white dark:bg-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] flex items-center justify-center group-hover:-translate-y-2 transition-all duration-500 mb-6 relative z-10 group-hover:shadow-[0_8px_30px_rgba(255,51,102,0.2)]">
- <Upload className="h-10 w-10 text-slate-300 dark:text-slate-500 group-hover:text-primary-custom transition-colors duration-500"/>
- </div>
- <h3 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 relative z-10 group-hover:text-primary-custom transition-colors">Drop Image Here or Click</h3>
- <p className="text-sm font-bold text-slate-400 relative z-10">PNG, JPG up to 5MB</p>
- </>
- )}
- </div>
- )}
- </div>
- </div>
-
- {/* Strategic Flags */}
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm space-y-6">
- <div className="flex items-center gap-3">
- <div className="h-10 w-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center border border-indigo-500/20">
- <Tag className="h-5 w-5 text-indigo-500"/>
- </div>
- <div>
- <h2 className="text-xl font-medium text-slate-900 dark:text-white">Product Flags</h2>
- </div>
- </div>
-
- <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-  {[
-    { id: "isNew", label: "Mark as New", color: "data-[state=checked]:!bg-blue-500", activeBg: "bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/30" },
-    { id: "isFeatured", label: "Mark as Featured", color: "data-[state=checked]:!bg-amber-500", activeBg: "bg-amber-50 border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/30" },
-    { id: "isTrending", label: "Mark as Trending", color: "data-[state=checked]:!bg-violet-500", activeBg: "bg-violet-50 border-violet-200 dark:bg-violet-500/10 dark:border-violet-500/30" },
-    { id: "isBestSeller", label: "Mark as Best Seller", color: "data-[state=checked]:!bg-rose-500", activeBg: "bg-rose-50 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30" },
-    { id: "isStock", label: "Mark as In Stock", color: "data-[state=checked]:!bg-emerald-500", activeBg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30" }
-  ].map((flag) => {
-    const isActive = (formData as any)[flag.id];
-    return (
-      <div 
-        key={flag.id} 
-        className={`flex items-center justify-between p-4 rounded-2xl border transition-colors duration-300 ${
-          isActive 
-            ? flag.activeBg 
-            : "bg-slate-50 dark:bg-slate-800/40 border-slate-200/50 dark:border-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600"
-        }`}
-      >
-        <Label htmlFor={flag.id} className="text-sm font-medium text-slate-700 dark:text-slate-300 cursor-pointer flex-1">
-          {flag.label}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="space-y-1.5">
+        <Label htmlFor="name" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+          Product Name <span className="text-rose-500">*</span>
         </Label>
-        <Switch 
-          id={flag.id} 
-          checked={isActive} 
-          onCheckedChange={(checked) => handleSwitchChange(flag.id, checked)} 
-          className={`data-[state=unchecked]:bg-slate-300 dark:data-[state=unchecked]:bg-slate-600 ${flag.color}`}
+        <Input
+          id="name"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          placeholder="e.g. Advanced Snail 96 Mucin Power Essence"
+          required
+          className="h-11 bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
         />
       </div>
-    );
-  })}
- </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="slug" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+          Slug (URL Address)
+        </Label>
+        <div className="relative group/input">
+          <Hash className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Input
+            id="slug"
+            name="slug"
+            value={formData.slug}
+            onChange={handleChange}
+            placeholder="auto-generated-or-custom-slug"
+            className="h-11 pl-10 bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+          />
+        </div>
+      </div>
+    </div>
 
- <Separator className="bg-slate-200/40 dark:bg-slate-800/30 my-6"/>
+    <div className="space-y-1.5">
+      <Label htmlFor="shortDesc" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+        Short Description (Summary)
+      </Label>
+      <Textarea
+        id="shortDesc"
+        name="shortDesc"
+        value={formData.shortDesc}
+        onChange={handleChange}
+        placeholder="Brief summary for listings and search results..."
+        rows={2}
+        className="bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+      />
+    </div>
 
- <div className="space-y-3">
- <Label htmlFor="isActive"className="text-sm font-medium text-slate-400 ml-1">Product Status</Label>
- <div className="flex items-center justify-between p-5 rounded-[1.5rem] bg-primary-custom/5 dark:bg-primary-custom/10 text-slate-800 dark:text-white border border-primary-custom/20 dark:border-primary-custom/30 shadow-sm transition-all duration-500">
- <div className="flex items-center gap-3">
- <div className={cn("h-2.5 w-2.5 rounded-full shadow-[0_0_8px]", formData.isActive ?"bg-primary-custom shadow-primary-custom/50":"bg-rose-500 shadow-rose-500/50")} />
- <span className="text-sm font-medium">{formData.isActive ?"Active":"Inactive"}</span>
- </div>
- <Switch id="isActive"checked={formData.isActive} onCheckedChange={(checked) => handleSwitchChange("isActive", checked)} className="data-[state=checked]:bg-primary-custom data-[state=unchecked]:bg-slate-300 dark:data-[state=unchecked]:bg-slate-600"/>
- </div>
- </div>
- </div>
+    <div className="space-y-1.5">
+      <Label htmlFor="description" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+        Full Description
+      </Label>
+      <Textarea
+        id="description"
+        name="description"
+        value={formData.description}
+        onChange={handleChange}
+        placeholder="Complete description of the product benefits, how to use, etc..."
+        rows={3}
+        className="bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+      />
+    </div>
+
+    <div className="space-y-1.5">
+      <Label htmlFor="longDesc" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+        Detailed Specifications (Optional)
+      </Label>
+      <Textarea
+        id="longDesc"
+        name="longDesc"
+        value={formData.longDesc}
+        onChange={handleChange}
+        placeholder="Additional details, volume, packaging specifications..."
+        rows={3}
+        className="bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+      />
+    </div>
+  </div>
+
+
+
+      {/* 2. Pricing & Stock Card */}
+      <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-5">
+        <div className="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-slate-800">
+          <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center border border-emerald-100 dark:border-emerald-900/40 shrink-0">
+            <DollarSign className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Pricing & Stock</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Set regular price, discount percentage, and inventory stock</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="space-y-1.5">
+            <Label htmlFor="price" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+              Base Price (৳) <span className="text-rose-500">*</span>
+            </Label>
+            <Input
+              id="price"
+              name="price"
+              type="number"
+              step="0.01"
+              value={formData.price}
+              onChange={handleChange}
+              placeholder="0.00"
+              required
+              className="h-11 bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="discount" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+              Discount (%)
+            </Label>
+            <Input
+              id="discount"
+              name="discount"
+              type="number"
+              step="0.01"
+              value={formData.discount}
+              onChange={handleChange}
+              placeholder="0"
+              className="h-11 bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="stock" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+              Available Stock <span className="text-rose-500">*</span>
+            </Label>
+            <Input
+              id="stock"
+              name="stock"
+              type="number"
+              value={formData.stock}
+              onChange={handleChange}
+              placeholder="0"
+              required
+              className="h-11 bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Main Thumbnail Image Card */}
+      <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100 dark:border-slate-800">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-[#ca428b] flex items-center justify-center border border-pink-100 dark:border-pink-900/40 shrink-0">
+              <ImageIcon className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                Main Thumbnail <span className="text-rose-500">*</span>
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Primary product image displayed in product cards and search</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleAddImageUrl}
+              className="h-9 px-3.5 rounded-lg font-medium text-xs border-gray-200 dark:border-slate-700 hover:bg-gray-50 cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5 mr-1.5" />
+              Add Image URL
+            </Button>
+            <Button
+              type="button"
+              onClick={() => document.getElementById("image-upload")?.click()}
+              className="h-9 px-3.5 rounded-lg font-medium text-xs bg-[#ca428b] hover:bg-[#b03577] text-white shadow-xs cursor-pointer"
+            >
+              <Upload className="h-3.5 w-3.5 mr-1.5" />
+              Upload Image
+            </Button>
+            <Input
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              className="hidden"
+              id="image-upload"
+              disabled={isUploading}
+            />
+          </div>
+        </div>
+
+        <div className="w-full">
+          {formData.thumbleImage ? (
+            <div className="relative group w-full max-w-md mx-auto h-72 rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/40 shadow-xs">
+              <Image
+                src={formData.thumbleImage}
+                alt="Thumbnail preview"
+                fill
+                className="object-contain p-2"
+              />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <Button
+                  type="button"
+                  variant="destructive"
+                  className="h-10 w-10 rounded-full shadow-md cursor-pointer"
+                  onClick={() => setFormData({ ...formData, thumbleImage: "" })}
+                  title="Remove image"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="w-full h-56 rounded-2xl border-2 border-dashed border-gray-200 dark:border-slate-700 bg-gray-50/50 dark:bg-slate-800/20 hover:bg-pink-50/30 hover:border-[#ca428b]/50 cursor-pointer flex flex-col items-center justify-center transition-all duration-200 p-6 text-center"
+              onClick={() => document.getElementById("image-upload")?.click()}
+            >
+              {isUploading ? (
+                <div className="flex flex-col items-center gap-3">
+                  <div className="relative w-12 h-12">
+                    <div className="absolute inset-0 rounded-full border-4 border-gray-200 dark:border-slate-700"></div>
+                    <div className="absolute inset-0 rounded-full border-4 border-[#ca428b] border-t-transparent animate-spin"></div>
+                  </div>
+                  <p className="text-xs font-semibold text-[#ca428b] animate-pulse">Uploading Image...</p>
+                </div>
+              ) : (
+                <>
+                  <div className="h-14 w-14 rounded-2xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 flex items-center justify-center shadow-xs mb-3">
+                    <Upload className="h-6 w-6 text-gray-400 group-hover:text-[#ca428b]" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1">
+                    Click to upload thumbnail or drag & drop
+                  </h3>
+                  <p className="text-xs text-gray-400">PNG, JPG, WEBP up to 5MB</p>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 4. Product Flags & Status Card */}
+      <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-xs space-y-5">
+        <div className="flex items-center gap-3 pb-3 border-b border-gray-100 dark:border-slate-800">
+          <div className="h-10 w-10 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-600 flex items-center justify-center border border-violet-100 dark:border-violet-900/40 shrink-0">
+            <Tag className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Product Flags & Status</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Badges and visibility settings for store promotions</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {[
+            { id: "isNew", label: "New Arrival", color: "data-[state=checked]:!bg-blue-600" },
+            { id: "isFeatured", label: "Featured Product", color: "data-[state=checked]:!bg-amber-500" },
+            { id: "isTrending", label: "Trending", color: "data-[state=checked]:!bg-violet-600" },
+            { id: "isBestSeller", label: "Best Seller", color: "data-[state=checked]:!bg-rose-500" },
+            { id: "isStock", label: "In Stock", color: "data-[state=checked]:!bg-emerald-600" },
+          ].map((flag) => {
+            const isActive = (formData as any)[flag.id];
+            return (
+              <div
+                key={flag.id}
+                className={cn(
+                  "flex items-center justify-between p-3.5 rounded-xl border transition-colors",
+                  isActive
+                    ? "bg-pink-50/40 dark:bg-pink-950/20 border-pink-200 dark:border-pink-900/40"
+                    : "bg-gray-50/60 dark:bg-slate-800/40 border-gray-200/70 dark:border-slate-700/60"
+                )}
+              >
+                <Label htmlFor={flag.id} className="text-xs font-semibold text-gray-700 dark:text-gray-300 cursor-pointer flex-1">
+                  {flag.label}
+                </Label>
+                <Switch
+                  id={flag.id}
+                  checked={isActive}
+                  onCheckedChange={(checked) => handleSwitchChange(flag.id, checked)}
+                  className={flag.color}
+                />
+              </div>
+            );
+          })}
+
+          <div
+            className={cn(
+              "flex items-center justify-between p-3.5 rounded-xl border transition-colors",
+              formData.isActive
+                ? "bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/40"
+                : "bg-gray-50/60 dark:bg-slate-800/40 border-gray-200/70 dark:border-slate-700/60"
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <span className={cn("h-2 w-2 rounded-full", formData.isActive ? "bg-emerald-500" : "bg-gray-400")} />
+              <Label htmlFor="isActive" className="text-xs font-semibold text-gray-700 dark:text-gray-300 cursor-pointer">
+                Status: {formData.isActive ? "Active (Visible)" : "Inactive (Hidden)"}
+              </Label>
+            </div>
+            <Switch
+              id="isActive"
+              checked={formData.isActive}
+              onCheckedChange={(checked) => handleSwitchChange("isActive", checked)}
+              className="data-[state=checked]:!bg-emerald-600"
+            />
+          </div>
+        </div>
+      </div>
 
  </div>
  );

@@ -33,7 +33,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary: oklch(0.58 0.25 350); /* #ca428b converted to OKLCH */
+  --color-primary: oklch(0.58 0.25 350);
+  /* #ca428b converted to OKLCH */
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -48,6 +49,8 @@
 }
 
 :root {
+  --font-geist-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -55,8 +58,10 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(52.801% 0.15987 344.323); /* #ca428b - Your base color */
-  --primary-foreground: oklch(1 0 0); /* White for contrast */
+  --primary: oklch(52.801% 0.15987 344.323);
+  /* #ca428b - Your base color */
+  --primary-foreground: oklch(1 0 0);
+  /* White for contrast */
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -67,16 +72,16 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(52.801% 0.15987 344.323); /* Using your color for chart */
+  --chart-1: oklch(52.801% 0.15987 344.323);
+  /* Using your color for chart */
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(
-    52.801% 0.15987 344.323
-  ); /* Your color for sidebar */
+  --sidebar-primary: oklch(52.801% 0.15987 344.323);
+  /* Your color for sidebar */
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -91,8 +96,10 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(52.801% 0.15987 344.323); /* Same color for dark mode */
-  --primary-foreground: oklch(1 0 0); /* White for contrast */
+  --primary: oklch(52.801% 0.15987 344.323);
+  /* Same color for dark mode */
+  --primary-foreground: oklch(1 0 0);
+  /* White for contrast */
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -103,14 +110,16 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(52.801% 0.15987 344.323); /* Your color */
+  --chart-1: oklch(52.801% 0.15987 344.323);
+  /* Your color */
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(52.801% 0.15987 344.323);
   --chart-5: oklch(52.801% 0.15987 344.323);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(52.801% 0.15987 344.323); /* Your color */
+  --sidebar-primary: oklch(52.801% 0.15987 344.323);
+  /* Your color */
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
@@ -122,6 +131,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -189,7 +199,7 @@
 
   .dashboard-gradient-bg {
     background: radial-gradient(circle at top right, rgba(202, 66, 139, 0.05), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(107, 32, 90, 0.03), transparent 40%);
+      radial-gradient(circle at bottom left, rgba(107, 32, 90, 0.03), transparent 40%);
   }
 
   /* Unique Premium Dashboard UI */
@@ -212,8 +222,13 @@
   }
 
   @keyframes rotate-aura {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .premium-glass {
@@ -274,7 +289,7 @@
   }
 
   .premium-glass-dialog {
-    @apply bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/40 dark:border-slate-800/50 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.15)] rounded-[2.5rem];
+    @apply bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/40 dark:border-slate-800/50 shadow-2xl rounded-[2.5rem];
   }
 
   .premium-static-surface {
@@ -313,14 +328,12 @@
   width: 200%;
   height: 200%;
   opacity: 0;
-  background: linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0) 45%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(45deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0) 55%,
+      rgba(255, 255, 255, 0) 100%);
   transition: all 0.6s ease;
   transform: rotate(-15deg);
 }

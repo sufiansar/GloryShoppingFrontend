@@ -82,10 +82,12 @@ const NavDropdown = ({ item }: { item: NavItem }) => {
 const Navbar = async () => {
   // const pathname = usePathname();
   const userInfo = await getServerSession(authOptions);
-  console.log("SERVER SESSION:", userInfo);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-[#ca428b] backdrop-blur">
+    <header
+      className="sticky top-0 z-30 w-full border-b bg-[#ca428b] backdrop-blur"
+      style={{ zIndex: 30 }}
+    >
       <div className="w-full px-4 lg:px-8 xl:px-12">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}

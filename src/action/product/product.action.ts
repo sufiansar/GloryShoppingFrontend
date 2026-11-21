@@ -47,6 +47,9 @@ export const updateProduct = async (id: string, formData: FormData) => {
     // Add optional fields if they exist in entries
     if (entries.brandId) productData.brandId = entries.brandId as string;
     if (entries.categoryId) productData.categoryId = entries.categoryId as string;
+    if ("secondaryCategoryId" in entries) {
+      productData.secondaryCategoryId = entries.secondaryCategoryId ? (entries.secondaryCategoryId as string) : null;
+    }
     if (entries.faquestions) productData.faquestions = entries.faquestions as string;
 
     // Check if there's a file to upload
@@ -94,7 +97,6 @@ export const updateProduct = async (id: string, formData: FormData) => {
   }
 };
 export const getAllProducts = async (queryString: string) => {
-
   try {
     const searchParams = new URLSearchParams(queryString);
     const page = searchParams.get("page") || "1";
@@ -109,8 +111,8 @@ export const getAllProducts = async (queryString: string) => {
 
     const result = await makeApiCall<any>(`/product?${builtQueryString}`, {
       method: "GET",
+      next: { revalidate: 60, tags: ["products"] },
     });
-    console.log(result, "Server Result");
 
     return result;
   } catch (error) {
@@ -123,11 +125,8 @@ export const getProductBySlug = async (slug: string) => {
   try {
     const result = await makeApiCall<any>(`/product/slug/${slug}`, {
       method: "GET",
-      cache: "no-store",
-      next: { revalidate: 0 },
+      next: { revalidate: 60, tags: [`product-${slug}`] },
     });
-
-    console.log("slug from server action", slug);
 
     return result;
   } catch (error) {

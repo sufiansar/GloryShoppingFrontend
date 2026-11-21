@@ -6,48 +6,35 @@ import { cn } from "@/lib/utils";
 
 export default function WhatsAppFloatEnhanced() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isBuffering, setIsBuffering] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
-  const phoneNumber = "+8801577437554"; // BD country code: 880
+  const phoneNumber = "+8801577437554";
   const businessHours = "24/7 Available";
-  const message = "Hello! I'm interested in your services.";
+  const message = "Hello! I am interested in your products at Glory Shopping BD.";
 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+    message
+  )}`;
 
   useEffect(() => {
-    setIsVisible(true);
-
-    // Update current time
     const updateTime = () => {
       const now = new Date();
       setCurrentTime(
-        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       );
     };
 
     updateTime();
     const timeInterval = setInterval(updateTime, 60000);
 
-    // Buffering animation
-    const bufferInterval = setInterval(() => {
-      setIsBuffering((prev) => !prev);
-    }, 2000);
-
     return () => {
       clearInterval(timeInterval);
-      clearInterval(bufferInterval);
     };
   }, []);
 
   const handleWhatsAppClick = () => {
-    setIsBuffering(true);
-    setTimeout(() => {
-      window.open(whatsappUrl, "_blank");
-      setIsBuffering(false);
-      setIsOpen(false);
-    }, 500);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setIsOpen(false);
   };
 
   const handleCallClick = () => {
@@ -61,7 +48,7 @@ export default function WhatsAppFloatEnhanced() {
         <div
           className={cn(
             "absolute bottom-16 left-0 w-72 bg-white rounded-xl shadow-2xl p-4",
-            "border border-gray-200 animate-in slide-in-from-bottom-5 duration-300",
+            "border border-gray-200 animate-in slide-in-from-bottom-5 duration-300"
           )}
         >
           <div className="flex items-center justify-between mb-4">
@@ -71,6 +58,7 @@ export default function WhatsAppFloatEnhanced() {
             <button
               onClick={() => setIsOpen(false)}
               className="p-1 hover:bg-gray-100 rounded-full"
+              aria-label="Close contact panel"
             >
               <X className="w-5 h-5 text-gray-500" />
             </button>
@@ -96,9 +84,11 @@ export default function WhatsAppFloatEnhanced() {
               <div>
                 <p className="text-sm text-gray-600">Business Hours</p>
                 <p className="font-semibold text-gray-800">{businessHours}</p>
-                <p className="text-xs text-gray-500 mt-1">
-                  Current time: {currentTime}
-                </p>
+                {currentTime && (
+                  <p className="text-xs text-gray-500 mt-1">
+                    Current time: {currentTime}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -106,30 +96,19 @@ export default function WhatsAppFloatEnhanced() {
             <div className="flex space-x-2 pt-2">
               <button
                 onClick={handleWhatsAppClick}
-                disabled={isBuffering}
                 className={cn(
                   "flex-1 py-3 rounded-lg font-semibold transition-all",
                   "bg-green-500 hover:bg-green-600 text-white",
-                  "flex items-center justify-center space-x-2",
-                  isBuffering && "opacity-80",
+                  "flex items-center justify-center space-x-2 active:scale-95"
                 )}
               >
-                {isBuffering ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Connecting...</span>
-                  </>
-                ) : (
-                  <>
-                    <MessageCircle className="w-5 h-5" />
-                    <span>Message</span>
-                  </>
-                )}
+                <MessageCircle className="w-5 h-5" />
+                <span>Message</span>
               </button>
 
               <button
                 onClick={handleCallClick}
-                className="flex-1 py-3 rounded-lg font-semibold transition-all bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center space-x-2"
+                className="flex-1 py-3 rounded-lg font-semibold transition-all bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center space-x-2 active:scale-95"
               >
                 <Phone className="w-5 h-5" />
                 <span>Call</span>
@@ -139,59 +118,25 @@ export default function WhatsAppFloatEnhanced() {
         </div>
       )}
 
-      {/* Floating Button with Buffering Animation */}
+      {/* Floating Button with CSS Animation */}
       <div className="relative">
-        {/* Animated Rings */}
-        <div className="absolute inset-0">
-          {[0, 1, 2].map((ring) => (
-            <div
-              key={ring}
-              className={cn(
-                "absolute inset-0 rounded-full border-2 border-green-400",
-                "animate-ping opacity-20",
-                isBuffering ? "visible" : "invisible",
-              )}
-              style={{
-                animationDelay: `${ring * 0.5}s`,
-                animationDuration: "2s",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Main Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Chat on WhatsApp"
           className={cn(
             "relative w-16 h-16 rounded-full shadow-xl",
             "bg-linear-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700",
             "flex items-center justify-center transition-all duration-300",
             "hover:scale-110 active:scale-95",
-            isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-10",
-            "group",
+            "group"
           )}
         >
           {/* Unread indicator */}
-          <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
+          <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center border-2 border-white">
             <span className="text-xs font-bold text-white">1</span>
           </div>
 
-          {/* Icon */}
-          {isBuffering ? (
-            <div className="flex space-x-1">
-              {[0, 1, 2].map((dot) => (
-                <div
-                  key={dot}
-                  className="w-2 h-2 bg-white rounded-full animate-bounce"
-                  style={{ animationDelay: `${dot * 0.15}s` }}
-                />
-              ))}
-            </div>
-          ) : (
-            <MessageCircle className="w-7 h-7 text-white group-hover:scale-110 transition-transform" />
-          )}
+          <MessageCircle className="w-7 h-7 text-white group-hover:scale-110 transition-transform" />
         </button>
       </div>
     </div>

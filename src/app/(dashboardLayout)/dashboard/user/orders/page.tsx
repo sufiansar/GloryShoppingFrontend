@@ -26,9 +26,10 @@ const getStatusBadge = (status: OrderStatus) => {
 const MyOrdersPage = async ({
   searchParams,
 }: {
-  searchParams: { page?: string };
+  searchParams: Promise<{ page?: string }>;
 }) => {
-  const currentPage = Number(searchParams.page) || 1;
+  const params = await searchParams;
+  const currentPage = Number(params?.page) || 1;
   const res = await getMyOrders({ page: currentPage, limit: 10 });
   const orders = res?.data || [];
   const pagination = res?.pagination || { page: 1, totalPages: 1 };

@@ -58,6 +58,10 @@ export interface Product {
     id?: string;
     name: string;
   };
+  secondaryCategory?: {
+    id?: string;
+    name: string;
+  } | null;
 
   concerns?: {
     skinConcern?: {
@@ -71,6 +75,7 @@ export interface Product {
     };
   }[];
   categoryId: string | null;
+  secondaryCategoryId?: string | null;
   brandId: string | null;
   createdAt?: string;
   updatedAt?: string;

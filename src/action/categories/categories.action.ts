@@ -6,12 +6,22 @@ import { makeApiCall } from "../apiClient";
 
 export const createCategoriesAction = async (categoryData: FormData) => {
   try {
-    // Backend expects: form-data with 'data' (JSON string) + 'images' (files)
-    const name = categoryData.get("name") as string;
-    const description = categoryData.get("description") as string | null;
+    // Backend expects: form-data with 'data' (JSON string) + optional 'images' (files)
+    let name = categoryData.get("name") as string;
+    let description = (categoryData.get("description") as string) || "";
+
+    if (categoryData.has("data")) {
+      try {
+        const parsed = JSON.parse(categoryData.get("data") as string);
+        if (parsed.name) name = parsed.name;
+        if (parsed.description) description = parsed.description;
+      } catch (e) {
+        // Fallback to direct field values
+      }
+    }
 
     const payload = new FormData();
-    payload.append("data", JSON.stringify({ name, description: description || "" }));
+    payload.append("data", JSON.stringify({ name, description }));
 
     // Attach all image files
     const imageEntries = categoryData.getAll("images");
@@ -21,15 +31,15 @@ export const createCategoriesAction = async (categoryData: FormData) => {
       }
     });
 
-    const result = await makeApiCall<any>("/categories", {
+    const result = await makeApiCall<any>("/category", {
       method: "POST",
       body: payload,
     });
 
     if (result?.success || result?.data?.id) {
       revalidatePath("/categorys", "page");
+      revalidatePath("/admin/dashboard/categories-management", "page");
       revalidatePath("/", "layout");
-      redirect("/admin/dashboard/categories-management");
     }
 
     return result;

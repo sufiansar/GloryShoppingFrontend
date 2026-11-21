@@ -128,7 +128,7 @@ export default function GloryFeatures() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-gray-50 to-white p-4 md:p-8">
+    <div className="bg-linear-to-b from-gray-50 to-white py-12 md:py-16 px-4 md:px-8">
       {/* Brand Header */}
       <motion.div
         className="text-center mb-12"
