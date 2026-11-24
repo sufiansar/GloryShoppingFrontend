@@ -163,7 +163,7 @@ export default function CartPage() {
   const handleRemoveItem = async (productId: string, variantId?: string) => {
     try {
       const result = await removeCartItem(productId, variantId);
-      
+
       if (result && result.success === false) {
         setError(result.message || "Failed to remove item");
         return;
@@ -303,11 +303,11 @@ export default function CartPage() {
       }}
     >
       {/* Decorative background elements */}
-      <div 
+      <div
         className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full blur-[120px] opacity-20"
         style={{ backgroundColor: baseColor }}
       />
-      <div 
+      <div
         className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full blur-[120px] opacity-20"
         style={{ backgroundColor: "#3b82f6" }}
       />
@@ -332,7 +332,7 @@ export default function CartPage() {
         {/* Header Section */}
         <div className="mb-8 max-w-4xl mx-auto text-center">
           <div className="relative inline-block mb-6">
-            <div 
+            <div
               className="absolute inset-0 blur-2xl opacity-20 rounded-full"
               style={{ backgroundColor: baseColor }}
             />
@@ -343,14 +343,14 @@ export default function CartPage() {
                 strokeWidth={1.5}
               />
             </div>
-            <Badge 
+            <Badge
               className="absolute -top-2 -right-2 h-8 w-8 flex items-center justify-center rounded-full border-2 border-white shadow-lg text-sm font-bold p-0"
               style={{ background: baseColor }}
             >
               {cartItems.length}
             </Badge>
           </div>
-          
+
           <h1
             className="text-4xl md:text-6xl font-black mb-4 tracking-tight"
             style={{
@@ -384,7 +384,7 @@ export default function CartPage() {
                 className="group relative bg-white/40 backdrop-blur-xl rounded-[2rem] border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] hover:bg-white/60 transition-all duration-500 overflow-hidden"
               >
                 {/* Thin top accent bar */}
-                <div 
+                <div
                   className="absolute top-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{ background: `linear-gradient(90deg, ${baseColor}, #db2777)` }}
                 />
@@ -413,26 +413,26 @@ export default function CartPage() {
                             </h3>
                           </Link>
                           <div className="flex items-center justify-center md:justify-start gap-4">
-                             <div className="flex items-center gap-1 text-slate-400">
-                                <Shield className="w-3 h-3" />
-                                <span className="text-xs font-semibold uppercase tracking-wider">Authentic product</span>
-                             </div>
+                            <div className="flex items-center gap-1 text-slate-400">
+                              <Shield className="w-3 h-3" />
+                              <span className="text-xs font-semibold uppercase tracking-wider">Authentic product</span>
+                            </div>
                           </div>
                         </div>
-                        
+
                         <div className="text-center md:text-right">
                           <div className="text-2xl font-black" style={{ color: baseColor }}>
                             ৳{(item.price * item.quantity).toFixed(2)}
                           </div>
                           {item.originalPrice && (
-                             <div className="flex items-center justify-center md:justify-end gap-2 mt-1">
-                               <span className="text-sm text-slate-300 line-through font-medium">
-                                 ৳{(item.originalPrice * item.quantity).toFixed(2)}
-                               </span>
-                               <Badge className="bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-50 font-bold text-[10px] py-0 px-2 h-5">
-                                 -{Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)}%
-                               </Badge>
-                             </div>
+                            <div className="flex items-center justify-center md:justify-end gap-2 mt-1">
+                              <span className="text-sm text-slate-300 line-through font-medium">
+                                ৳{(item.originalPrice * item.quantity).toFixed(2)}
+                              </span>
+                              <Badge className="bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-50 font-bold text-[10px] py-0 px-2 h-5">
+                                -{Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)}%
+                              </Badge>
+                            </div>
                           )}
                         </div>
                       </div>
@@ -462,14 +462,14 @@ export default function CartPage() {
                         </div>
 
                         <div className="flex items-center gap-4">
-                            <Button
-                             variant="ghost"
-                             className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-2xl px-4 py-6 transition-all font-semibold flex items-center gap-2"
-                             onClick={() => handleRemoveItem(item.productId, item.variantId)}
-                           >
-                             <Trash2 className="h-5 w-5" />
-                             <span>Remove</span>
-                           </Button>
+                          <Button
+                            variant="ghost"
+                            className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-2xl px-4 py-6 transition-all font-semibold flex items-center gap-2"
+                            onClick={() => handleRemoveItem(item.productId, item.variantId)}
+                          >
+                            <Trash2 className="h-5 w-5" />
+                            <span>Remove</span>
+                          </Button>
                         </div>
                       </div>
                     </div>
@@ -516,16 +516,16 @@ export default function CartPage() {
                       <Link href="/checkout" className="flex items-center justify-center gap-3">
                         Checkout Now
                         <div className="bg-white/20 p-1 rounded-lg group-hover:bg-white/30 transition-colors">
-                            <ChevronRight className="h-5 w-5" />
+                          <ChevronRight className="h-5 w-5" />
                         </div>
                       </Link>
                     </Button>
-                    
+
                     <div className="mt-6 flex flex-col items-center gap-4 text-center">
-                       <p className="text-xs font-semibold text-slate-400 flex items-center gap-2">
-                          <Shield className="w-3 h-3" />
-                          SECURED TRANSACTION GUARANTEED
-                       </p>
+                      <p className="text-xs font-semibold text-slate-400 flex items-center gap-2">
+                        <Shield className="w-3 h-3" />
+                        SECURED TRANSACTION GUARANTEED
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -533,13 +533,13 @@ export default function CartPage() {
 
               {/* Complementary Card: Fast Shipping Promo */}
               <div className="mt-6 bg-linear-to-br from-indigo-500/5 to-purple-500/5 border border-white/40 backdrop-blur-md rounded-[2rem] p-6 flex items-center gap-4">
-                 <div className="bg-white h-12 w-12 rounded-2xl flex items-center justify-center shadow-sm">
-                    <Shield className="w-6 h-6 text-indigo-500" strokeWidth={1.5} />
-                 </div>
-                 <div>
-                    <h4 className="text-sm font-bold text-slate-800">Premium Protection</h4>
-                    <p className="text-[10px] text-slate-500 font-medium leading-relaxed">Your order is protected by our global security policy.</p>
-                 </div>
+                <div className="bg-white h-12 w-12 rounded-2xl flex items-center justify-center shadow-sm">
+                  <Shield className="w-6 h-6 text-indigo-500" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-slate-800">Premium Protection</h4>
+                  <p className="text-[10px] text-slate-500 font-medium leading-relaxed">Your order is protected by our global security policy.</p>
+                </div>
               </div>
             </div>
           </div>

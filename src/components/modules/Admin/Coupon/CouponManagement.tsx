@@ -743,11 +743,11 @@ export function CouponManagement() {
 
       {/* Create / Edit Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-2xl max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden rounded-3xl border border-slate-200/80 shadow-2xl bg-white">
-          <DialogHeader className="px-6 py-4.5 border-b border-slate-100 shrink-0 bg-white">
-            <div className="flex items-center justify-between pr-8">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-pink-50 flex items-center justify-center text-pink-600 shrink-0 border border-pink-100">
+        <DialogContent className="sm:max-w-lg md:max-w-xl max-h-[85vh] overflow-y-auto p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-xl bg-white">
+          <DialogHeader className="pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-pink-50 flex items-center justify-center text-pink-600 shrink-0">
                   <Ticket className="w-5 h-5" />
                 </div>
                 <div>
@@ -761,21 +761,20 @@ export function CouponManagement() {
               </div>
 
               {/* Live Badge Preview */}
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 text-pink-700 font-mono text-xs font-bold border border-pink-100">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 font-mono text-[11px] font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>{formData.code || "CODE"}</span>
                 <span>•</span>
                 <span>
                   {formData.discountType === "PERCENTAGE"
-                    ? `${formData.discountValue || 0}% OFF`
-                    : `৳${formData.discountValue || 0} OFF`}
+                    ? `${formData.discountValue || 0}%`
+                    : `৳${formData.discountValue || 0}`}
                 </span>
               </div>
             </div>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
             {/* Row 1: Code & Discount Type */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
@@ -816,11 +815,10 @@ export function CouponManagement() {
                     onClick={() =>
                       setFormData({ ...formData, discountType: "PERCENTAGE" })
                     }
-                    className={`flex items-center justify-center gap-1 h-8 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                      formData.discountType === "PERCENTAGE"
-                        ? "bg-white text-pink-600 shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
+                    className={`flex items-center justify-center gap-1 h-8 rounded-md text-xs font-bold transition-all cursor-pointer ${formData.discountType === "PERCENTAGE"
+                      ? "bg-white text-pink-600 shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                      }`}
                   >
                     <Percent className="w-3 h-3" /> Percentage
                   </button>
@@ -829,11 +827,10 @@ export function CouponManagement() {
                     onClick={() =>
                       setFormData({ ...formData, discountType: "FLAT" })
                     }
-                    className={`flex items-center justify-center gap-1 h-8 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                      formData.discountType === "FLAT"
-                        ? "bg-white text-emerald-600 shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
+                    className={`flex items-center justify-center gap-1 h-8 rounded-md text-xs font-bold transition-all cursor-pointer ${formData.discountType === "FLAT"
+                      ? "bg-white text-emerald-600 shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                      }`}
                   >
                     <Coins className="w-3 h-3" /> Flat (৳)
                   </button>
@@ -941,14 +938,14 @@ export function CouponManagement() {
                 <div
                   onClick={() => setFormData({ ...formData, isAllProducts: true })}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${formData.isAllProducts
-                      ? "bg-white border-pink-500 shadow-sm ring-2 ring-pink-500/10"
-                      : "bg-white/60 border-slate-200 hover:border-slate-300 text-slate-600"
+                    ? "bg-white border-pink-500 shadow-sm ring-2 ring-pink-500/10"
+                    : "bg-white/60 border-slate-200 hover:border-slate-300 text-slate-600"
                     }`}
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${formData.isAllProducts
-                        ? "bg-pink-50 text-pink-600"
-                        : "bg-slate-100 text-slate-400"
+                      ? "bg-pink-50 text-pink-600"
+                      : "bg-slate-100 text-slate-400"
                       }`}
                   >
                     <Globe className="w-5 h-5" />
@@ -976,14 +973,14 @@ export function CouponManagement() {
                     loadProducts();
                   }}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${!formData.isAllProducts
-                      ? "bg-white border-pink-500 shadow-sm ring-2 ring-pink-500/10"
-                      : "bg-white/60 border-slate-200 hover:border-slate-300 text-slate-600"
+                    ? "bg-white border-pink-500 shadow-sm ring-2 ring-pink-500/10"
+                    : "bg-white/60 border-slate-200 hover:border-slate-300 text-slate-600"
                     }`}
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${!formData.isAllProducts
-                        ? "bg-pink-50 text-pink-600"
-                        : "bg-slate-100 text-slate-400"
+                      ? "bg-pink-50 text-pink-600"
+                      : "bg-slate-100 text-slate-400"
                       }`}
                   >
                     <Package className="w-5 h-5" />
@@ -1074,15 +1071,15 @@ export function CouponManagement() {
                               }
                             }}
                             className={`flex items-center justify-between p-2.5 rounded-xl text-xs cursor-pointer border transition-all ${isSelected
-                                ? "bg-pink-50/80 border-pink-300 font-bold text-pink-900 shadow-2xs"
-                                : "bg-white border-slate-200 hover:bg-slate-100/60 text-slate-700"
+                              ? "bg-pink-50/80 border-pink-300 font-bold text-pink-900 shadow-2xs"
+                              : "bg-white border-slate-200 hover:bg-slate-100/60 text-slate-700"
                               }`}
                           >
                             <div className="flex items-center gap-2.5 truncate max-w-[420px]">
                               <div
                                 className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors ${isSelected
-                                    ? "bg-pink-600 border-pink-600 text-white"
-                                    : "border-slate-300 bg-white"
+                                  ? "bg-pink-600 border-pink-600 text-white"
+                                  : "border-slate-300 bg-white"
                                   }`}
                               >
                                 {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -1218,10 +1215,8 @@ export function CouponManagement() {
               />
             </div>
 
-            </div>
-
-            {/* Fixed Modern Footer */}
-            <div className="px-6 py-3.5 border-t border-slate-100 bg-slate-50/90 backdrop-blur-xs flex items-center justify-between shrink-0">
+            {/* Sticky Modern Footer */}
+            <div className="sticky bottom-0 -mx-5 -mb-5 md:-mx-7 md:-mb-7 z-20 bg-white/95 backdrop-blur-md px-5 md:px-7 py-3.5 border-t border-slate-100 flex items-center justify-between">
               <div className="text-xs text-slate-500 font-medium hidden sm:block">
                 Scope:{" "}
                 <span className="font-bold text-slate-800">
@@ -1236,7 +1231,7 @@ export function CouponManagement() {
                   type="button"
                   variant="outline"
                   onClick={() => setIsDialogOpen(false)}
-                  className="rounded-xl h-10 px-5 border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer text-xs font-semibold"
+                  className="rounded-xl h-10 px-5 border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer text-xs font-semibold"
                 >
                   Cancel
                 </Button>

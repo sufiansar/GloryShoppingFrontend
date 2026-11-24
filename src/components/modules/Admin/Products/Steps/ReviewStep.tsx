@@ -3,9 +3,10 @@ import Image from "next/image";
 
 interface ReviewStepProps {
   formData: any;
+  mode?: "create" | "edit";
 }
 
-export default function ReviewStep({ formData }: ReviewStepProps) {
+export default function ReviewStep({ formData, mode = "create" }: ReviewStepProps) {
   // Check for critical missing fields
   const missingFields = [];
   if (!formData.name) missingFields.push("Product Name");
@@ -44,13 +45,15 @@ export default function ReviewStep({ formData }: ReviewStepProps) {
                 Final Review
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Review all details before publishing this product
+                {mode === "edit"
+                  ? "Review all details before saving updates to this product"
+                  : "Review all details before publishing this product"}
               </p>
             </div>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 dark:bg-emerald-950/30 dark:text-emerald-400">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            Ready to Publish
+            {mode === "edit" ? "Ready to Update" : "Ready to Publish"}
           </span>
         </div>
 
