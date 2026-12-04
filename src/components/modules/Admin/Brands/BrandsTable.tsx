@@ -88,119 +88,158 @@ export default function BrandsTable({
  router.push(`/admin/dashboard/brand/brand-management?${params.toString()}`);
  };
 
- if (brands.length === 0) {
- return (
- <div className="border rounded-lg p-8 text-center">
- <p className="text-muted-foreground">No brands found</p>
- </div>
- );
- }
+  if (brands.length === 0) {
+    return (
+      <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-xs">
+        <p className="text-sm font-medium text-slate-500">No brands found</p>
+      </div>
+    );
+  }
 
- return (
- <>
- <div className="rounded-[2.5rem] bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-white/40 dark:border-slate-800/50 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-1000">
- <div className="overflow-x-auto scrollbar-premium">
- <Table>
- <TableHeader>
- <TableRow className="border-b border-slate-200/30 dark:border-slate-800/30 hover:bg-transparent px-6 text-left">
- <TableHead className="w-24 py-6 pl-8 text-sm font-medium text-slate-400">Logo</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Name</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Slug</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Country</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Created At</TableHead>
- <TableHead className="text-right py-6 pr-8 text-sm font-medium text-slate-400">Actions</TableHead>
- </TableRow>
- </TableHeader>
- <TableBody>
- {brands.map((brand) => (
- <TableRow key={brand.id} className="premium-table-row border-b border-slate-100/30 dark:border-slate-800/20 group/row">
- <TableCell className="py-5 pl-8">
- <div className="relative w-12 h-12 bg-white/80 dark:bg-slate-800/80 rounded-2xl p-1.5 shadow-sm ring-1 ring-slate-100 dark:ring-slate-700 transition-all duration-500 group-hover/row:scale-110 group-hover/row:rotate-6 group-hover/row:shadow-primary-custom/20">
- {brand.logoUrl ? (
- <Image
- src={brand.logoUrl}
- alt={brand.name}
- fill
- className="object-contain p-1"
- />
- ) : (
- <div className="w-full h-full flex items-center justify-center">
- <span className="text-sm font-medium text-slate-300 leading-none">ID</span>
- </div>
- )}
- </div>
- </TableCell>
- <TableCell>
- <span className="text-sm font-medium text-slate-900 dark:text-white group-hover/row:text-primary-custom transition-colors">
- {brand.name}
- </span>
- </TableCell>
- <TableCell>
- <code className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 rounded font-mono text-sm text-primary-custom w-fit">
- {brand.slug ||"—"}
- </code>
- </TableCell>
- <TableCell>
- {brand.country ? (
- <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-custom/5 text-primary-custom rounded-full text-sm font-medium border border-primary-custom/10">
- {brand.country}
- </div>
- ) : (
- <span className="text-sm font-bold text-slate-400 italic">—</span>
- )}
- </TableCell>
- <TableCell>
- <div className="flex flex-col">
- <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
- {new Date(brand.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
- </span>
- </div>
- </TableCell>
- <TableCell className="text-right pr-8">
- <DropdownMenu>
- <DropdownMenuTrigger asChild>
- <Button variant="ghost"size="icon"className="h-10 w-10 hover:bg-white dark:hover:bg-slate-800 rounded-xl shadow-sm transition-all active:scale-90">
- <MoreVertical className="h-5 w-5 text-slate-400"/>
- </Button>
- </DropdownMenuTrigger>
- <DropdownMenuContent align="end"className="w-56 p-2 rounded-2xl border-white/20 dark:border-slate-800/50 backdrop-blur-3xl glass-card animate-in zoom-in-95 duration-200">
- <DropdownMenuItem
- onClick={() => handleView(brand)}
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
- >
- <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
- <Eye className="h-4 w-4 text-blue-500"/>
- </div>
- View
- </DropdownMenuItem>
- <DropdownMenuItem 
- onClick={() => handleEdit(brand)}
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
- >
- <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
- <Edit className="h-4 w-4 text-amber-500"/>
- </div>
- Edit
- </DropdownMenuItem>
- <div className="h-[1px] bg-slate-100 dark:bg-slate-800/50 my-1 mx-2"/>
- <DropdownMenuItem
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-rose-500/10 focus:text-rose-500 transition-all cursor-pointer font-bold text-rose-500"
- onClick={() => handleDeleteClick(brand)}
- >
- <div className="h-8 w-8 rounded-lg bg-rose-500/10 flex items-center justify-center">
- <Trash2 className="h-4 w-4"/>
- </div>
- Delete
- </DropdownMenuItem>
- </DropdownMenuContent>
- </DropdownMenu>
- </TableCell>
- </TableRow>
- ))}
- </TableBody>
- </Table>
- </div>
- </div>
+  return (
+    <>
+      <div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader className="bg-slate-50/90 border-b border-slate-200/80">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="w-20 py-3.5 pl-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Logo
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Name
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Slug
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Country
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Created At
+                </TableHead>
+                <TableHead className="py-3.5 pr-5 text-right text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Actions
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {brands.map((brand) => (
+                <TableRow
+                  key={brand.id}
+                  className="border-b border-slate-100 hover:bg-pink-50/25 transition-colors group"
+                >
+                  <TableCell className="py-3.5 pl-5">
+                    <div className="relative w-11 h-11 bg-slate-50 rounded-xl p-1 border border-slate-200/80 shrink-0">
+                      {brand.logoUrl ? (
+                        <Image
+                          src={brand.logoUrl}
+                          alt={brand.name}
+                          fill
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <span className="text-xs font-bold text-slate-300">
+                            ID
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </TableCell>
+                  <TableCell className="py-3.5">
+                    <span className="text-sm font-semibold text-slate-900 group-hover:text-[#ca428b] transition-colors">
+                      {brand.name}
+                    </span>
+                  </TableCell>
+                  <TableCell className="py-3.5">
+                    <code className="px-2 py-0.5 bg-slate-100 rounded font-mono text-xs text-slate-600">
+                      {brand.slug || "—"}
+                    </code>
+                  </TableCell>
+                  <TableCell className="py-3.5 whitespace-nowrap">
+                    {brand.country ? (
+                      <span className="inline-flex items-center px-2.5 py-0.5 bg-pink-50 text-[#ca428b] rounded-full text-xs font-semibold border border-pink-200/70">
+                        {brand.country}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-slate-400">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="py-3.5 whitespace-nowrap">
+                    <span className="text-xs font-medium text-slate-600">
+                      {new Date(brand.createdAt).toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </TableCell>
+                  <TableCell className="py-3.5 pr-5 text-right whitespace-nowrap">
+                    <div className="inline-flex items-center justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
+                        onClick={() => handleView(brand)}
+                        title="View"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-lg text-slate-600 hover:text-[#ca428b] hover:bg-pink-50 cursor-pointer"
+                        onClick={() => handleEdit(brand)}
+                        title="Edit"
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                          >
+                            <MoreVertical className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          className="w-44 p-1.5 rounded-xl bg-white border border-slate-200 shadow-lg"
+                        >
+                          <DropdownMenuItem
+                            onClick={() => handleView(brand)}
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-blue-600" />
+                            View
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => handleEdit(brand)}
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          >
+                            <Edit className="h-3.5 w-3.5 text-amber-600" />
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 focus:text-rose-600 focus:bg-rose-50 cursor-pointer"
+                            onClick={() => handleDeleteClick(brand)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
 
  {/* Pagination */}
  {totalPages > 0 && (

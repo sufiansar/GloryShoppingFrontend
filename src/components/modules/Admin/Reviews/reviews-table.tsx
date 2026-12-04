@@ -120,171 +120,197 @@ export function ReviewsTable({ initialData, pagination }: ReviewsTableProps) {
 
  return (
  <div className="space-y-8">
- {/* Table Section - Premium Hybrid-List UI */}
- <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm overflow-hidden">
- <div className="overflow-x-auto scrollbar-premium">
- <Table>
- <TableHeader>
- <TableRow className="border-b border-slate-200/30 dark:border-slate-800/30 hover:bg-transparent">
- <TableHead className="py-6 pl-8 text-sm font-medium text-slate-400">Customer</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Rating & Review</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Product</TableHead>
- <TableHead className="py-6 text-sm font-medium text-slate-400">Temporal Data</TableHead>
- <TableHead className="text-right py-6 pr-8 text-sm font-medium text-slate-400">Operations</TableHead>
- </TableRow>
- </TableHeader>
- <TableBody>
- {reviews.length === 0 ? (
- <TableRow>
- <TableCell colSpan={5} className="text-center py-20">
- <div className="flex flex-col items-center gap-2">
- <span className="text-sm font-medium text-slate-400">Empty Feedback Domain</span>
- <p className="text-sm font-bold text-slate-500">No testimonials found for this query.</p>
- </div>
- </TableCell>
- </TableRow>
- ) : (
- reviews.map((review) => (
- <TableRow key={review.id} className="premium-table-row border-b border-slate-100/30 dark:border-slate-800/20 group/row">
- <TableCell className="py-5 pl-8">
- <div className="flex items-center gap-4">
- <div className="relative group/avatar">
- <div className="absolute inset-0 bg-primary-custom/20 blur-lg rounded-full opacity-0 group-hover/avatar:opacity-100 transition-opacity"/>
- <Avatar className="h-12 w-12 rounded-2xl border-2 border-white dark:border-slate-800 shadow-sm relative z-10">
- <AvatarImage src={review.user.avatar} className="object-cover"/>
- <AvatarFallback className="bg-slate-100 dark:bg-slate-800 text-slate-400 font-medium">
- {review.user.name.charAt(0).toUpperCase()}
- </AvatarFallback>
- </Avatar>
- </div>
- <div className="flex flex-col">
- <span className="text-sm font-medium text-slate-900 dark:text-white truncate max-w-[140px]">
- {review.user.name}
- </span>
- <span className="text-sm font-bold text-slate-400 er">
- {review.user.email}
- </span>
- </div>
- </div>
- </TableCell>
- <TableCell>
- <div className="flex flex-col gap-2 max-w-[300px]">
- <div className="flex items-center gap-3">
- {getRatingStars(review.rating)}
- <Badge className={`rounded-lg font-medium text-[8px] tracking-[0.1em] px-2 py-0.5 ${
- review.status ==="published"?"bg-emerald-500/10 text-emerald-600 border-emerald-500/20":
- review.status ==="pending"?"bg-amber-500/10 text-amber-600 border-amber-500/20":
-"bg-slate-500/10 text-slate-600 border-slate-500/20"
- }`}>
- {review.status}
- </Badge>
- </div>
- <div className="bg-white/30 dark:bg-slate-800/30 p-3 rounded-2xl border border-white/20 shadow-xs">
- {review.title && (
- <div className="text-sm font-medium text-slate-900 dark:text-white mb-1">
- {review.title}
- </div>
- )}
- <p className="text-[11px] font-medium text-slate-500 line-clamp-2 leading-relaxed">
- {review.comment}
- </p>
- </div>
- </div>
- </TableCell>
- <TableCell>
- <div className="flex items-center gap-3 group/product cursor-pointer">
- <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-xs shrink-0 group-hover/product:scale-110 transition-transform duration-500">
- {review.product.image ? (
- <img
- src={review.product.image}
- alt={review.product.name}
- className="h-full w-full object-cover"
- />
- ) : (
- <Package className="h-full w-full p-2 text-slate-300"/>
- )}
- </div>
- <div className="flex flex-col overflow-hidden">
- <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate max-w-[150px] group-hover/product:text-primary-custom transition-colors">
- {review.product.name}
- </span>
- <span className="text-[9px] font-bold text-slate-400">
- {review.product.id.slice(0, 8)}...
- </span>
- </div>
- </div>
- </TableCell>
- <TableCell>
- <div className="flex flex-col gap-1">
- <div className="flex items-center gap-2 text-slate-500">
- <Calendar className="h-3 w-3"/>
- <span className="text-sm font-medium whitespace-nowrap">
- {formatDate(new Date(review.createdAt),"MMM d, yyyy")}
- </span>
- </div>
- <div className="flex items-center gap-2 text-slate-400">
- <History className="h-3 w-3"/>
- <span className="text-[9px] font-bold">
- Updated {formatDate(new Date(review.updatedAt),"HH:mm")}
- </span>
- </div>
- </div>
- </TableCell>
- <TableCell className="text-right pr-8">
- <DropdownMenu>
- <DropdownMenuTrigger asChild>
- <Button variant="ghost"className="h-10 w-10 rounded-xl hover:bg-white dark:hover:bg-slate-800 shadow-sm transition-all active:scale-90 p-0">
- <MoreVertical className="h-5 w-5 text-slate-400"/>
- </Button>
- </DropdownMenuTrigger>
- <DropdownMenuContent align="end"className="w-56 p-2 rounded-2xl border-white/20 dark:border-slate-800/50 backdrop-blur-3xl glass-card">
- <DropdownMenuLabel className="text-sm font-medium text-slate-400 px-3 py-2">Operations</DropdownMenuLabel>
- <DropdownMenuItem
- onClick={() => {
- setSelectedReview(review);
- setIsDetailsModalOpen(true);
- }}
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
- >
- <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
- <Eye className="h-4 w-4 text-blue-500"/>
- </div>
- View Dossier
- </DropdownMenuItem>
- <DropdownMenuItem
- onClick={() => {
- setSelectedReview(review);
- setIsEditModalOpen(true);
- }}
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-amber-500/10 focus:text-amber-600 transition-all cursor-pointer font-bold"
- >
- <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
- <Edit className="h-4 w-4 text-amber-500"/>
- </div>
- Update Record
- </DropdownMenuItem>
- <DropdownMenuSeparator className="mx-2 bg-slate-100 dark:bg-slate-800/50"/>
- <DropdownMenuItem
- onClick={() => {
- setSelectedReview(review);
- setIsDeleteModalOpen(true);
- }}
- className="flex items-center gap-3 p-3 rounded-xl focus:bg-rose-500/10 focus:text-rose-500 transition-all cursor-pointer font-bold text-rose-500"
- >
- <div className="h-8 w-8 rounded-lg bg-rose-500/10 flex items-center justify-center">
- <Trash2 className="h-4 w-4"/>
- </div>
- Purge Entry
- </DropdownMenuItem>
- </DropdownMenuContent>
- </DropdownMenu>
- </TableCell>
- </TableRow>
- ))
- )}
- </TableBody>
- </Table>
- </div>
+      {/* Reviews Table - Clean White Card */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader className="bg-slate-50/90 border-b border-slate-200/80">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="py-3.5 pl-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Customer
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Rating &amp; Review
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Product
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Date
+                </TableHead>
+                <TableHead className="py-3.5 pr-5 text-right text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Actions
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {reviews.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center py-16">
+                    <div className="flex flex-col items-center gap-1.5">
+                      <span className="text-sm font-semibold text-slate-700">
+                        No Reviews Found
+                      </span>
+                      <p className="text-xs text-slate-500">
+                        No reviews match the selected filters.
+                      </p>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                reviews.map((review) => (
+                  <TableRow
+                    key={review.id}
+                    className="border-b border-slate-100 hover:bg-pink-50/25 transition-colors group"
+                  >
+                    <TableCell className="py-3.5 pl-5">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-10 w-10 rounded-xl border border-slate-200/80 shrink-0">
+                          <AvatarImage
+                            src={review.user.avatar}
+                            className="object-cover"
+                          />
+                          <AvatarFallback className="bg-pink-50 text-[#ca428b] font-bold text-xs">
+                            {review.user.name.charAt(0).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-900 truncate max-w-[140px]">
+                            {review.user.name}
+                          </p>
+                          <p className="text-xs text-slate-500 truncate max-w-[160px]">
+                            {review.user.email}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-3.5">
+                      <div className="flex flex-col gap-1.5 max-w-[300px]">
+                        <div className="flex items-center gap-2.5">
+                          {getRatingStars(review.rating)}
+                          <Badge
+                            variant="outline"
+                            className={`rounded-full text-[10px] font-semibold px-2 py-0 ${
+                              review.status === "published"
+                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                : review.status === "pending"
+                                  ? "bg-amber-50 text-amber-700 border-amber-200"
+                                  : "bg-slate-100 text-slate-600 border-slate-200"
+                            }`}
+                          >
+                            {review.status}
+                          </Badge>
+                        </div>
+                        <div className="bg-slate-50/80 px-3 py-2 rounded-xl border border-slate-200/60">
+                          {review.title && (
+                            <p className="text-xs font-semibold text-slate-900 mb-0.5">
+                              {review.title}
+                            </p>
+                          )}
+                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                            {review.comment}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-10 w-10 rounded-xl bg-slate-50 border border-slate-200/80 overflow-hidden shrink-0">
+                          {review.product.image ? (
+                            <img
+                              src={review.product.image}
+                              alt={review.product.name}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Package className="h-full w-full p-2 text-slate-300" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-slate-800 truncate max-w-[150px] group-hover:text-[#ca428b] transition-colors">
+                            {review.product.name}
+                          </p>
+                          <code className="text-[10px] font-mono text-slate-400">
+                            {review.product.id.slice(0, 8)}...
+                          </code>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-3.5 whitespace-nowrap">
+                      <div className="flex flex-col gap-0.5">
+                        <div className="flex items-center gap-1.5 text-slate-700">
+                          <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                          <span className="text-xs font-medium">
+                            {formatDate(new Date(review.createdAt), "MMM d, yyyy")}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-slate-400">
+                          <History className="h-3 w-3" />
+                          <span className="text-[11px]">
+                            Updated{" "}
+                            {formatDate(new Date(review.updatedAt), "HH:mm")}
+                          </span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-3.5 pr-5 text-right whitespace-nowrap">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                          >
+                            <MoreVertical className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          className="w-44 p-1.5 rounded-xl bg-white border border-slate-200 shadow-lg"
+                        >
+                          <DropdownMenuLabel className="text-xs font-semibold text-slate-400 px-2.5 py-1.5">
+                            Operations
+                          </DropdownMenuLabel>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setSelectedReview(review);
+                              setIsDetailsModalOpen(true);
+                            }}
+                            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-blue-600" />
+                            View Dossier
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setSelectedReview(review);
+                              setIsEditModalOpen(true);
+                            }}
+                            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          >
+                            <Edit className="h-3.5 w-3.5 text-amber-600" />
+                            Update Record
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator className="my-1 bg-slate-100" />
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setSelectedReview(review);
+                              setIsDeleteModalOpen(true);
+                            }}
+                            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-rose-600 focus:text-rose-600 focus:bg-rose-50 cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Delete Entry
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
 
  {pagination && (
  <div className="p-8 bg-slate-50/30 dark:bg-slate-900/10 border-t border-slate-100 dark:border-slate-800/30">

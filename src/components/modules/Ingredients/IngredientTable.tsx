@@ -119,143 +119,180 @@ export default function IngredientTable({
 
   return (
     <div className="animate-in fade-in duration-700">
-      <form onSubmit={handleSearch} className="mb-8 flex items-center gap-4 bg-white/20 dark:bg-slate-800/20 p-4 rounded-3xl border border-white/40 dark:border-slate-800/50 shadow-inner">
-        <div className="relative flex-1 group">
-          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 group-focus-within:text-primary-custom transition-colors" />
+      <form
+        onSubmit={handleSearch}
+        className="mb-5 flex flex-wrap items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs"
+      >
+        <div className="relative flex-1 min-w-[220px]">
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <Input
-            placeholder="Search ingredients globally..."
+            placeholder="Search ingredients..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-11 h-12 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md border-white/20 dark:border-slate-800/50 rounded-xl shadow-inner focus-visible:ring-primary-custom/30 font-medium text-slate-700 dark:text-slate-300 transition-all duration-300"
+            className="pl-10 h-10 bg-slate-50/70 border-slate-200 rounded-xl text-sm focus-visible:ring-[#ca428b]/25"
           />
         </div>
-        <Button type="submit" className="h-12 px-8 rounded-xl bg-primary-custom text-white hover:bg-primary-custom/80 transition-all font-bold">Search</Button>
+        <Button
+          type="submit"
+          className="h-10 px-6 rounded-xl bg-[#ca428b] hover:bg-[#b5377b] text-white font-semibold cursor-pointer"
+        >
+          Search
+        </Button>
         {currentSearch && (
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             onClick={() => {
               setSearch("");
               router.push("/admin/dashboard/ingredients");
             }}
-            className="h-12 px-6 rounded-xl hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-all font-bold text-slate-500"
+            className="h-10 px-4 rounded-xl border-slate-200 text-slate-600 cursor-pointer"
           >
             Clear
           </Button>
         )}
       </form>
 
-      <div className="overflow-x-auto scrollbar-premium">
-        <Table>
-          <TableHeader>
-            <TableRow className="border-b border-slate-200/30 dark:border-slate-800/30 hover:bg-transparent">
-              <TableHead className="py-4 pl-8 text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</TableHead>
-              <TableHead className="py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Description</TableHead>
-              <TableHead className="py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Safety Level</TableHead>
-              <TableHead className="py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</TableHead>
-              <TableHead className="text-right py-4 pr-8 text-xs font-semibold text-slate-500 uppercase tracking-wider w-25">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {ingredients.map((ingredient) => (
-              <TableRow key={ingredient.id} className="premium-table-row border-b border-slate-100/30 dark:border-slate-800/20 group/row">
-                <TableCell className="py-4 pl-8 font-bold text-slate-900 dark:text-white">{ingredient.name}</TableCell>
-                <TableCell className="max-w-xs truncate text-sm text-slate-500">
-                  {ingredient.description || "No description provided"}
-                </TableCell>
-                <TableCell>
-                  <div className={`inline-flex items-center justify-center px-3 py-1 rounded-xl font-bold text-[10px] tracking-widest uppercase border ${
-                    ingredient.safetyLevel === 'SAFE' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' :
-                    ingredient.safetyLevel === 'MODERATE' ? 'bg-amber-500/10 text-amber-600 border-amber-500/20' :
-                    ingredient.safetyLevel === 'RESTRICTED' ? 'bg-rose-500/10 text-rose-600 border-rose-500/20' :
-                    'bg-slate-500/10 text-slate-600 border-slate-500/20'
-                  }`}>
-                    {ingredient.safetyLevel}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <div className={`inline-flex items-center justify-center px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-widest border ${
-                     ingredient.isActive ? 'bg-primary-custom/10 text-primary-custom border-primary-custom/20' : 'bg-slate-200/50 text-slate-500 border-slate-300/50'
-                  }`}>
-                    {ingredient.isActive ? "Active" : "Inactive"}
-                  </div>
-                </TableCell>
-                <TableCell className="text-right pr-8">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-10 w-10 p-0 rounded-xl hover:bg-white dark:hover:bg-slate-800 shadow-sm transition-all active:scale-90">
-                        <MoreHorizontal className="h-5 w-5 text-slate-400" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl border-white/20 dark:border-slate-800/50 backdrop-blur-3xl glass-card animate-in zoom-in-95 duration-200">
-                      <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-3 py-2">Operations</DropdownMenuLabel>
-                      <DropdownMenuItem
-                        className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
-                        onClick={() =>
-                          router.push(
-                            `/admin/dashboard/ingredients/${ingredient.id}`,
-                          )
-                        }
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                          <Eye className="h-4 w-4 text-blue-500" />
-                        </div>
-                        View
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
-                        onClick={() =>
-                          router.push(
-                            `/admin/dashboard/ingredients/${ingredient.id}/edit`,
-                          )
-                        }
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                          <Edit className="h-4 w-4 text-emerald-500" />
-                        </div>
-                        Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="flex items-center gap-3 p-3 rounded-xl focus:bg-primary-custom/10 focus:text-primary-custom transition-all cursor-pointer font-bold"
-                        onClick={() =>
-                          router.push(`/admin/dashboard/ingredients/join`)
-                        }
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                          <LinkIcon className="h-4 w-4 text-amber-500" />
-                        </div>
-                        Link to Products
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator className="mx-2 bg-slate-100 dark:bg-slate-800/50" />
-                      <DropdownMenuItem
-                        className="flex items-center gap-3 p-3 rounded-xl focus:bg-rose-500/10 focus:text-rose-500 transition-all cursor-pointer font-bold text-rose-500"
-                        onClick={() => {
-                          setIngredientToDelete(ingredient.id!);
-                          setDeleteDialogOpen(true);
-                        }}
-                      >
-                        <div className="h-8 w-8 rounded-lg bg-rose-500/10 flex items-center justify-center">
-                          <Trash2 className="h-4 w-4" />
-                        </div>
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+      <div className="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader className="bg-slate-50/90 border-b border-slate-200/80">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="py-3.5 pl-5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Name
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Description
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Safety Level
+                </TableHead>
+                <TableHead className="py-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  Status
+                </TableHead>
+                <TableHead className="py-3.5 pr-5 text-right text-[11px] font-bold uppercase tracking-wider text-slate-500 w-24">
+                  Actions
+                </TableHead>
               </TableRow>
-            ))}
-            {ingredients.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center py-24">
-                   <div className="flex flex-col items-center gap-2">
-                      <Search className="h-10 w-10 text-slate-200" />
-                      <span className="text-sm font-semibold text-slate-600 mt-2">No ingredients found</span>
-                   </div>
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {ingredients.map((ingredient) => (
+                <TableRow
+                  key={ingredient.id}
+                  className="border-b border-slate-100 hover:bg-pink-50/25 transition-colors group"
+                >
+                  <TableCell className="py-3.5 pl-5 font-semibold text-sm text-slate-900 group-hover:text-[#ca428b] transition-colors">
+                    {ingredient.name}
+                  </TableCell>
+                  <TableCell className="py-3.5 max-w-xs truncate text-xs text-slate-500">
+                    {ingredient.description || "No description provided"}
+                  </TableCell>
+                  <TableCell className="py-3.5 whitespace-nowrap">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold text-xs border ${
+                        ingredient.safetyLevel === "SAFE"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : ingredient.safetyLevel === "MODERATE"
+                            ? "bg-amber-50 text-amber-700 border-amber-200"
+                            : ingredient.safetyLevel === "RESTRICTED"
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : "bg-slate-100 text-slate-600 border-slate-200"
+                      }`}
+                    >
+                      {ingredient.safetyLevel}
+                    </span>
+                  </TableCell>
+                  <TableCell className="py-3.5 whitespace-nowrap">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+                        ingredient.isActive
+                          ? "bg-pink-50 text-[#ca428b] border-pink-200"
+                          : "bg-slate-100 text-slate-600 border-slate-200"
+                      }`}
+                    >
+                      {ingredient.isActive ? "Active" : "Inactive"}
+                    </span>
+                  </TableCell>
+                  <TableCell className="py-3.5 pr-5 text-right whitespace-nowrap">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+                        >
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="end"
+                        className="w-48 p-1.5 rounded-xl bg-white border border-slate-200 shadow-lg"
+                      >
+                        <DropdownMenuLabel className="text-xs font-semibold text-slate-400 px-2.5 py-1.5">
+                          Operations
+                        </DropdownMenuLabel>
+                        <DropdownMenuItem
+                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          onClick={() =>
+                            router.push(
+                              `/admin/dashboard/ingredients/${ingredient.id}`,
+                            )
+                          }
+                        >
+                          <Eye className="h-3.5 w-3.5 text-blue-600" />
+                          View
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          onClick={() =>
+                            router.push(
+                              `/admin/dashboard/ingredients/${ingredient.id}/edit`,
+                            )
+                          }
+                        >
+                          <Edit className="h-3.5 w-3.5 text-emerald-600" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                          onClick={() =>
+                            router.push(`/admin/dashboard/ingredients/join`)
+                          }
+                        >
+                          <LinkIcon className="h-3.5 w-3.5 text-amber-600" />
+                          Link to Products
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator className="my-1 bg-slate-100" />
+                        <DropdownMenuItem
+                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-rose-600 focus:text-rose-600 focus:bg-rose-50 cursor-pointer"
+                          onClick={() => {
+                            setIngredientToDelete(ingredient.id!);
+                            setDeleteDialogOpen(true);
+                          }}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+              {ingredients.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center py-16">
+                    <div className="flex flex-col items-center gap-2">
+                      <Search className="h-8 w-8 text-slate-300" />
+                      <span className="text-sm font-semibold text-slate-600">
+                        No ingredients found
+                      </span>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       {pagination.totalPages > 1 && (
