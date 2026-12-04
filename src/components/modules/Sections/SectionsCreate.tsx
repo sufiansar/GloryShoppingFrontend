@@ -23,11 +23,8 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   Plus,
-  X,
-  Image as ImageIcon,
   Upload,
   Loader2,
   Trash2,
@@ -35,11 +32,11 @@ import {
   Settings2,
   CheckCircle2,
   Info,
+  Sparkles,
 } from "lucide-react";
 import { SECTION_TYPE } from "@/types/section.interface";
 import { createSection } from "@/action/section/section.action";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 
 const createSchema = z.object({
   type: z.nativeEnum(SECTION_TYPE),
@@ -53,7 +50,17 @@ const createSchema = z.object({
   secondaryColor: z.string().optional(),
 });
 
-export default function CreateSectionForm() {
+interface CreateSectionFormProps {
+  onSuccess?: () => void;
+  onCancel?: () => void;
+  isModal?: boolean;
+}
+
+export default function CreateSectionForm({
+  onSuccess,
+  onCancel,
+  isModal = false,
+}: CreateSectionFormProps) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -181,18 +188,22 @@ export default function CreateSectionForm() {
       });
 
       const result = await createSection(formData);
-      if (result.success) {
-        toast.success("✅ Section created successfully!");
+      if (result?.success || result?.id || result?.data?.id) {
+        toast.success("Section created successfully!");
         form.reset();
         setSelectedFiles([]);
-        router.push("/");
-        router.refresh();
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          router.push("/");
+          router.refresh();
+        }
       } else {
-        toast.error("❌ Failed to create section. Please try again.");
+        toast.error("Failed to create section. Please try again.");
       }
     } catch (error) {
       console.error("Error creating section:", error);
-      toast.error("❌ Failed to create section. Please try again.");
+      toast.error("Failed to create section. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -201,13 +212,13 @@ export default function CreateSectionForm() {
   const getTypeDescription = (type: SECTION_TYPE) => {
     switch (type) {
       case SECTION_TYPE.HERO:
-        return "Main banner section for the homepage";
+        return "Main banner section displayed at the top of the homepage";
       case SECTION_TYPE.PROMOTIONAL:
-        return "Promotional banners and special offers";
+        return "Promotional banners and special seasonal offers";
       case SECTION_TYPE.BENEFITS:
-        return "Showcase benefits or features";
+        return "Showcase customer benefits or brand highlights";
       case SECTION_TYPE.NEW_ARRIVALS:
-        return "Display new products or arrivals";
+        return "Highlight new arrivals or curated visual blocks";
       default:
         return "";
     }
@@ -222,84 +233,119 @@ export default function CreateSectionForm() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-700">
-      <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-8 md:p-12 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 shadow-sm relative overflow-hidden">
-        {/* Decorative Element */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-custom/5 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10">
-          <div className="flex items-center gap-4 mb-10">
-            <div className="h-14 w-14 rounded-2xl bg-primary-custom/10 dark:bg-primary-custom/20 flex items-center justify-center border border-primary-custom/20 shadow-inner">
-              <LayoutGrid className="h-7 w-7 text-primary-custom" />
+    <div className={isModal ? "w-full" : "w-full max-w-5xl mx-auto p-4 md:p-6"}>
+      <div
+        className={
+          isModal
+            ? "w-full"
+            : "bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 md:p-8"
+        }
+      >
+        {/* Standalone Header (hidden inside modal since DialogHeader shows it) */}
+        {!isModal && (
+          <div className="flex items-center gap-3.5 pb-6 mb-6 border-b border-slate-100">
+            <div className="h-12 w-12 rounded-2xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#ca428b] shrink-0">
+              <LayoutGrid className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Create Image Section</h1>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] -mt-1">
-                Upload images to create a section. Only section type and images are required.
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+                Create Image Section
+              </h1>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Upload section banners for your storefront. Only section type and at least one image are required.
               </p>
             </div>
           </div>
+        )}
 
-          <Form {...form}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                form.handleSubmit(handleSubmit)(e);
-              }}
-              className="space-y-10"
-            >
-              {/* Section Type Panel */}
-              <div className="bg-white/40 dark:bg-slate-800/20 p-6 rounded-3xl border border-white/40 dark:border-slate-800/50">
-                <FormField
-                  control={form.control}
-                  name="type"
-                  render={({ field }) => (
-                    <FormItem className="space-y-3">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Settings2 className="h-4 w-4 text-primary-custom" />
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400">Section Type *</FormLabel>
-                      </div>
-                      <Select onValueChange={field.onChange} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md border-white/20 dark:border-slate-800/50 rounded-2xl shadow-inner focus:ring-primary-custom/30 font-bold transition-all duration-300">
-                            <SelectValue placeholder="Select section type" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent className="rounded-2xl border-white/20 dark:border-slate-800/50 backdrop-blur-2xl">
-                          <SelectItem value={SECTION_TYPE.HERO} className="rounded-xl font-bold uppercase text-[10px] tracking-widest">Hero Banner</SelectItem>
-                          <SelectItem value={SECTION_TYPE.PROMOTIONAL} className="rounded-xl font-bold uppercase text-[10px] tracking-widest">Promotional</SelectItem>
-                          <SelectItem value={SECTION_TYPE.BENEFITS} className="rounded-xl font-bold uppercase text-[10px] tracking-widest">Benefits</SelectItem>
-                          <SelectItem value={SECTION_TYPE.NEW_ARRIVALS} className="rounded-xl font-bold uppercase text-[10px] tracking-widest">New Arrivals</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <div className="flex items-center gap-2 px-1">
-                        <Info className="h-3 w-3 text-primary-custom/60" />
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter opacity-70">
-                          {getTypeDescription(field.value)}
-                        </p>
-                      </div>
-                      <FormMessage className="text-[10px] uppercase font-black tracking-widest text-rose-500 ml-1" />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              {/* Images Selection Panel */}
-              <div className="bg-white/40 dark:bg-slate-800/20 p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 space-y-6">
-                <div className="flex items-center justify-between px-1">
-                  <div className="flex items-center gap-2">
-                    <Upload className="h-5 w-5 text-primary-custom" />
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 m-0">Images *</FormLabel>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200/50 dark:border-slate-700/50">
-                    {selectedFiles.length} image{selectedFiles.length !== 1 ? "s" : ""}
-                  </span>
+        <Form {...form}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              form.handleSubmit(handleSubmit)(e);
+            }}
+            className="space-y-6"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {/* Left Column: Section Type & Image Uploader */}
+              <div className="lg:col-span-7 space-y-5">
+                {/* Section Type Panel */}
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 md:p-5">
+                  <FormField
+                    control={form.control}
+                    name="type"
+                    render={({ field }) => (
+                      <FormItem className="space-y-2.5">
+                        <div className="flex items-center gap-2">
+                          <Settings2 className="h-4 w-4 text-[#ca428b]" />
+                          <FormLabel className="text-xs font-bold uppercase tracking-wider text-slate-600 m-0">
+                            Section Type *
+                          </FormLabel>
+                        </div>
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value}
+                        >
+                          <FormControl>
+                            <SelectTrigger className="w-full h-10 bg-white border-slate-200 rounded-xl font-semibold text-sm text-slate-900 focus:ring-[#ca428b]/25">
+                              <SelectValue placeholder="Select section type" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="rounded-xl">
+                            <SelectItem
+                              value={SECTION_TYPE.HERO}
+                              className="font-medium text-sm"
+                            >
+                              Hero Banner
+                            </SelectItem>
+                            <SelectItem
+                              value={SECTION_TYPE.PROMOTIONAL}
+                              className="font-medium text-sm"
+                            >
+                              Promotional
+                            </SelectItem>
+                            <SelectItem
+                              value={SECTION_TYPE.BENEFITS}
+                              className="font-medium text-sm"
+                            >
+                              Benefits
+                            </SelectItem>
+                            <SelectItem
+                              value={SECTION_TYPE.NEW_ARRIVALS}
+                              className="font-medium text-sm"
+                            >
+                              New Arrivals
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                          <Info className="h-3.5 w-3.5 text-[#ca428b] shrink-0" />
+                          <span>{getTypeDescription(field.value)}</span>
+                        </div>
+                        <FormMessage className="text-xs text-rose-500 font-medium" />
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
-                <div className="space-y-6">
-                  {/* High-End Drop Zone */}
+                {/* Images Upload Panel */}
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 md:p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Upload className="h-4 w-4 text-[#ca428b]" />
+                      <FormLabel className="text-xs font-bold uppercase tracking-wider text-slate-600 m-0">
+                        Section Images *
+                      </FormLabel>
+                    </div>
+                    <span className="text-xs font-semibold text-[#ca428b] bg-pink-50 border border-pink-100 px-2.5 py-0.5 rounded-full">
+                      {selectedFiles.length} image
+                      {selectedFiles.length !== 1 ? "s" : ""} selected
+                    </span>
+                  </div>
+
+                  {/* Drop Zone */}
                   <div
-                    className="group relative overflow-hidden border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-12 text-center cursor-pointer hover:border-primary-custom transition-all duration-500 bg-slate-50/30 dark:bg-slate-900/30"
+                    className="group border-2 border-dashed border-slate-300/90 hover:border-[#ca428b] rounded-2xl p-5 text-center cursor-pointer transition-all bg-white hover:bg-pink-50/20"
                     onClick={() => fileInputRef.current?.click()}
                     onDragOver={handleDragOver}
                     onDrop={handleDrop}
@@ -312,97 +358,102 @@ export default function CreateSectionForm() {
                       multiple
                       className="hidden"
                     />
-                    <div className="relative z-10 flex flex-col items-center gap-4">
-                      <div className="h-20 w-20 rounded-[1.75rem] bg-white dark:bg-slate-800 shadow-xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 border border-slate-100 dark:border-slate-700">
-                        <Upload className="h-10 w-10 text-slate-300 dark:text-slate-600 group-hover:text-primary-custom" />
+                    <div className="flex flex-col items-center gap-2.5">
+                      <div className="h-12 w-12 rounded-2xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#ca428b] group-hover:scale-105 transition-transform">
+                        <Upload className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-[11px] font-black uppercase tracking-widest text-slate-600 dark:text-slate-300 mb-1 group-hover:text-primary-custom transition-colors">Click or drag images to upload</p>
-                        <p className="text-[9px] font-bold text-slate-400 opacity-70 uppercase tracking-tighter">
-                          JPG, PNG, WEBP, GIF, SVG (MAX 5MB PER IMAGE)
+                        <p className="text-sm font-semibold text-slate-700 group-hover:text-[#ca428b] transition-colors">
+                          Click or drag &amp; drop images here
+                        </p>
+                        <p className="text-[11px] text-slate-400 mt-0.5">
+                          JPG, PNG, WEBP, GIF, SVG · Max 5MB per image
                         </p>
                       </div>
                       <Button
                         type="button"
-                        variant="ghost"
-                        className="rounded-xl h-10 px-6 bg-primary-custom/10 text-primary-custom font-black uppercase tracking-widest text-[9px] hover:bg-primary-custom/20"
+                        variant="outline"
+                        size="sm"
+                        className="rounded-xl h-8 px-4 border-pink-200 text-[#ca428b] hover:bg-pink-50 text-xs font-semibold cursor-pointer mt-1"
                         onClick={(e) => {
                           e.stopPropagation();
                           fileInputRef.current?.click();
                         }}
                       >
-                        <Plus className="h-3.5 w-3.5 mr-2" />
-                        Select Images
+                        <Plus className="h-3.5 w-3.5 mr-1.5" />
+                        Browse Files
                       </Button>
                     </div>
                   </div>
 
-                  {/* Polished Previews Grid */}
+                  {/* Image Previews */}
                   {selectedFiles.length > 0 && (
-                    <div className="space-y-4 pt-4 animate-in fade-in duration-500">
-                      <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-4">Selected Assets</h4>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                        {selectedFiles.map((file, index) => (
-                          <div key={index} className="relative group aspect-[4/3] rounded-2xl overflow-hidden shadow-md border border-slate-200/50 ring-4 ring-white/30 transition-transform duration-500 hover:scale-[1.05] hover:z-20">
-                            <img
-                              src={URL.createObjectURL(file)}
-                              alt={`Preview ${index + 1}`}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-[2px] p-2">
-                              <Button
-                                type="button"
-                                size="icon"
-                                variant="destructive"
-                                className="h-10 w-10 rounded-full shadow-lg scale-90 group-hover:scale-100 transition-transform mb-2"
-                                onClick={() => handleRemoveFile(index)}
-                              >
-                                <Trash2 className="h-5 w-5" />
-                              </Button>
-                              <p className="text-[8px] font-black text-white uppercase tracking-tighter text-center line-clamp-1">{file.name}</p>
-                              <p className="text-[8px] font-bold text-white/70 uppercase tracking-tighter">{formatFileSize(file.size)}</p>
-                            </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                      {selectedFiles.map((file, index) => (
+                        <div
+                          key={index}
+                          className="relative group aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs"
+                        >
+                          <img
+                            src={URL.createObjectURL(file)}
+                            alt={`Preview ${index + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-2">
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="destructive"
+                              className="h-8 w-8 rounded-full mb-1.5 cursor-pointer"
+                              onClick={() => handleRemoveFile(index)}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                            <p className="text-[10px] font-medium text-white text-center line-clamp-1">
+                              {file.name}
+                            </p>
+                            <p className="text-[10px] text-white/75">
+                              {formatFileSize(file.size)}
+                            </p>
                           </div>
-                        ))}
-                      </div>
+                        </div>
+                      ))}
                     </div>
                   )}
-                </div>
 
-                <div className="flex items-start gap-2 px-2 opacity-60 bg-slate-900/5 dark:bg-white/5 p-4 rounded-2xl border border-white/10">
-                  <Info className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
-                  <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tight leading-relaxed">
-                    Upload at least one image. The first image will be used as the main display image. Maximum file size: 5MB per image.
+                  <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                    The first uploaded image is used as the primary display banner.
                   </p>
                 </div>
               </div>
 
-              {/* Optional Settings Panel */}
-              <div className="bg-white/40 dark:bg-slate-800/20 p-8 rounded-[2.5rem] border border-white/40 dark:border-slate-800/50 space-y-8">
-                <div className="flex items-center gap-2 mb-2 px-1">
-                  <div className="h-8 w-8 rounded-lg bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-                    <Plus className="h-4 w-4 text-indigo-500" />
+              {/* Right Column: Optional Metadata */}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 md:p-5 space-y-4 h-full">
+                  <div className="flex items-center gap-2 pb-1 border-b border-slate-200/70">
+                    <Sparkles className="h-4 w-4 text-[#ca428b]" />
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Optional Details
+                    </h3>
                   </div>
-                  <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400">
-                    Optional Settings
-                  </h3>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <FormField
                     control={form.control}
                     name="title"
                     render={({ field }) => (
-                      <FormItem className="space-y-2">
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Title (Optional)</FormLabel>
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-xs font-semibold text-slate-700">
+                          Title (Optional)
+                        </FormLabel>
                         <FormControl>
-                          <Input 
-                            placeholder="Section title" 
-                            {...field} 
-                            className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md border-white/20 dark:border-slate-800/50 rounded-2xl shadow-inner focus-visible:ring-primary-custom/30 font-bold transition-all duration-300"
+                          <Input
+                            placeholder="e.g. Summer Skincare Sale"
+                            {...field}
+                            className="h-10 bg-white border-slate-200 rounded-xl text-sm focus-visible:ring-[#ca428b]/25"
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px] uppercase font-black tracking-widest text-rose-500" />
+                        <FormMessage className="text-xs text-rose-500" />
                       </FormItem>
                     )}
                   />
@@ -411,106 +462,115 @@ export default function CreateSectionForm() {
                     control={form.control}
                     name="ctaText"
                     render={({ field }) => (
-                      <FormItem className="space-y-2">
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">CTA Text (Optional)</FormLabel>
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-xs font-semibold text-slate-700">
+                          CTA Button Text (Optional)
+                        </FormLabel>
                         <FormControl>
-                          <Input 
-                            placeholder="Button text" 
-                            {...field} 
-                            className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md border-white/20 dark:border-slate-800/50 rounded-2xl shadow-inner focus-visible:ring-primary-custom/30 font-bold transition-all duration-300"
+                          <Input
+                            placeholder="e.g. Shop Now"
+                            {...field}
+                            className="h-10 bg-white border-slate-200 rounded-xl text-sm focus-visible:ring-[#ca428b]/25"
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px] uppercase font-black tracking-widest text-rose-500" />
+                        <FormMessage className="text-xs text-rose-500" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="link"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-xs font-semibold text-slate-700">
+                          Link URL (Optional)
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="https://gloryshoppingbd.com/product"
+                            {...field}
+                            className="h-10 bg-white border-slate-200 rounded-xl text-sm focus-visible:ring-[#ca428b]/25"
+                          />
+                        </FormControl>
+                        <FormMessage className="text-xs text-rose-500" />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                      <FormItem className="space-y-1.5">
+                        <FormLabel className="text-xs font-semibold text-slate-700">
+                          Description (Optional)
+                        </FormLabel>
+                        <FormControl>
+                          <textarea
+                            className="flex min-h-[84px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ca428b]/25 resize-none"
+                            placeholder="Brief description about this section..."
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage className="text-xs text-rose-500" />
                       </FormItem>
                     )}
                   />
                 </div>
-
-                <FormField
-                  control={form.control}
-                  name="description"
-                  render={({ field }) => (
-                    <FormItem className="space-y-2">
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Description (Optional)</FormLabel>
-                      <FormControl>
-                        <textarea
-                          className="flex min-h-[100px] w-full rounded-2xl border border-white/20 dark:border-slate-800/50 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md px-4 py-3 text-sm font-bold shadow-inner placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-custom/30 transition-all duration-300 resize-none"
-                          placeholder="Brief description"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px] uppercase font-black tracking-widest text-rose-500" />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="link"
-                  render={({ field }) => (
-                    <FormItem className="space-y-2">
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Link URL (Optional)</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="https://example.com" 
-                          {...field} 
-                          className="h-14 bg-white/60 dark:bg-slate-800/40 backdrop-blur-md border-white/20 dark:border-slate-800/50 rounded-2xl shadow-inner focus-visible:ring-primary-custom/30 font-bold transition-all duration-300"
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px] uppercase font-black tracking-widest text-rose-500" />
-                    </FormItem>
-                  )}
-                />
               </div>
+            </div>
 
-              {/* Global Post Action Area */}
-              <div className="sticky bottom-0 left-0 right-0 z-50 pt-10 pb-2">
-                <div className="bg-white/40 dark:bg-slate-900/60 backdrop-blur-2xl p-6 rounded-[3rem] border border-white/40 dark:border-slate-800/50 shadow-2xl flex items-center justify-between gap-6">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="lg"
-                    onClick={() => router.back()}
-                    disabled={isLoading}
-                    className="rounded-2xl h-14 px-8 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all active:scale-95"
-                  >
-                    Cancel Session
-                  </Button>
+            {/* Clean Footer Action Bar */}
+            <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => (onCancel ? onCancel() : router.back())}
+                disabled={isLoading}
+                className="w-full sm:w-auto rounded-xl h-10 px-5 border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold cursor-pointer"
+              >
+                Cancel
+              </Button>
 
-                  <Button
-                    type="button"
-                    onClick={() => {
-                      form.trigger().then((isValid) => {
-                        if (isValid && selectedFiles.length > 0) {
-                          form.handleSubmit(handleSubmit)();
-                        } else if (selectedFiles.length === 0) {
-                          toast.error("Please select at least one image");
-                        }
-                      });
-                    }}
-                    disabled={isLoading}
-                    className="rounded-[1.5rem] h-14 min-w-[280px] px-10 bg-primary-custom text-white font-black uppercase tracking-[0.2em] text-[10px] shadow-xl shadow-primary-custom/20 hover:shadow-primary-custom/40 transition-all active:scale-[0.98] disabled:opacity-50"
-                  >
-                    {isLoading ? (
-                      <div className="flex items-center gap-2">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Committing...
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4" />
-                        Create Image Section
-                      </div>
-                    )}
-                  </Button>
-                </div>
-              </div>
+              <Button
+                type="button"
+                onClick={() => {
+                  form.trigger().then((isValid) => {
+                    if (isValid && selectedFiles.length > 0) {
+                      form.handleSubmit(handleSubmit)();
+                    } else if (selectedFiles.length === 0) {
+                      toast.error("Please select at least one image");
+                    }
+                  });
+                }}
+                disabled={isLoading}
+                className="w-full sm:w-auto rounded-xl h-10 font-bold text-white shadow-md shadow-pink-500/20 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #ca428b 0%, #db2777 100%)",
+                  paddingLeft: "22px",
+                  paddingRight: "22px",
+                }}
+              >
+                {isLoading ? (
+                  <span className="flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Creating...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4" />
+                    Create Image Section
+                  </span>
+                )}
+              </Button>
+            </div>
 
-              {/* Hidden submit button for form validation */}
-              <button type="submit" style={{ display: "none" }} />
-            </form>
-          </Form>
-        </div>
+            {/* Hidden submit button for form validation */}
+            <button type="submit" style={{ display: "none" }} />
+          </form>
+        </Form>
       </div>
     </div>
   );

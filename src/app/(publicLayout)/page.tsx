@@ -16,6 +16,9 @@ import { Category } from "@/types/categorys.interface";
 import Link from "next/link";
 import ProductFilters from "@/components/modules/PublicProduct/ProductFilters";
 
+const normalizeKey = (val?: string) =>
+  (val || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 const MainCategoryGroup = async ({
   mainItem,
   allCategories,
@@ -23,35 +26,61 @@ const MainCategoryGroup = async ({
   mainItem: any;
   allCategories: Category[];
 }) => {
-  const mainSlug = mainItem.href.split("/").pop();
-  const mainCategory = allCategories.find((cat: any) => cat.slug === mainSlug);
+  const mainSlug = mainItem.href?.split("/").pop() || "";
+  const normalizedMainSlug = normalizeKey(mainSlug);
+  const normalizedMainTitle = normalizeKey(mainItem.title);
 
-  if (!mainCategory) return null;
+  const mainCategory =
+    allCategories.find((cat: any) => cat.slug === mainSlug) ||
+    allCategories.find(
+      (cat: any) =>
+        normalizeKey(cat.slug) === normalizedMainSlug ||
+        normalizeKey(cat.name) === normalizedMainTitle,
+    );
 
-  const subCategorySlugs =
+  const subCategorySlugs: string[] =
     mainItem.subItems
-      ?.filter((sub: any) => sub.href.includes("/categorys/"))
-      .map((sub: any) => sub.href.split("/").pop()) || [];
+      ?.filter(
+        (sub: any) =>
+          sub.href.includes("/categorys/") &&
+          !sub.href.includes("/categorys/brand/"),
+      )
+      .map((sub: any) => sub.href.split("/").pop())
+      .filter(Boolean) || [];
 
-  const subCategories = allCategories.filter((cat: any) =>
-    subCategorySlugs.includes(cat.slug)
+  const normalizedSubSlugs = new Set(subCategorySlugs.map(normalizeKey));
+
+  const subCategories = allCategories.filter(
+    (cat: any) =>
+      subCategorySlugs.includes(cat.slug) ||
+      normalizedSubSlugs.has(normalizeKey(cat.slug)),
   );
 
-  const categoryIds = [mainCategory.id, ...subCategories.map((c) => c.id)].filter(
-    Boolean
-  );
+  const categoryIds = Array.from(
+    new Set(
+      [mainCategory?.id, ...subCategories.map((c) => c.id)].filter(Boolean),
+    ),
+  ) as string[];
+
+  if (categoryIds.length === 0) return null;
+
+  const showcaseCategory: Category = mainCategory || {
+    id: categoryIds[0],
+    name: mainItem.title,
+    slug: mainSlug || normalizedMainTitle,
+  };
 
   try {
     const productResponses = await Promise.all(
-      categoryIds.map((id) => getAllProductByCategory("limit=15", id || ""))
+      categoryIds.map((id) => getAllProductByCategory("limit=15", id)),
     );
 
     const allProducts = productResponses.flatMap(
-      (res) => res?.data?.data || res?.data || []
+      (res) => res?.data?.data || res?.data || [],
     );
 
     const uniqueProducts = Array.from(
-      new Map(allProducts.map((p) => [p.id, p])).values()
+      new Map(allProducts.map((p) => [p.id, p])).values(),
     );
 
     if (uniqueProducts.length === 0) return null;
@@ -59,14 +88,14 @@ const MainCategoryGroup = async ({
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 md:p-6 mb-3 md:mb-8 last:mb-0 w-full overflow-hidden">
         <CategoryShowcase
-          category={mainCategory}
+          category={showcaseCategory}
           initialProducts={uniqueProducts}
-          title={mainCategory.name}
+          title={mainCategory?.name || mainItem.title}
         />
       </div>
     );
   } catch (error) {
-    console.error(`Error loading group for ${mainCategory.name}:`, error);
+    console.error(`Error loading group for ${showcaseCategory.name}:`, error);
     return null;
   }
 };
@@ -109,7 +138,7 @@ const PublicPage = async ({
       dynamicNavItems,
     ] = await Promise.all([
       getSections(),
-      fetchAllCategories("limit=100"),
+      fetchAllCategories("limit=1000"),
       getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc"),
       getPublicNavbarItems(),
     ]);
@@ -135,16 +164,17 @@ const PublicPage = async ({
 
     const heroSection: Section | undefined = heroSections[0];
 
-    const curatedNavItems = dynamicNavItems.filter((item) =>
-      [
-        "SKINCARE",
-        "PERFUME",
-        "MOM & BABY",
-        "SUPPLEMENT",
-        "HAIR AND BEAUTY",
-        "ACCESSORIES",
-      ].includes(item.title)
-    );
+    const CURATED_ORDER = [
+      "SKINCARE",
+      "PERFUME",
+      "MOM & BABY",
+      "SUPPLEMENT",
+      "HAIR AND BEAUTY",
+      "ACCESSORIES",
+    ];
+    const curatedNavItems = CURATED_ORDER.map((title) =>
+      dynamicNavItems.find((item) => item.title === title),
+    ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
     return (
       <main className="flex flex-col min-h-screen">

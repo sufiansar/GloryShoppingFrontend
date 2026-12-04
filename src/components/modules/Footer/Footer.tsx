@@ -11,15 +11,15 @@ import {
   Phone,
   MapPin,
   Shield,
-  Truck,
   RefreshCw,
   CreditCard,
   ChevronRight,
   Send,
+  Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 
 interface NewsletterData {
@@ -68,9 +68,9 @@ const Footer = () => {
   ];
 
   const trustBadges = [
-    { icon: Shield, label: "Secure Payments" },
-    { icon: RefreshCw, label: "Return 1 week" },
-    { icon: CreditCard, label: "Price Match Guarantee" },
+    { icon: Shield, label: "Secure Payments", sub: "SSL Encrypted Checkout" },
+    { icon: RefreshCw, label: "Return 1 week", sub: "Easy Hassle-Free Returns" },
+    { icon: CreditCard, label: "Price Match Guarantee", sub: "Best Value Guaranteed" },
   ];
 
   const socialLinks = [
@@ -90,178 +90,201 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-white border-t border-gray-200">
-      <div className="container mx-auto px-4 py-6 md:py-12">
-        {/* Top Section - Trust Badges */}
-        <div className="grid grid-cols-3 gap-2 md:gap-6 mb-6 md:mb-12">
+    <footer className="relative bg-linear-to-b from-[#fdf8fb] via-white to-[#faf6f8] border-t border-pink-100 text-slate-700">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 md:pt-14 md:pb-10">
+        {/* Top Trust Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-5 mb-10 md:mb-12">
           {trustBadges.map((badge, index) => (
             <div
               key={index}
-              className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-3 p-2 md:p-4 rounded-xl bg-gray-50 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 border border-gray-100 text-center md:text-left"
+              className="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl bg-white border border-pink-100/80 shadow-xs hover:border-[#ca428b]/30 hover:shadow-md transition-all duration-200"
             >
-              <badge.icon className="w-5 h-5 md:w-6 md:h-6 text-[#ca428b]" />
-              <span className="font-bold text-[10px] md:text-sm text-gray-700 leading-tight">
-                {badge.label}
-              </span>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-50 text-[#ca428b]">
+                <badge.icon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-bold text-xs sm:text-sm text-slate-900 leading-tight">
+                  {badge.label}
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                  {badge.sub}
+                </p>
+              </div>
             </div>
           ))}
         </div>
 
-        <Separator className="my-4 md:my-8 bg-gray-200" />
-
         {/* Main Footer Content */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 mb-6 md:mb-12">
-          {/* Newsletter Column */}
-          <div className="col-span-2 lg:col-span-2">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold mb-2 text-gray-800">
-                Stay Updated
-              </h2>
-              <p className="text-sm text-gray-600">
-                Get exclusive deals and early access to new collections
-              </p>
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-pink-100/80">
+          {/* Brand & Newsletter Column */}
+          <div className="col-span-2 lg:col-span-5 space-y-5">
+            <div className="flex items-center gap-3">
+              <div
+                className="w-11 h-11 rounded-2xl flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-pink-500/20 shrink-0"
+                style={{
+                  background: "linear-gradient(135deg, #ca428b 0%, #9b2c68 100%)",
+                }}
+              >
+                GS
+              </div>
+              <div>
+                <span className="text-xl font-extrabold tracking-tight text-slate-900 block">
+                  Glory Shopping BD
+                </span>
+                <span className="text-xs font-medium text-[#ca428b] inline-flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" />
+                  Authentic Beauty &amp; Skincare
+                </span>
+              </div>
             </div>
 
-            <form onSubmit={handleNewsletterSubmit} className="space-y-4">
-              <div className="flex gap-2">
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={newsletter.email}
-                  onChange={(e) =>
-                    setNewsletter((prev) => ({
-                      ...prev,
-                      email: e.target.value,
-                    }))
-                  }
-                  className="flex-1 bg-white text-gray-900 border-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-[#ca428b] focus:border-transparent"
-                  required
-                />
-                <Button
-                  type="submit"
-                  className="gap-2 bg-[#ca428b] text-white hover:bg-[#b03a7a] hover:scale-105 transition-all duration-300 font-semibold"
-                >
-                  <Send className="w-4 h-4" />
-                  Join
-                </Button>
+            <div className="rounded-2xl bg-white border border-pink-100/90 p-5 shadow-xs space-y-3.5">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Stay Updated
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Get exclusive deals and early access to new collections
+                </p>
               </div>
 
-              {newsletter.subscribed && (
-                <div className="p-3 rounded-lg bg-green-50 text-green-700 border border-green-200">
-                  Thanks for subscribing! Check your email for confirmation.
+              <form onSubmit={handleNewsletterSubmit} className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="email"
+                    placeholder="Enter your email address"
+                    value={newsletter.email}
+                    onChange={(e) =>
+                      setNewsletter((prev) => ({
+                        ...prev,
+                        email: e.target.value,
+                      }))
+                    }
+                    className="flex-1 h-11 rounded-xl bg-slate-50/70 text-slate-900 border-slate-200 placeholder:text-slate-400 focus-visible:ring-[#ca428b]/30 focus-visible:border-[#ca428b]"
+                    required
+                  />
+                  <Button
+                    type="submit"
+                    className="h-11 px-5 rounded-xl gap-2 text-white font-semibold shadow-sm hover:opacity-95 transition-all cursor-pointer shrink-0"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #ca428b 0%, #db2777 100%)",
+                    }}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    Join
+                  </Button>
                 </div>
-              )}
-            </form>
+
+                {newsletter.subscribed && (
+                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>
+                      Thanks for subscribing! Check your email for confirmation.
+                    </span>
+                  </div>
+                )}
+              </form>
+            </div>
           </div>
 
-          <div className="col-span-1">
-            <h3 className="font-bold text-base md:text-lg mb-4 text-gray-800 relative inline-block">
-              Shop
-              <span className="absolute -bottom-1 left-0 w-12 h-0.5 bg-[#ca428b] rounded-full"></span>
-            </h3>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="flex items-center gap-2 text-sm text-gray-600 hover:text-[#ca428b] transition-all hover:translate-x-1"
-                  >
-                    <ChevronRight className="w-3 h-3 text-[#ca428b]" />
-                    {link.label}
-                    {link.badge && (
-                      <Badge
-                        variant="destructive"
-                        className="ml-2 text-xs bg-red-500 hover:bg-red-600"
-                      >
-                        {link.badge}
-                      </Badge>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Links Columns */}
+          <div className="col-span-2 lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 pt-1">
+            <div>
+              <h3 className="font-bold text-sm uppercase tracking-wider text-slate-900 mb-4 relative inline-block">
+                Shop
+                <span className="block w-8 h-0.5 bg-[#ca428b] rounded-full mt-1.5" />
+              </h3>
+              <ul className="space-y-2.5">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-[#ca428b] transition-colors"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5 text-[#ca428b]/70 group-hover:translate-x-0.5 transition-transform" />
+                      <span>{link.label}</span>
+                      {link.badge && (
+                        <Badge
+                          variant="destructive"
+                          className="ml-1 text-[10px] px-1.5 py-0 bg-rose-500 hover:bg-rose-600"
+                        >
+                          {link.badge}
+                        </Badge>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="col-span-1">
-            <h3 className="font-bold text-base md:text-lg mb-4 text-gray-800 relative inline-block">
-              Support
-              <span className="absolute -bottom-1 left-0 w-12 h-0.5 bg-[#ca428b] rounded-full"></span>
-            </h3>
-            <ul className="space-y-2">
-              {supportLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-600 hover:text-[#ca428b] transition-all hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div>
+              <h3 className="font-bold text-sm uppercase tracking-wider text-slate-900 mb-4 relative inline-block">
+                Support
+                <span className="block w-8 h-0.5 bg-[#ca428b] rounded-full mt-1.5" />
+              </h3>
+              <ul className="space-y-2.5">
+                {supportLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-slate-600 hover:text-[#ca428b] transition-colors inline-block"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="col-span-2 md:col-span-1">
-            <h3 className="font-bold text-base md:text-lg mb-4 text-gray-800 relative inline-block">
-              Company
-              <span className="absolute -bottom-1 left-0 w-12 h-0.5 bg-[#ca428b] rounded-full"></span>
-            </h3>
-            <ul className="space-y-2">
-              {companyLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-600 hover:text-[#ca428b] transition-all hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="col-span-2 sm:col-span-1">
+              <h3 className="font-bold text-sm uppercase tracking-wider text-slate-900 mb-4 relative inline-block">
+                Company
+                <span className="block w-8 h-0.5 bg-[#ca428b] rounded-full mt-1.5" />
+              </h3>
+              <ul className="space-y-2.5">
+                {companyLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-slate-600 hover:text-[#ca428b] transition-colors inline-block"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <Separator className="my-4 md:my-8 bg-gray-200" />
-
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          {/* Brand & Contact */}
-          <div className="text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 mb-4">
-              <div className="w-10 h-10 rounded-full bg-linear-to-r from-[#ca428b] to-[#a52a6e] flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                GS
-              </div>
-              <span className="text-2xl font-bold text-gray-800">
-                Glory Shopping BD
-              </span>
+        {/* Contact, Social & Payment Bar */}
+        <div className="py-7 flex flex-col lg:flex-row justify-between items-center gap-6 border-b border-pink-100/80">
+          {/* Contact Info Pills */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm text-slate-600">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/80 shadow-2xs hover:border-[#ca428b]/40 hover:text-[#ca428b] transition-colors">
+              <Phone className="w-3.5 h-3.5 text-[#ca428b]" />
+              <span className="font-medium">+8801577437554</span>
             </div>
-
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-sm text-gray-600">
-              <div className="flex items-center gap-2 hover:text-[#ca428b] transition-colors">
-                <Phone className="w-3 h-3" />
-                <span>+8801577437554</span>
-              </div>
-              <div className="flex items-center gap-2 hover:text-[#ca428b] transition-colors">
-                <Mail className="w-3 h-3" />
-                <span>gloryshopingbd@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2 hover:text-[#ca428b] transition-colors">
-                <MapPin className="w-3 h-3" />
-                <span>Dhaka, Bangladesh</span>
-              </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/80 shadow-2xs hover:border-[#ca428b]/40 hover:text-[#ca428b] transition-colors">
+              <Mail className="w-3.5 h-3.5 text-[#ca428b]" />
+              <span className="font-medium">gloryshopingbd@gmail.com</span>
+            </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/80 shadow-2xs hover:border-[#ca428b]/40 hover:text-[#ca428b] transition-colors">
+              <MapPin className="w-3.5 h-3.5 text-[#ca428b]" />
+              <span className="font-medium">Dhaka, Bangladesh</span>
             </div>
           </div>
 
-          {/* Social & Payment */}
-          <div className="flex flex-col items-center md:items-end gap-4">
-            {/* Social Links */}
-            <div className="flex gap-3">
+          {/* Social & Payment Methods */}
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex items-center gap-2">
               {socialLinks.map((social) => (
                 <Button
                   key={social.label}
                   variant="ghost"
                   size="icon"
-                  className="rounded-full hover:bg-[#ca428b] hover:text-white transition-all duration-300 border border-gray-300 text-gray-600"
+                  className="h-9 w-9 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-[#ca428b] hover:text-white hover:border-[#ca428b] transition-all duration-200 shadow-2xs cursor-pointer"
                   aria-label={social.label}
                 >
                   <social.icon className="w-4 h-4" />
@@ -269,64 +292,51 @@ const Footer = () => {
               ))}
             </div>
 
-            {/* Payment Methods */}
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="hidden sm:block h-5 w-px bg-slate-200" />
+
+            <div className="flex flex-wrap justify-center gap-1.5">
               {paymentMethods.map((method) => (
-                <div
+                <span
                   key={method}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200 hover:bg-[#ca428b] hover:text-white transition-colors cursor-default"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-slate-600 border border-slate-200/90 shadow-2xs"
                 >
                   {method}
-                </div>
+                </span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 pt-6 border-t border-gray-200 text-center text-sm text-gray-600">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>
-              © {new Date().getFullYear()} Glory Shopping BD. All rights
-              reserved.
-            </p>
-            <p>
-              Designed and developed by{" "}
-              <Link
-                href="
-                https://www.mdabusufian.me"
-                className="text-[#ca428b] hover:underline transition-colors font-medium"
-              >
-                Md. Abu sufian
-              </Link>
-              .
-            </p>
-            <div className="flex gap-6">
-              <Link
-                href="#"
-                className="hover:text-[#ca428b] hover:underline transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="#"
-                className="hover:text-[#ca428b] hover:underline transition-colors"
-              >
-                Terms of Service
-              </Link>
-              <Link
-                href="#"
-                className="hover:text-[#ca428b] hover:underline transition-colors"
-              >
-                Cookie Policy
-              </Link>
-              <Link
-                href="#"
-                className="hover:text-[#ca428b] hover:underline transition-colors"
-              >
-                Sitemap
-              </Link>
-            </div>
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-slate-500">
+          <p>
+            © {new Date().getFullYear()} Glory Shopping BD. All rights reserved.
+          </p>
+
+          <p>
+            Designed and developed by{" "}
+            <Link
+              href="https://www.mdabusufian.me"
+              className="text-[#ca428b] hover:underline font-semibold"
+            >
+              Md. Abu sufian
+            </Link>
+            .
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-5">
+            <Link href="#" className="hover:text-[#ca428b] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="#" className="hover:text-[#ca428b] transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="#" className="hover:text-[#ca428b] transition-colors">
+              Cookie Policy
+            </Link>
+            <Link href="#" className="hover:text-[#ca428b] transition-colors">
+              Sitemap
+            </Link>
           </div>
         </div>
       </div>

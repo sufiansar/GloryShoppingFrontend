@@ -1,308 +1,150 @@
-// components/glory-features.tsx
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  CheckCircle2,
-  Users,
-  HeadphonesIcon,
-  Truck,
+  ShieldCheck,
   Sparkles,
+  Headphones,
+  Truck,
+  ArrowRight,
 } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 
-// Primary color from your design system
-const PRIMARY_COLOR = "oklch(52.801% 0.15987 344.323)";
-const PRIMARY_COLOR_CLASS = "text-[#ca428b]";
-const PRIMARY_BG_CLASS = "bg-[#ca428b]";
+const FEATURES = [
+  {
+    icon: ShieldCheck,
+    tag: "01 · Verified Origin",
+    title: "100% Authentic",
+    description:
+      "Every skincare, haircare, and fragrance item is sourced directly from verified global brands.",
+  },
+  {
+    icon: Sparkles,
+    tag: "02 · Expert Care",
+    title: "Beauty Advisors",
+    description:
+      "Get personalized routine guidance matched to your skin type, concerns, and goals.",
+  },
+  {
+    icon: Headphones,
+    tag: "03 · Always Here",
+    title: "24/7 Support",
+    description:
+      "Friendly customer care ready anytime to help with orders, product advice, and updates.",
+  },
+  {
+    icon: Truck,
+    tag: "04 · Nationwide",
+    title: "Fastest Delivery",
+    description:
+      "Carefully packed and delivered swiftly to your doorstep anywhere across Bangladesh.",
+  },
+];
 
 export default function GloryFeatures() {
-  const features = [
-    {
-      icon: <CheckCircle2 className="h-8 w-8" />,
-      title: "100% AUTHENTIC",
-      description: "All our products are 100% verified by Glory Shopping BD.",
-      color: PRIMARY_COLOR_CLASS,
-      bgColor: "bg-pink-50",
-      hoverColor: "hover:bg-pink-100",
-      borderColor: "border-pink-200",
-      buttonColor: `${PRIMARY_BG_CLASS} hover:bg-[#b83a7d]`,
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: "CERTIFIED BEAUTY ADVISORS",
-      description: "Get expert consultation.",
-      color: PRIMARY_COLOR_CLASS,
-      bgColor: "bg-pink-50",
-      hoverColor: "hover:bg-pink-100",
-      borderColor: "border-pink-200",
-      buttonColor: `${PRIMARY_BG_CLASS} hover:bg-[#b83a7d]`,
-    },
-    {
-      icon: <HeadphonesIcon className="h-8 w-8" />,
-      title: "24/7 SUPPORT",
-      description: "24/7 assistance for your immediate needs.",
-      color: PRIMARY_COLOR_CLASS,
-      bgColor: "bg-pink-50",
-      hoverColor: "hover:bg-pink-100",
-      borderColor: "border-pink-200",
-      buttonColor: `${PRIMARY_BG_CLASS} hover:bg-[#b83a7d]`,
-    },
-    {
-      icon: <Truck className="h-8 w-8" />,
-      title: "FASTEST DELIVERY",
-      description: "Lightning-fast delivery all over Bangladesh.",
-      color: PRIMARY_COLOR_CLASS,
-      bgColor: "bg-pink-50",
-      hoverColor: "hover:bg-pink-100",
-      borderColor: "border-pink-200",
-      buttonColor: `${PRIMARY_BG_CLASS} hover:bg-[#b83a7d]`,
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-      scale: 0.9,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-        mass: 1,
-      },
-    },
-    hover: {
-      y: -10,
-      scale: 1.05,
-      transition: {
-        type: "spring" as const,
-        stiffness: 400,
-        damping: 15,
-      },
-    },
-    tap: {
-      scale: 0.98,
-    },
-  } as const;
-
-  const iconVariants = {
-    initial: { scale: 1, rotate: 0 },
-    hover: {
-      scale: 1.2,
-      rotate: [0, -5, 5, 0] as number[],
-      transition: {
-        scale: {
-          type: "spring" as const,
-          stiffness: 300,
-        },
-        rotate: {
-          duration: 0.5,
-        },
-      },
-    },
-  };
-
-  const textVariants = {
-    initial: { opacity: 0.8 },
-    hover: {
-      opacity: 1,
-      transition: { duration: 0.3 },
-    },
-  };
-
   return (
-    <div className="bg-linear-to-b from-gray-50 to-white py-12 md:py-16 px-4 md:px-8">
-      {/* Brand Header */}
-      <motion.div
-        className="text-center mb-12"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, type: "spring" }}
-      >
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#ca428b]">
-            Glory Shopping BD
-          </h1>
-        </div>
+    <section className="relative overflow-hidden bg-linear-to-b from-white via-[#fff9fc] to-white py-16 md:py-24 px-4 md:px-8 my-4 border-t border-pink-100/70">
+      {/* Subtle decorative background accents */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-2xl rounded-full bg-pink-100/40 blur-3xl" />
 
-        <motion.p
-          className="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          Your trusted online shopping destination in Bangladesh
-        </motion.p>
-      </motion.div>
-
-      {/* Features Grid */}
-      <motion.div
-        className="max-w-7xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          Why Choose <span className="text-[#ca428b]">Glory Shopping BD</span>?
-        </motion.h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover="hover"
-              whileTap="tap"
-            >
-              <Card
-                className={`
-                  border-2 ${feature.borderColor} 
-                  shadow-xl hover:shadow-2xl 
-                  overflow-hidden 
-                  transition-all duration-300
-                  group relative
-                  bg-white
-                `}
-              >
-                {/* Animated background glow */}
-                <motion.div
-                  className="
-                    absolute inset-0 bg-pink-100
-                    opacity-0 group-hover:opacity-20
-                    blur-xl
-                  "
-                  initial={false}
-                  animate={{
-                    opacity: 0,
-                    scale: 1,
-                  }}
-                  whileHover={{
-                    opacity: 0.2,
-                    scale: 1.1,
-                  }}
-                  transition={{ duration: 0.5 }}
-                />
-
-                <CardContent className="p-8 relative z-10 flex flex-col h-full">
-                  {/* Icon with floating animation */}
-                  <motion.div
-                    className="
-                      inline-flex p-4 rounded-2xl bg-pink-50 
-                      mb-6 relative
-                      shadow-lg
-                    "
-                    variants={iconVariants}
-                    animate={{
-                      y: [0, -5, 0],
-                    }}
-                    transition={{
-                      y: {
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      },
-                    }}
-                  >
-                    <div className="text-[#ca428b]">{feature.icon}</div>
-
-                    {/* Icon glow effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-[#ca428b] rounded-2xl blur-md opacity-0"
-                      whileHover={{ opacity: 0.3 }}
-                    />
-                  </motion.div>
-
-                  {/* Title */}
-                  <motion.h3
-                    className="text-2xl font-bold text-[#ca428b] mb-4 min-h-14"
-                    variants={textVariants}
-                  >
-                    {feature.title}
-                  </motion.h3>
-
-                  {/* Description */}
-                  <motion.p
-                    className="text-gray-600 text-base leading-relaxed mb-6 line-clamp-2 min-h-12"
-                    variants={textVariants}
-                  >
-                    {feature.description}
-                  </motion.p>
-
-                  {/* Unique label (non-button) */}
-                  <motion.div
-                    className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#ca428b] bg-pink-50 px-4 py-2 rounded-full w-fit"
-                    variants={textVariants}
-                  >
-                    <span>Glory Promise</span>
-                    <span aria-hidden="true">✦</span>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Footer CTA */}
+      <div className="relative max-w-7xl mx-auto">
+        {/* Clean Unified Header */}
         <motion.div
-          className="text-center mt-16 p-8 rounded-2xl bg-linear-to-r from-pink-50 to-pink-100 border border-pink-200"
-          initial={{ opacity: 0, y: 20 }}
+          className="text-center max-w-2xl mx-auto mb-10 md:mb-14"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
         >
-          <motion.h3
-            className="text-2xl md:text-3xl font-bold text-gray-800 mb-4"
-            animate={{ scale: [1, 1.02, 1] }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              repeatType: "reverse",
-            }}
-          >
-            Experience the Glory Shopping BD Difference!
-          </motion.h3>
-
-          <motion.button
-            className="
-              mt-4 px-8 py-4 bg-[#ca428b] hover:bg-[#b83a7d]
-              text-white font-bold text-lg rounded-full 
-              shadow-lg hover:shadow-xl transition-shadow
-            "
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 20px 40px rgba(202, 66, 139, 0.3)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400 }}
-          >
-            Start Shopping Now →
-          </motion.button>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#ca428b] mb-3">
+            The Glory Promise
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
+            Why Choose{" "}
+            <span className="text-[#ca428b]">Glory Shopping BD</span>?
+          </h2>
+          <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
+            Your trusted online beauty & skincare destination in Bangladesh — built on authenticity, care, and speed.
+          </p>
         </motion.div>
-      </motion.div>
-    </div>
+
+        {/* 4 Refined Trust Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          {FEATURES.map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 md:p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#ca428b]/40 hover:shadow-lg hover:shadow-pink-500/5"
+              >
+                {/* Top subtle gradient highlight on hover */}
+                <div className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-linear-to-r from-[#ca428b] to-pink-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    {/* Fixed compact icon box (no stretching or awkward tilting) */}
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-pink-50 text-[#ca428b] ring-1 ring-pink-100 transition-colors duration-300 group-hover:bg-[#ca428b] group-hover:text-white group-hover:ring-[#ca428b]">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-400 group-hover:text-[#ca428b] transition-colors">
+                      {feature.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-slate-900 tracking-tight mb-2">
+                    {feature.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Sleek CTA Strip */}
+        <motion.div
+          className="mt-12 md:mt-16 mb-2 rounded-3xl p-6 sm:p-8 md:px-10 md:py-9 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6"
+          style={{
+            background:
+              "linear-gradient(135deg, #6b205a 0%, #9b3072 52%, #ca428b 100%)",
+          }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+        >
+          <div className="text-center md:text-left space-y-1.5">
+            <h3
+              className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight"
+              style={{ color: "#ffffff" }}
+            >
+              Experience the Glory Shopping BD Difference
+            </h3>
+            <p
+              className="text-sm md:text-base max-w-xl"
+              style={{ color: "rgba(255, 255, 255, 0.9)" }}
+            >
+              Explore 100% authentic K-Beauty, fragrances, mom &amp; baby care, and daily essentials.
+            </p>
+          </div>
+
+          <Link
+            href="/product"
+            className="inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm md:text-base font-bold shadow-md transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shrink-0"
+            style={{ backgroundColor: "#ffffff", color: "#6b205a" }}
+          >
+            <span style={{ color: "#6b205a" }}>Start Shopping Now</span>
+            <ArrowRight className="h-4 w-4" style={{ color: "#ca428b" }} />
+          </Link>
+        </motion.div>
+      </div>
+    </section>
   );
 }

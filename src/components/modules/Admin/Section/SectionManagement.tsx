@@ -266,32 +266,31 @@ export default function SectionManagement({
  Refresh
  </Button>
 
- <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
- <DialogTrigger asChild>
- <Button className="rounded-2xl h-12 px-8 bg-primary-custom text-white font-medium text-sm shadow-lg shadow-primary-custom/20 hover:shadow-primary-custom/40 transition-all border-none">
- <Plus className="h-4 w-4 mr-2"/>
- Create Section
- </Button>
- </DialogTrigger>
- <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto premium-glass-dialog p-0 border-none">
- <div className="p-8 space-y-6">
- <DialogHeader>
- <DialogTitle className="text-2xl font-medium">Create New Section</DialogTitle>
- <DialogDescription className="font-medium text-slate-500">
- Add a new section to your website. Fill in the required fields.
- </DialogDescription>
- </DialogHeader>
- <div className="bg-white/30 dark:bg-slate-800/30 rounded-3xl p-6 border border-white/20">
- {React.createElement(
- CreateSectionForm as React.ComponentType<any>,
- {
- onSuccess: handleSectionCreated,
- },
- )}
- </div>
- </div>
- </DialogContent>
- </Dialog>
+                <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+                  <DialogTrigger asChild>
+                    <Button className="rounded-2xl h-12 px-8 bg-[#ca428b] hover:bg-[#b5377b] text-white font-semibold text-sm shadow-lg shadow-pink-500/20 transition-all border-none cursor-pointer">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create Section
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-4xl w-[94vw] flex flex-col max-h-[86vh] overflow-hidden p-0 rounded-2xl bg-white border border-slate-200 shadow-2xl gap-0">
+                    <DialogHeader className="shrink-0 px-6 py-4 pr-12 border-b border-slate-100 bg-slate-50/80 text-left">
+                      <DialogTitle className="text-lg font-bold text-slate-900">
+                        Create New Section
+                      </DialogTitle>
+                      <DialogDescription className="text-xs text-slate-500">
+                        Upload banner images and configure your homepage section cleanly.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="flex-1 overflow-y-auto px-6 py-5">
+                      <CreateSectionForm
+                        isModal={true}
+                        onSuccess={handleSectionCreated}
+                        onCancel={() => setShowCreateDialog(false)}
+                      />
+                    </div>
+                  </DialogContent>
+                </Dialog>
  </div>
  </div>
 
@@ -703,7 +702,7 @@ export default function SectionManagement({
  </Dialog>
 
  <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
- <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto premium-glass-dialog p-0 border-none">
+ <DialogContent className="sm:max-w-4xl w-[94vw] flex flex-col max-h-[86vh] overflow-y-auto bg-white rounded-2xl p-0 border border-slate-200 shadow-2xl">
  <div className="p-8 space-y-6">
  <DialogHeader>
  <DialogTitle className="text-2xl font-medium text-slate-900 dark:text-white">Edit Section</DialogTitle>
