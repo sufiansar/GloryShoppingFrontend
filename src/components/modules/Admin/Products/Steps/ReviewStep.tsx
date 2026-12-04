@@ -1,5 +1,7 @@
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import Image from "next/image";
+import RichTextViewer from "@/components/Shared/RichTextViewer";
+import { hasRichTextContent } from "@/lib/sanitizeHtml";
 
 interface ReviewStepProps {
   formData: any;
@@ -188,6 +190,17 @@ export default function ReviewStep({ formData, mode = "create" }: ReviewStepProp
                 </span>
               </div>
             </div>
+
+            {hasRichTextContent(formData.description) && (
+              <div className="p-5 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider pb-2 border-b border-gray-100 dark:border-slate-800">
+                  Description Preview
+                </p>
+                <div className="max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+                  <RichTextViewer content={formData.description} />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Thumbnail (5 cols) */}

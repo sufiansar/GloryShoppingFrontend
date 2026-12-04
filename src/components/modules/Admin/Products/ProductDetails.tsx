@@ -1,6 +1,8 @@
 "use client";
 
 import Image from"next/image";
+import RichTextViewer from "@/components/Shared/RichTextViewer";
+import { hasRichTextContent } from "@/lib/sanitizeHtml";
 import {
  Package,
  Tag,
@@ -226,7 +228,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
  )}
 
  {/* Detailed Descriptions (if length differs or simply show description) */}
- {product.description && (
+ {hasRichTextContent(product.description) && (
  <div className="space-y-4">
  <div className="flex items-center gap-3">
  <div className="h-8 w-8 rounded-xl bg-primary-custom/10 flex items-center justify-center">
@@ -235,11 +237,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
  <h2 className="text-sm font-medium text-slate-900 dark:text-white">Full Details</h2>
  </div>
  <div className="p-8 bg-white/50 dark:bg-slate-800/50 rounded-[2rem] border border-white/40">
- <div className="prose prose-slate dark:prose-invert max-w-none text-sm font-medium">
- <p className="whitespace-pre-wrap text-slate-700 dark:text-slate-300 leading-relaxed">
- {product.description}
- </p>
- </div>
+ <RichTextViewer content={product.description} />
  </div>
  </div>
  )}

@@ -13,6 +13,7 @@ import { useState } from"react";
 import { uploadMultipleImages } from"@/action/upload/upload.action";
 import { toast } from"sonner";
 import { cn } from"@/lib/utils";
+import RichTextEditor from "@/components/ui/rich-text-editor";
 
 interface BasicInfoStepProps {
  formData: any;
@@ -118,17 +119,17 @@ export default function BasicInfoStep({ formData, setFormData, handleChange, han
     </div>
 
     <div className="space-y-1.5">
-      <Label htmlFor="description" className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+      <Label className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
         Full Description
       </Label>
-      <Textarea
-        id="description"
-        name="description"
+      <p className="text-[11px] text-gray-500 dark:text-gray-400">
+        Format headings, lists, links, colors, and paragraphs — your exact formatting will appear on the product page.
+      </p>
+      <RichTextEditor
         value={formData.description}
-        onChange={handleChange}
-        placeholder="Complete description of the product benefits, how to use, etc..."
-        rows={3}
-        className="bg-white dark:bg-slate-800/60 rounded-xl border-gray-200 dark:border-slate-700 text-sm focus:border-[#ca428b] focus:ring-1 focus:ring-[#ca428b]"
+        onChange={(value) => setFormData((prev: any) => ({ ...prev, description: value }))}
+        placeholder="Complete description of the product benefits, how to use, texture, etc..."
+        minHeight={240}
       />
     </div>
 

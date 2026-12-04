@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Search, User, Menu } from "lucide-react";
-import { NavItem, navItems } from "@/components/Shared/NavItems/Navitems";
+import { NavItem } from "@/components/Shared/NavItems/Navitems";
+import { getPublicNavbarItems } from "@/action/navbar/navbar.action";
 import { getSession, useSession } from "next-auth/react";
 import UserMenu from "../Profile/ProfileForNavbar";
 import { MobileNav } from "./MobileNav";
@@ -64,7 +65,7 @@ const NavDropdown = ({ item }: { item: NavItem }) => {
           >
             {item.subItems?.map((subItem) => (
               <Link
-                key={subItem.title}
+                key={`${subItem.title}-${subItem.href}`}
                 href={subItem.href}
                 className="block text-center text-xs font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all py-2 px-2 rounded-md border border-white/10 hover:border-white/30"
               >
@@ -81,7 +82,10 @@ const NavDropdown = ({ item }: { item: NavItem }) => {
 // Main Navbar Component
 const Navbar = async () => {
   // const pathname = usePathname();
-  const userInfo = await getServerSession(authOptions);
+  const [userInfo, dynamicNavItems] = await Promise.all([
+    getServerSession(authOptions),
+    getPublicNavbarItems(),
+  ]);
 
   return (
     <header
@@ -92,7 +96,7 @@ const Navbar = async () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
-            <MobileNav />
+            <MobileNav items={dynamicNavItems} />
             {/* <Link href="/" className="ml-4 flex items-center space-x-2 md:ml-0">
               <span className="text-xl font-bold text-white">
                 Glory Shopping
@@ -104,7 +108,7 @@ const Navbar = async () => {
           <nav className="hidden md:flex items-center space-x-2">
             <NavigationMenu>
               <NavigationMenuList className="flex gap-2">
-                {navItems.map((item) => (
+                {dynamicNavItems.map((item) => (
                   <NavDropdown key={item.title} item={item} />
                 ))}
               </NavigationMenuList>

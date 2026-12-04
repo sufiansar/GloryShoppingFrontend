@@ -1,12 +1,12 @@
 "use client";
-import { navItems } from "@/components/Shared/NavItems/Navitems";
+import { NavItem, navItems as staticNavItems } from "@/components/Shared/NavItems/Navitems";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Plus, Minus, Home } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-export const MobileNav = () => {
+export const MobileNav = ({ items = staticNavItems }: { items?: NavItem[] }) => {
   const [open, setOpen] = useState(false);
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
@@ -21,7 +21,7 @@ export const MobileNav = () => {
   const isExpanded = (title: string) => expandedItems.includes(title);
 
   // Filter out HOME — accessible via logo; all categories including SKINCARE shown first
-  const menuItems = navItems.filter((item) => item.title !== "HOME");
+  const menuItems = items.filter((item) => item.title !== "HOME");
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -82,7 +82,7 @@ export const MobileNav = () => {
                         <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto">
                           {item.subItems.map((subItem) => (
                             <Link
-                              key={subItem.title}
+                              key={`${subItem.title}-${subItem.href}`}
                               href={subItem.href}
                               className="text-xs text-white/90 hover:text-white hover:bg-white/20 transition-all py-2 px-2 rounded-md text-center font-medium border border-white/10 hover:border-white/30"
                               onClick={() => setOpen(false)}
@@ -95,7 +95,7 @@ export const MobileNav = () => {
                         <div className="space-y-1 border-l-2 border-white/30 pl-3 max-h-60 overflow-y-auto">
                           {item.subItems.map((subItem) => (
                             <Link
-                              key={subItem.title}
+                              key={`${subItem.title}-${subItem.href}`}
                               href={subItem.href}
                               className="block text-sm text-white/90 hover:text-white hover:bg-white/10 transition-all py-1.5 px-2 rounded-md"
                               onClick={() => setOpen(false)}

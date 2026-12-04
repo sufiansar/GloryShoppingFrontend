@@ -137,6 +137,79 @@ export const fetchAllCategories = async (queryString?: string) => {
   }
 };
 
+export const getAllCategoriesComplete = async (searchTerm?: string) => {
+  try {
+    const pageLimit = 500;
+    const buildUrl = (pageNum: number) => {
+      const params = new URLSearchParams({
+        page: pageNum.toString(),
+        limit: pageLimit.toString(),
+      });
+      if (searchTerm && searchTerm.trim()) {
+        params.set("searchTerm", searchTerm.trim());
+      }
+      return `/category?${params.toString()}`;
+    };
+
+    const firstRes = await makeApiCall<any>(buildUrl(1), {
+      method: "GET",
+      cache: "no-store",
+    });
+
+    const firstList = Array.isArray(firstRes?.data)
+      ? firstRes.data
+      : Array.isArray(firstRes?.data?.data)
+      ? firstRes.data.data
+      : [];
+
+    const total = firstRes?.total ?? firstRes?.meta?.total ?? firstList.length;
+    const totalPages =
+      firstRes?.totalPages ??
+      firstRes?.meta?.totalPages ??
+      Math.max(1, Math.ceil(total / pageLimit));
+
+    let allCategories = [...firstList];
+
+    if (totalPages > 1) {
+      const pagePromises = [];
+      for (let p = 2; p <= totalPages; p++) {
+        pagePromises.push(
+          makeApiCall<any>(buildUrl(p), {
+            method: "GET",
+            cache: "no-store",
+          }),
+        );
+      }
+      const restResults = await Promise.all(pagePromises);
+      for (const res of restResults) {
+        const list = Array.isArray(res?.data)
+          ? res.data
+          : Array.isArray(res?.data?.data)
+          ? res.data.data
+          : [];
+        allCategories.push(...list);
+      }
+    }
+
+    // Deduplicate by id while preserving order
+    const seen = new Set<string>();
+    const uniqueCategories = allCategories.filter((c: any) => {
+      if (!c?.id || seen.has(c.id)) return false;
+      seen.add(c.id);
+      return true;
+    });
+
+    return {
+      success: true,
+      data: uniqueCategories,
+      total: uniqueCategories.length,
+    };
+  } catch (error) {
+    console.error("Error fetching complete categories list:", error);
+    return { success: false, data: [], message: "Failed to fetch categories" };
+  }
+};
+
 export const getAllProductByCategoryBySlug = async (
   slug: string,
   queryString?: string,

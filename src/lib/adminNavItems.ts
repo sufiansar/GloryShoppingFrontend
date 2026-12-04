@@ -108,6 +108,12 @@ export const adminNavItems: NavSection[] = [
         icon: "Truck",
         roles: ["SUPER_ADMIN", "ADMIN"],
       },
+      {
+        title: "Navbar Management",
+        href: "/admin/dashboard/navbar-management",
+        icon: "Menu",
+        roles: ["SUPER_ADMIN", "ADMIN"],
+      },
     ],
   },
 ];

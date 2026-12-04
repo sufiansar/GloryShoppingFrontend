@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import RichTextEditor from "@/components/ui/rich-text-editor";
 
 interface IngredientsStepProps {
   formData: any;
@@ -158,10 +159,11 @@ export default function IngredientsStep({ formData, setFormData }: IngredientsSt
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label>Description</Label>
-                  <Textarea
-                    placeholder="A soothing plant extract..."
+                  <RichTextEditor
                     value={newIngredient.description}
-                    onChange={(e) => setNewIngredient({ ...newIngredient, description: e.target.value })}
+                    onChange={(value) => setNewIngredient({ ...newIngredient, description: value })}
+                    placeholder="A soothing plant extract..."
+                    minHeight={150}
                   />
                 </div>
                 <div className="space-y-2">

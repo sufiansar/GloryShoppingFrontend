@@ -10,7 +10,7 @@ import ProductsPage from "./product/page";
 import { ChevronRight } from "lucide-react";
 import { Section } from "@/types/section.interface";
 import BestProductSlider from "@/components/modules/PublicProduct/NewArrivals";
-import { navItems } from "@/components/Shared/NavItems/Navitems";
+import { getPublicNavbarItems } from "@/action/navbar/navbar.action";
 import { getAllProductByCategory, getAllProducts } from "@/action/product/product.action";
 import { Category } from "@/types/categorys.interface";
 import Link from "next/link";
@@ -102,12 +102,17 @@ const PublicPage = async ({
 
   try {
     // Parallel data fetching for instant above-the-fold render
-    const [sectionsResponse, allCategoriesResult, bestProductsResult] =
-      await Promise.all([
-        getSections(),
-        fetchAllCategories("limit=100"),
-        getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc"),
-      ]);
+    const [
+      sectionsResponse,
+      allCategoriesResult,
+      bestProductsResult,
+      dynamicNavItems,
+    ] = await Promise.all([
+      getSections(),
+      fetchAllCategories("limit=100"),
+      getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc"),
+      getPublicNavbarItems(),
+    ]);
 
     const allSections = sectionsResponse?.data || [];
     const allCategories =
@@ -130,7 +135,7 @@ const PublicPage = async ({
 
     const heroSection: Section | undefined = heroSections[0];
 
-    const curatedNavItems = navItems.filter((item) =>
+    const curatedNavItems = dynamicNavItems.filter((item) =>
       [
         "SKINCARE",
         "PERFUME",

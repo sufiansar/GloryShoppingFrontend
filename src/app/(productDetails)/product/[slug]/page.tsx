@@ -37,9 +37,12 @@ export async function generateMetadata({
 
   const productUrl = `${siteUrl}/product/${slug}`;
   const title = `${product.name} | Glory Shopping BD`;
+  const stripHtml = (value?: string | null) =>
+    value ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "";
+
   const description =
     product.shortDesc ||
-    product.description ||
+    stripHtml(product.description) ||
     `Buy authentic ${product.name} at Glory Shopping BD. Best prices, authentic guarantee, and fast nationwide delivery in Bangladesh.`;
 
   const imageUrl = product.thumbleImage
@@ -125,13 +128,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
     process.env.NEXTAUTH_URL ||
     "https://gloryshoppingbd.com";
 
+  const stripSchemaHtml = (value?: string | null) =>
+    value ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "";
+
   // Google Schema.org Product structured data for Rich Snippets
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     image: product.thumbleImage ? [product.thumbleImage] : [],
-    description: product.shortDesc || product.description || product.name,
+    description: product.shortDesc || stripSchemaHtml(product.description) || product.name,
     sku: product.id || slug,
     brand: {
       "@type": "Brand",

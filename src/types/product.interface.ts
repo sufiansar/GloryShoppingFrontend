@@ -42,25 +42,33 @@ export interface Product {
   }[];
   ingredients?: {
     ingredient: {
+      id?: string;
       name: string;
-      description?: string;
+      description?: string | null;
+      benefits?: string | null;
+      sideEffects?: string | null;
+      usage?: string | null;
+      precautions?: string | null;
       isActive?: boolean;
-      safetyLevel: "SAFE" | "MODERATE" | "RESTRICTED" | "CAUTION" | "UNSAFE";
+      safetyLevel: "SAFE" | "MODERATE" | "RESTRICTED" | "CAUTION" | "UNSAFE" | "RISKY";
     };
   }[];
   brand?: {
     id?: string;
     name: string;
+    slug?: string;
     country?: string | null;
     logoUrl?: string | null;
   };
   category?: {
     id?: string;
     name: string;
+    slug?: string;
   };
   secondaryCategory?: {
     id?: string;
     name: string;
+    slug?: string;
   } | null;
 
   concerns?: {

@@ -132,6 +132,12 @@ export const superAdminNavItems: NavSection[] = [
         icon: "Ticket",
         roles: ["SUPER_ADMIN", "ADMIN"],
       },
+      {
+        title: "Navbar Management",
+        href: "/admin/dashboard/navbar-management",
+        icon: "Menu",
+        roles: ["SUPER_ADMIN", "ADMIN"],
+      },
     ],
   },
 ];

@@ -86,6 +86,62 @@ export const getAllBrand = async (queryString: string) => {
   }
 };
 
+export const getAllBrandsComplete = async () => {
+  try {
+    const pageLimit = 500;
+    const firstRes = await makeApiCall<any>(`/brand?page=1&limit=${pageLimit}`, {
+      method: "GET",
+      cache: "no-store",
+    });
+
+    const firstList = Array.isArray(firstRes?.data)
+      ? firstRes.data
+      : Array.isArray(firstRes?.data?.data)
+      ? firstRes.data.data
+      : [];
+
+    const total = firstRes?.total ?? firstRes?.meta?.total ?? firstList.length;
+    const totalPages =
+      firstRes?.totalPages ??
+      firstRes?.meta?.totalPages ??
+      Math.max(1, Math.ceil(total / pageLimit));
+
+    let allBrands = [...firstList];
+    if (totalPages > 1) {
+      const pagePromises = [];
+      for (let p = 2; p <= totalPages; p++) {
+        pagePromises.push(
+          makeApiCall<any>(`/brand?page=${p}&limit=${pageLimit}`, {
+            method: "GET",
+            cache: "no-store",
+          }),
+        );
+      }
+      const restResults = await Promise.all(pagePromises);
+      for (const res of restResults) {
+        const list = Array.isArray(res?.data)
+          ? res.data
+          : Array.isArray(res?.data?.data)
+          ? res.data.data
+          : [];
+        allBrands.push(...list);
+      }
+    }
+
+    const seen = new Set<string>();
+    const uniqueBrands = allBrands.filter((b: any) => {
+      if (!b?.id || seen.has(b.id)) return false;
+      seen.add(b.id);
+      return true;
+    });
+
+    return { success: true, data: uniqueBrands };
+  } catch (error) {
+    console.error("Error fetching complete brands list:", error);
+    return { success: false, data: [] };
+  }
+};
+
 // Get brand information by slug (frontend only)
 export const getBrandBySlug = async (slug: string) => {
   try {
