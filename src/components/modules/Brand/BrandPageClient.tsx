@@ -2,11 +2,19 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import ProductCard from "@/components/modules/PublicProduct/ProductCard";
-import { ChevronRight, ChevronLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft, SlidersHorizontal, Search, X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getAllProducts } from "@/action/product/product.action";
 import { getBrandBySlugWithProducts } from "@/action/brand/brand.action";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import {
   Select,
   SelectContent,
@@ -76,6 +84,12 @@ export default function BrandPageClient({
 
   const [products, setProducts] = useState<Product[]>(initialProducts || []);
   const [loading, setLoading] = useState(false);
+  const [mobileBrandSheetOpen, setMobileBrandSheetOpen] = useState(false);
+  const [brandSearch, setBrandSearch] = useState("");
+
+  const filteredBrands = brands.filter((brand) =>
+    brand.name.toLowerCase().includes(brandSearch.trim().toLowerCase())
+  );
 
   const [pagination, setPagination] = useState<PaginationState>({
     currentPage: initialPagination?.currentPage || (pageParam ? parseInt(pageParam, 10) : 1),
@@ -174,6 +188,7 @@ export default function BrandPageClient({
   const handleBrandClick = (brand: Brand | null) => {
     setSelectedBrand(brand);
     setPagination((prev) => ({ ...prev, currentPage: 1 }));
+    setMobileBrandSheetOpen(false);
 
     if (brand) {
       const slug = brand.slug || generateSlug(brand.name);
@@ -221,10 +236,124 @@ export default function BrandPageClient({
           </p>
         </div>
 
+        {/* Mobile Brand Selector (Compact Bar + Searchable Sheet) */}
+        <div className="lg:hidden mb-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <Sheet open={mobileBrandSheetOpen} onOpenChange={setMobileBrandSheetOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="h-10 px-4 rounded-xl border-pink-200 bg-pink-50/50 text-[#ca428b] hover:bg-pink-100/70 font-bold text-xs flex items-center gap-2 shrink-0"
+                >
+                  <SlidersHorizontal className="h-4 w-4" />
+                  <span>All Brands ({brands.length})</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[85vw] sm:w-[380px] p-0 flex flex-col">
+                <SheetHeader className="p-4 border-b border-gray-100">
+                  <SheetTitle className="text-left text-base font-bold text-gray-900">
+                    All Brands ({brands.length})
+                  </SheetTitle>
+                  <div className="relative mt-2">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <Input
+                      value={brandSearch}
+                      onChange={(e) => setBrandSearch(e.target.value)}
+                      placeholder="Search brand..."
+                      className="pl-9 h-9 text-sm rounded-xl border-gray-200"
+                    />
+                  </div>
+                </SheetHeader>
+                <div className="flex-1 overflow-y-auto p-3 space-y-1">
+                  <button
+                    onClick={() => handleBrandClick(null)}
+                    className={`w-full text-left px-3 py-2.5 rounded-xl transition-all text-xs font-bold ${
+                      selectedBrand === null
+                        ? "bg-[#ca428b] text-white shadow-xs"
+                        : "text-gray-700 hover:bg-pink-50/60 hover:text-[#ca428b]"
+                    }`}
+                  >
+                    All Brands
+                  </button>
+                  {filteredBrands.map((brand) => (
+                    <button
+                      key={brand.id}
+                      onClick={() => handleBrandClick(brand)}
+                      className={`w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-center gap-2.5 text-xs font-semibold ${
+                        selectedBrand?.id === brand.id
+                          ? "bg-[#ca428b] text-white shadow-xs"
+                          : "text-gray-700 hover:bg-pink-50/60 hover:text-[#ca428b]"
+                      }`}
+                    >
+                      {brand.logoUrl && (
+                        <img
+                          src={brand.logoUrl}
+                          alt={brand.name}
+                          className="w-4 h-4 object-contain shrink-0 rounded-xs"
+                        />
+                      )}
+                      <span className="truncate">{brand.name}</span>
+                    </button>
+                  ))}
+                  {filteredBrands.length === 0 && (
+                    <p className="text-center text-xs text-gray-400 py-6">
+                      No brands found
+                    </p>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
+
+            {selectedBrand && (
+              <button
+                onClick={() => handleBrandClick(null)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ca428b] text-white text-xs font-semibold max-w-[60%]"
+              >
+                <span className="truncate">{selectedBrand.name}</span>
+                <X className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            )}
+          </div>
+
+          {/* Horizontal Scrollable Brand Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button
+              onClick={() => handleBrandClick(null)}
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                selectedBrand === null
+                  ? "bg-[#ca428b] text-white border-[#ca428b]"
+                  : "bg-white text-gray-700 border-gray-200 hover:border-pink-200"
+              }`}
+            >
+              All
+            </button>
+            {brands.map((brand) => (
+              <button
+                key={brand.id}
+                onClick={() => handleBrandClick(brand)}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                  selectedBrand?.id === brand.id
+                    ? "bg-[#ca428b] text-white border-[#ca428b]"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-pink-200"
+                }`}
+              >
+                {brand.logoUrl && (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="w-3.5 h-3.5 object-contain shrink-0 rounded-xs"
+                  />
+                )}
+                <span>{brand.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Main Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* Brand Filter Sidebar */}
-          <aside className="lg:col-span-1">
+          {/* Brand Filter Sidebar (Desktop Only) */}
+          <aside className="hidden lg:block lg:col-span-1">
             <div className="sticky top-20 bg-white rounded-2xl shadow-sm border border-gray-100 p-4 max-h-[calc(100vh-100px)] overflow-y-auto">
               <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 mb-3 px-1">
                 All Brands ({brands.length})
@@ -274,7 +403,7 @@ export default function BrandPageClient({
               </div>
             ) : products.length > 0 ? (
               <div className="flex-1 flex flex-col">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
                   {products.map((product) => (
                     <ProductCard key={product.id} product={product as any} />
                   ))}
