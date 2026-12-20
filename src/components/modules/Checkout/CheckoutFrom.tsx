@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { useSession } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -118,6 +119,7 @@ export function CheckoutForm({
   directVariantId,
   directQuantity: initialDirectQuantity = 1,
 }: CheckoutFormProps) {
+  const { data: session } = useSession();
   const [isLoading, setIsLoading] = useState(false);
   const [selectedVariant, setSelectedVariant] = useState<string>(
     directVariantId || "",
@@ -212,11 +214,12 @@ export function CheckoutForm({
   useEffect(() => {
     if (hasTrackedBeginCheckout.current) return;
 
-    const fullName = form.getValues("name")?.trim() || "";
+    const fullName =
+      form.getValues("name")?.trim() || session?.user?.name?.trim() || "";
     const firstName = fullName.split(/\s+/)[0] || "";
     const userData = {
       first_name: firstName,
-      email: form.getValues("email") || "",
+      email: form.getValues("email") || session?.user?.email || "",
       phone_number: form.getValues("phone") || "",
     };
 
@@ -261,6 +264,7 @@ export function CheckoutForm({
     selectedVariant,
     directQuantity,
     form,
+    session,
   ]);
 
   // Get delivery charge based on zone from API, fallback to defaults
