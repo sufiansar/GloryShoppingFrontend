@@ -5,10 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, Suspense } from "react";
 import { trackPageView } from "@/lib/gtm";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const GTM_SERVER_URL = process.env.NEXT_PUBLIC_GTM_SERVER_URL
-  ? process.env.NEXT_PUBLIC_GTM_SERVER_URL.replace(/\/$/, "")
-  : "https://www.googletagmanager.com";
+const GTM_ID = "GTM-K9K4VHZ2";
 
 /**
  * Component to track pageviews automatically on SPA route changes
@@ -18,8 +15,6 @@ const GTMPageViewListener = () => {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!GTM_ID) return;
-
     const url = searchParams?.toString()
       ? `${pathname}?${searchParams.toString()}`
       : pathname;
@@ -31,39 +26,31 @@ const GTMPageViewListener = () => {
 };
 
 /**
- * Google Tag Manager component for tracking with Server-Side GTM support.
+ * Google Tag Manager component for tracking.
  */
 export const GoogleTagManager = () => {
-  if (!GTM_ID) return null;
-
   return (
     <>
       <Suspense fallback={null}>
         <GTMPageViewListener />
       </Suspense>
-      {/* Google Tag Manager - Script */}
+      {/* Google Tag Manager */}
       <Script
         id="gtm-script"
-        strategy="lazyOnload"
+        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        strategy="afterInteractive"
+      />
+      <Script
+        id="gtm-gtag-init"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','${GTM_ID}');
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
           `,
         }}
       />
-      {/* Google Tag Manager (noscript) - Fallback inside body */}
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-        />
-      </noscript>
     </>
   );
 };
