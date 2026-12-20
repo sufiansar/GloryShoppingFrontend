@@ -296,249 +296,316 @@ export default function CartPage() {
   }
 
   return (
-    <div
-      className="min-h-screen py-8 relative overflow-hidden"
-      style={{
-        background: `linear-gradient(135deg, #fff5f7 0%, #ffffff 100%)`,
-      }}
-    >
-      {/* Decorative background elements */}
-      <div
-        className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full blur-[120px] opacity-20"
-        style={{ backgroundColor: baseColor }}
-      />
-      <div
-        className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full blur-[120px] opacity-20"
-        style={{ backgroundColor: "#3b82f6" }}
-      />
+    <div className="min-h-screen bg-linear-to-b from-[#fff7fa] via-white to-[#fdf9fb] py-6 md:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Bar: Breadcrumb + 3-Step Bag Progress */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-pink-100/80">
+          <div className="flex items-center gap-2 text-xs sm:text-sm">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-slate-500 hover:text-[#ca428b] transition-colors font-medium"
+            >
+              <Home className="w-4 h-4 text-[#ca428b]" />
+              <span>Home</span>
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+            <span className="font-semibold text-slate-900">Shopping Bag</span>
+          </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-4">
+          {/* 3-Step Checkout Progress Pill */}
+          <div className="flex items-center gap-2 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ca428b] text-white shadow-xs">
+              <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
+                1
+              </span>
+              Bag
+            </span>
+            <span className="w-4 h-px bg-pink-200" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-400">
+              <span className="w-4 h-4 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">
+                2
+              </span>
+              Checkout
+            </span>
+            <span className="w-4 h-px bg-pink-200" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-400">
+              <span className="w-4 h-4 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">
+                3
+              </span>
+              Done
+            </span>
+          </div>
+        </div>
+
+        {/* Page Title & Continue Shopping */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+                Your Shopping Bag
+              </h1>
+              <Badge
+                className="rounded-full px-3 py-1 text-xs font-bold text-white border-none"
+                style={{ backgroundColor: baseColor }}
+              >
+                {cartItems.length}{" "}
+                {cartItems.length === 1 ? "Item" : "Items"}
+              </Badge>
+            </div>
+            <p className="text-sm text-slate-500 mt-1">
+              Review your selected products and adjust quantities before checkout.
+            </p>
+          </div>
+
           <Link
-            href="/"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] hover:bg-white/60 transition-all duration-300"
+            href="/product"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ca428b] hover:underline shrink-0"
           >
-            <Home
-              className="w-4 h-4"
-              style={{ color: baseColor }}
-            />
-            <span className="text-sm font-semibold text-slate-700">Home</span>
-            <ChevronRight className="w-4 h-4 text-slate-400" />
-            <span className="text-sm font-medium text-slate-500">Cart</span>
+            <span>Continue Shopping</span>
+            <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Header Section */}
-        <div className="mb-8 max-w-4xl mx-auto text-center">
-          <div className="relative inline-block mb-6">
-            <div
-              className="absolute inset-0 blur-2xl opacity-20 rounded-full"
-              style={{ backgroundColor: baseColor }}
-            />
-            <div className="relative bg-white/60 backdrop-blur-xl p-5 rounded-[2.5rem] border border-white/80 shadow-xl shadow-pink-500/5">
-              <ShoppingCart
-                className="h-10 w-10"
-                style={{ color: baseColor }}
-                strokeWidth={1.5}
-              />
-            </div>
-            <Badge
-              className="absolute -top-2 -right-2 h-8 w-8 flex items-center justify-center rounded-full border-2 border-white shadow-lg text-sm font-bold p-0"
-              style={{ background: baseColor }}
-            >
-              {cartItems.length}
-            </Badge>
-          </div>
-
-          <h1
-            className="text-4xl md:text-6xl font-black mb-4 tracking-tight"
-            style={{
-              background: `linear-gradient(to right, ${baseColor}, #db2777, #7c3aed)`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Your Shopping Bag
-          </h1>
-          <p className="text-slate-500 text-lg font-medium">
-            Review your selection and proceed to checkout
-          </p>
-        </div>
-
         {error && (
-          <div className="mb-8 max-w-xl mx-auto">
-            <div className="bg-red-50/80 backdrop-blur-sm border border-red-100 rounded-2xl p-4 flex items-center gap-3">
-              <AlertCircle className="h-5 w-5 text-red-500" />
-              <p className="text-sm font-medium text-red-700">{error}</p>
+          <div className="mb-6">
+            <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-center gap-3">
+              <AlertCircle className="h-5 w-5 text-rose-500 shrink-0" />
+              <p className="text-sm font-medium text-rose-700">{error}</p>
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 max-w-7xl mx-auto">
-          {/* Main Cart Content */}
-          <div className="xl:col-span-8 space-y-6">
-            {cartItems.map((item) => (
-              <div
-                key={item.id}
-                className="group relative bg-white/40 backdrop-blur-xl rounded-[2rem] border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] hover:bg-white/60 transition-all duration-500 overflow-hidden"
-              >
-                {/* Thin top accent bar */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {/* Left: Cart Items List */}
+          <div className="lg:col-span-8 space-y-4">
+            {cartItems.map((item) => {
+              const lineTotal = item.price * item.quantity;
+              const lineOriginal = item.originalPrice
+                ? item.originalPrice * item.quantity
+                : null;
+              const discountPct =
+                item.originalPrice && item.originalPrice > item.price
+                  ? Math.round(
+                      ((item.originalPrice - item.price) / item.originalPrice) *
+                        100,
+                    )
+                  : 0;
+
+              return (
                 <div
-                  className="absolute top-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ background: `linear-gradient(90deg, ${baseColor}, #db2777)` }}
-                />
+                  key={item.id}
+                  className="group relative bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#ca428b]/35 hover:shadow-md transition-all duration-300 overflow-hidden"
+                >
+                  {/* Subtle left accent bar on hover */}
+                  <div
+                    className="absolute inset-y-0 left-0 w-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    style={{ backgroundColor: baseColor }}
+                  />
 
-                <div className="p-6 md:p-8">
-                  <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-                    {/* Visual: Product Frame */}
-                    <div className="relative w-40 h-40 md:w-36 md:h-36 rounded-3xl overflow-hidden bg-white shadow-inner-lg shadow-pink-500/5 group/img p-2 border border-slate-100/50">
-                      <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                        <Image
-                          src={item.productImage}
-                          alt={item.productName}
-                          fill
-                          className="object-cover transition-transform duration-700 group-hover/img:scale-110"
-                        />
-                      </div>
-                    </div>
+                  <div className="p-4 sm:p-5 md:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6">
+                    {/* Product Thumbnail */}
+                    <Link
+                      href={`/product/${item.slug || item.productId}`}
+                      className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 shrink-0 mx-auto sm:mx-0"
+                    >
+                      <Image
+                        src={item.productImage}
+                        alt={item.productName}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </Link>
 
-                    {/* Content: Details & Actions */}
-                    <div className="flex-1 w-full text-center md:text-left">
-                      <div className="flex flex-col md:flex-row justify-between gap-4 mb-4">
-                        <div className="space-y-1">
+                    {/* Details + Controls */}
+                    <div className="flex-1 min-w-0 flex flex-col justify-between gap-4">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="min-w-0 space-y-1.5 text-center sm:text-left">
                           <Link href={`/product/${item.slug || item.productId}`}>
-                            <h3 className="text-xl md:text-2xl font-bold text-slate-800 hover:opacity-80 transition-opacity line-clamp-2">
+                            <h3 className="text-base sm:text-lg font-bold text-slate-900 hover:text-[#ca428b] transition-colors line-clamp-2">
                               {item.productName}
                             </h3>
                           </Link>
-                          <div className="flex items-center justify-center md:justify-start gap-4">
-                            <div className="flex items-center gap-1 text-slate-400">
+                          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-semibold">
                               <Shield className="w-3 h-3" />
-                              <span className="text-xs font-semibold uppercase tracking-wider">Authentic product</span>
-                            </div>
+                              100% Authentic
+                            </span>
+                            <span className="text-xs text-slate-400 font-medium">
+                              ৳{item.price.toFixed(2)} / unit
+                            </span>
                           </div>
                         </div>
 
-                        <div className="text-center md:text-right">
-                          <div className="text-2xl font-black" style={{ color: baseColor }}>
-                            ৳{(item.price * item.quantity).toFixed(2)}
+                        {/* Line Price */}
+                        <div className="text-center sm:text-right shrink-0">
+                          <div
+                            className="text-xl font-black tracking-tight"
+                            style={{ color: baseColor }}
+                          >
+                            ৳{lineTotal.toFixed(2)}
                           </div>
-                          {item.originalPrice && (
-                            <div className="flex items-center justify-center md:justify-end gap-2 mt-1">
-                              <span className="text-sm text-slate-300 line-through font-medium">
-                                ৳{(item.originalPrice * item.quantity).toFixed(2)}
+                          {lineOriginal && lineOriginal > lineTotal && (
+                            <div className="flex items-center justify-center sm:justify-end gap-1.5 mt-0.5">
+                              <span className="text-xs text-slate-400 line-through">
+                                ৳{lineOriginal.toFixed(2)}
                               </span>
-                              <Badge className="bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-50 font-bold text-[10px] py-0 px-2 h-5">
-                                -{Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)}%
-                              </Badge>
+                              {discountPct > 0 && (
+                                <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200/70">
+                                  -{discountPct}%
+                                </span>
+                              )}
                             </div>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-6 border-t border-slate-100/50">
-                        {/* Custom Robust Quantity Controller */}
-                        <div className="flex items-center bg-slate-100/50 p-1 rounded-2xl border border-slate-200/50">
+                      {/* Bottom Row: Quantity Stepper + Remove */}
+                      <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <div className="inline-flex items-center bg-slate-50 p-1 rounded-xl border border-slate-200/80">
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 rounded-xl hover:bg-white hover:shadow-sm transition-all text-slate-600"
-                            onClick={() => handleUpdateQuantity(item.productId, item.variantId, item.quantity - 1)}
+                            className="h-8 w-8 rounded-lg hover:bg-white hover:shadow-2xs text-slate-700 cursor-pointer"
+                            onClick={() =>
+                              handleUpdateQuantity(
+                                item.productId,
+                                item.variantId,
+                                item.quantity - 1,
+                              )
+                            }
                           >
-                            <Minus className="h-4 w-4" />
+                            <Minus className="h-3.5 w-3.5" />
                           </Button>
-                          <span className="w-12 text-center font-bold text-slate-800 text-lg">
+                          <span className="w-10 text-center font-bold text-slate-900 text-sm">
                             {item.quantity}
                           </span>
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-10 w-10 rounded-xl hover:bg-white hover:shadow-sm transition-all text-slate-600"
-                            onClick={() => handleUpdateQuantity(item.productId, item.variantId, item.quantity + 1)}
+                            className="h-8 w-8 rounded-lg hover:bg-white hover:shadow-2xs text-slate-700 cursor-pointer"
+                            onClick={() =>
+                              handleUpdateQuantity(
+                                item.productId,
+                                item.variantId,
+                                item.quantity + 1,
+                              )
+                            }
                           >
-                            <Plus className="h-4 w-4" />
+                            <Plus className="h-3.5 w-3.5" />
                           </Button>
                         </div>
 
-                        <div className="flex items-center gap-4">
-                          <Button
-                            variant="ghost"
-                            className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-2xl px-4 py-6 transition-all font-semibold flex items-center gap-2"
-                            onClick={() => handleRemoveItem(item.productId, item.variantId)}
-                          >
-                            <Trash2 className="h-5 w-5" />
-                            <span>Remove</span>
-                          </Button>
-                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl h-8 px-3 transition-colors font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                          onClick={() =>
+                            handleRemoveItem(item.productId, item.variantId)
+                          }
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Remove</span>
+                        </Button>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Right Section: Sidebar Summary */}
-          <div className="xl:col-span-4">
-            <div className="sticky top-24">
-              <div className="bg-white/60 backdrop-blur-2xl rounded-[2.5rem] border border-white border-b-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden">
-                <div className="p-8 md:p-10 space-y-8">
-                  <div>
-                    <h2 className="text-3xl font-black text-slate-800 tracking-tight">Summary</h2>
-                    <div className="h-1.5 w-12 rounded-full mt-2" style={{ backgroundColor: baseColor }} />
+          {/* Right: Order Summary Sidebar */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-24 space-y-4">
+              <div className="bg-white rounded-3xl border border-pink-100/90 shadow-sm overflow-hidden">
+                {/* Sleek Gradient Header Strip */}
+                <div
+                  className="px-6 py-4 text-white flex items-center justify-between"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #6b205a 0%, #ca428b 100%)",
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <ShoppingCart className="w-4 h-4" />
+                    <h2 className="text-base font-bold tracking-tight">
+                      Order Summary
+                    </h2>
+                  </div>
+                  <span className="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">
+                    {cartItems.length}{" "}
+                    {cartItems.length === 1 ? "item" : "items"}
+                  </span>
+                </div>
+
+                <div className="p-6 space-y-5">
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between items-center text-slate-600">
+                      <span>Bag Subtotal</span>
+                      <span className="font-semibold text-slate-900">
+                        ৳{subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center text-slate-600">
+                      <span>Delivery Charge</span>
+                      <span className="text-xs font-medium text-slate-400">
+                        Calculated at checkout
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center text-slate-500 font-medium">
-                      <span>Bag total</span>
-                      <span className="text-slate-800">৳{subtotal.toFixed(2)}</span>
+                  <div className="pt-4 border-t border-slate-100 flex items-baseline justify-between">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+                        Estimated Total
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        Taxes included where applicable
+                      </span>
                     </div>
-
-                    <div className="pt-6 border-t border-slate-100 flex justify-between items-end">
-                      <div className="space-y-1">
-                        <span className="text-sm font-bold text-slate-400 uppercase tracking-[0.1em]">Final amount</span>
-                        <div className="text-4xl font-black tracking-tighter text-slate-900">
-                          ৳{total.toFixed(2)}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <Button
-                      className="w-full h-16 text-lg font-bold text-white shadow-2xl hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] transition-all duration-500 transform hover:-translate-y-1 rounded-[1.5rem] group"
-                      style={{
-                        background: `linear-gradient(135deg, ${baseColor}, #db2777)`,
-                      }}
-                      asChild
+                    <div
+                      className="text-2xl sm:text-3xl font-black tracking-tight"
+                      style={{ color: baseColor }}
                     >
-                      <Link href="/checkout" className="flex items-center justify-center gap-3">
-                        Checkout Now
-                        <div className="bg-white/20 p-1 rounded-lg group-hover:bg-white/30 transition-colors">
-                          <ChevronRight className="h-5 w-5" />
-                        </div>
-                      </Link>
-                    </Button>
-
-                    <div className="mt-6 flex flex-col items-center gap-4 text-center">
-                      <p className="text-xs font-semibold text-slate-400 flex items-center gap-2">
-                        <Shield className="w-3 h-3" />
-                        SECURED TRANSACTION GUARANTEED
-                      </p>
+                      ৳{total.toFixed(2)}
                     </div>
+                  </div>
+
+                  <Button
+                    className="w-full h-12 text-sm sm:text-base font-bold text-white shadow-lg shadow-pink-500/20 hover:opacity-95 transition-all rounded-2xl group cursor-pointer"
+                    style={{
+                      background: `linear-gradient(135deg, ${baseColor}, #db2777)`,
+                    }}
+                    asChild
+                  >
+                    <Link
+                      href="/checkout"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span>Proceed to Checkout</span>
+                      <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </Button>
+
+                  <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-400">
+                    <Shield className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>100% Secure &amp; Encrypted Checkout</span>
                   </div>
                 </div>
               </div>
 
-              {/* Complementary Card: Fast Shipping Promo */}
-              <div className="mt-6 bg-linear-to-br from-indigo-500/5 to-purple-500/5 border border-white/40 backdrop-blur-md rounded-[2rem] p-6 flex items-center gap-4">
-                <div className="bg-white h-12 w-12 rounded-2xl flex items-center justify-center shadow-sm">
-                  <Shield className="w-6 h-6 text-indigo-500" strokeWidth={1.5} />
+              {/* Minimal Guarantee Strip */}
+              <div className="rounded-2xl bg-pink-50/70 border border-pink-100 p-4 flex items-center gap-3.5">
+                <div className="bg-white h-10 w-10 rounded-xl flex items-center justify-center border border-pink-100 shrink-0 text-[#ca428b]">
+                  <Shield className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-800">Premium Protection</h4>
-                  <p className="text-[10px] text-slate-500 font-medium leading-relaxed">Your order is protected by our global security policy.</p>
+                  <h4 className="text-xs font-bold text-slate-900">
+                    Glory Authentic Guarantee
+                  </h4>
+                  <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">
+                    Verified authentic products with fast nationwide delivery.
+                  </p>
                 </div>
               </div>
             </div>

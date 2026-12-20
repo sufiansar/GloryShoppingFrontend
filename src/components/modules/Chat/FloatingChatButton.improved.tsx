@@ -134,8 +134,18 @@ export function FloatingChatButtonImproved({
         return;
       }
     } catch (error: any) {
-      console.error("❌ Initialization failed:", error);
-      toast.error(error.message || "Support chat is temporarily unavailable.");
+      const msg = String(error?.message || "");
+      const isAuthError =
+        /invalid|expired|token|unauthorized|401/i.test(msg);
+
+      if (isAuthError) {
+        // Gracefully fall back to login selection screen without annoying error toast
+        storage.local.remove("isChatExpanded");
+        setView("selection");
+      } else {
+        console.error("❌ Initialization failed:", error);
+        toast.error(msg || "Support chat is temporarily unavailable.");
+      }
     } finally {
       setIsInitializing(false);
       isInitializingRef.current = false;

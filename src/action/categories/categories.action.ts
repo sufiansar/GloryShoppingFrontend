@@ -126,10 +126,9 @@ export const fetchAllCategories = async (queryString?: string) => {
     }
     const result = await makeApiCall<any>(`/category?${builtQueryString}`, {
       method: "GET",
-      next: { revalidate: 60 },
+      next: { revalidate: 300 },
     });
 
-    console.log("[fetchAllCategories] API Result:", result);
     return result;
   } catch (error) {
     console.error("Error fetching categories:", error);

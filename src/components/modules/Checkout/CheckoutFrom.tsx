@@ -428,99 +428,147 @@ export function CheckoutForm({
       <form
         id="checkout-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="min-h-screen py-8 px-4 bg-slate-50/50"
+        className="min-h-screen bg-linear-to-b from-[#fff7fa] via-white to-[#fdf9fb] py-6 md:py-10 px-4"
       >
         <div className="max-w-7xl mx-auto">
-          {/* Back to Home Indicator */}
-          <div className="mb-8">
-            <a
-              href="/"
-              className="group inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-all duration-300 border border-slate-200"
-              style={{
-                boxShadow: `0 4px 12px ${baseColor}20`,
-              }}
-            >
-              <Home
-                className="w-4 h-4 transition-transform group-hover:-translate-x-1"
-                style={{ color: baseColor }}
-                strokeWidth={2}
-              />
-              <span className="text-sm font-medium text-slate-700">
-                Back to Home
+          {/* Top Bar: Breadcrumb + 3-Step Progress */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-pink-100/80">
+            <div className="flex items-center gap-2 text-xs sm:text-sm">
+              <a
+                href="/"
+                className="inline-flex items-center gap-1.5 text-slate-500 hover:text-[#ca428b] transition-colors font-medium"
+              >
+                <Home className="w-4 h-4 text-[#ca428b]" />
+                <span>Home</span>
+              </a>
+              <span className="text-slate-300">/</span>
+              <a
+                href="/cart"
+                className="text-slate-500 hover:text-[#ca428b] transition-colors font-medium"
+              >
+                Cart
+              </a>
+              <span className="text-slate-300">/</span>
+              <span className="font-semibold text-slate-900">Checkout</span>
+            </div>
+
+            {/* 3-Step Checkout Progress Pill */}
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              <a
+                href="/cart"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 transition-colors"
+              >
+                <CheckCircle className="w-3.5 h-3.5" />
+                Bag
+              </a>
+              <span className="w-4 h-px bg-pink-200" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ca428b] text-white shadow-xs">
+                <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">
+                  2
+                </span>
+                Checkout
               </span>
-            </a>
+              <span className="w-4 h-px bg-pink-200" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-400">
+                <span className="w-4 h-4 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">
+                  3
+                </span>
+                Done
+              </span>
+            </div>
           </div>
 
-          <div className="mb-10 text-center max-w-2xl mx-auto">
-            <h1
-              className="text-4xl md:text-5xl font-black mb-3 tracking-tighter"
-              style={{ color: baseColor }}
-            >
-              Complete Your Order
-            </h1>
-            <p className="text-slate-400 text-sm font-bold uppercase tracking-widest leading-relaxed">
-              Finalize your purchase with our secure checkout
-            </p>
+          {/* Page Title */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+                Complete Your Order
+              </h1>
+              <p className="text-sm text-slate-500 mt-1">
+                Confirm your delivery zone, shipping details, and review your order total.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs font-semibold w-fit">
+              <Lock className="w-3.5 h-3.5" />
+              <span>SSL Secured Checkout</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             {/* Left Column - Order Details */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-8 space-y-6">
               {/* Checkout Type Selector - Only show if both modes are available */}
               {cartItems.length > 0 && availableVariants.length === 0 && (
-                <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
+                <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                  <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/60">
+                    <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                      <ShoppingCart
+                        className="h-4 w-4"
+                        style={{ color: baseColor }}
+                      />
                       Checkout Method
                     </CardTitle>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="p-4 sm:p-5">
                     <FormField
                       control={form.control}
                       name="checkoutType"
                       render={({ field }) => (
-                        <FormItem className="space-y-3">
+                        <FormItem>
                           <FormControl>
                             <RadioGroup
                               onValueChange={field.onChange}
                               defaultValue={field.value}
-                              className="flex flex-col space-y-1"
+                              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                             >
-                              <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="CART" id="cart" />
-                                <Label
-                                  htmlFor="cart"
-                                  className="cursor-pointer"
-                                >
-                                  <div className="flex items-center gap-2">
+                              <Label
+                                htmlFor="cart"
+                                className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                                  field.value === "CART"
+                                    ? "border-[#ca428b] bg-pink-50/50"
+                                    : "border-slate-200 hover:border-slate-300 bg-white"
+                                }`}
+                              >
+                                <div className="flex items-center gap-3">
+                                  <RadioGroupItem value="CART" id="cart" />
+                                  <div className="flex items-center gap-2 font-semibold text-sm text-slate-800">
                                     <ShoppingCart
                                       className="h-4 w-4"
                                       style={{ color: baseColor }}
                                     />
                                     <span>Checkout from Cart</span>
-                                    {cartItems.length > 0 && (
-                                      <Badge variant="secondary">
-                                        {cartItems.length} items
-                                      </Badge>
-                                    )}
                                   </div>
-                                </Label>
-                              </div>
-                              <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="DIRECT" id="direct" />
-                                <Label
-                                  htmlFor="direct"
-                                  className="cursor-pointer"
-                                >
-                                  <div className="flex items-center gap-2">
+                                </div>
+                                {cartItems.length > 0 && (
+                                  <Badge
+                                    variant="secondary"
+                                    className="bg-pink-100 text-[#ca428b] border-none font-bold text-xs"
+                                  >
+                                    {cartItems.length}{" "}
+                                    {cartItems.length === 1 ? "item" : "items"}
+                                  </Badge>
+                                )}
+                              </Label>
+
+                              <Label
+                                htmlFor="direct"
+                                className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                                  field.value === "DIRECT"
+                                    ? "border-[#ca428b] bg-pink-50/50"
+                                    : "border-slate-200 hover:border-slate-300 bg-white"
+                                }`}
+                              >
+                                <div className="flex items-center gap-3">
+                                  <RadioGroupItem value="DIRECT" id="direct" />
+                                  <div className="flex items-center gap-2 font-semibold text-sm text-slate-800">
                                     <Package
                                       className="h-4 w-4"
                                       style={{ color: baseColor }}
                                     />
                                     <span>Direct Purchase</span>
                                   </div>
-                                </Label>
-                              </div>
+                                </div>
+                              </Label>
                             </RadioGroup>
                           </FormControl>
                           <FormMessage />
@@ -534,44 +582,41 @@ export function CheckoutForm({
               {/* Product Selection for Direct Checkout */}
               {watchCheckoutType === "DIRECT" &&
                 availableVariants.length > 0 && (
-                  <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl">
-                    <CardHeader className="pb-4">
-                      <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
+                  <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                    <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/60">
+                      <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                        <Package
+                          className="h-4 w-4"
+                          style={{ color: baseColor }}
+                        />
                         Product Details
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-6">
+                    <CardContent className="p-5 space-y-4">
                       {availableVariants.length === 1 ? (
-                        // Single variant - show as display only
-                        <div
-                          className="p-6 rounded-2xl bg-white border border-slate-100"
-                        >
-                          <div className="flex justify-between items-start mb-4">
-                            <div>
-                               <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 inline-block">Direct Purchase</span>
-                              <h3
-                                className="font-black text-2xl tracking-tighter"
-                                style={{ color: baseColor }}
-                              >
-                                {availableVariants[0].productName}
-                              </h3>
-                              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                                SKU: {availableVariants[0].name}
-                              </p>
-                            </div>
-                            <div className="text-right">
-                              <p
-                                className="text-3xl font-black tracking-tighter"
-                                style={{ color: baseColor }}
-                              >
-                                ৳{availableVariants[0].price}
-                              </p>
-                            </div>
+                        <div className="p-4 sm:p-5 rounded-xl bg-pink-50/35 border border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div>
+                            <span className="inline-block px-2 py-0.5 rounded-full bg-pink-100 text-[#ca428b] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                              Direct Purchase
+                            </span>
+                            <h3 className="font-bold text-lg sm:text-xl text-slate-900">
+                              {availableVariants[0].productName}
+                            </h3>
+                            <p className="text-xs font-mono text-slate-500 mt-0.5">
+                              SKU: {availableVariants[0].name}
+                            </p>
+                          </div>
+                          <div className="sm:text-right shrink-0">
+                            <p
+                              className="text-2xl font-black tracking-tight"
+                              style={{ color: baseColor }}
+                            >
+                              ৳{availableVariants[0].price}
+                            </p>
                           </div>
                         </div>
                       ) : (
-                        // Multiple variants - show selector
-                        <div>
+                        <div className="space-y-1.5">
                           <Label htmlFor="variant-select">
                             Product Variant
                           </Label>
@@ -579,17 +624,20 @@ export function CheckoutForm({
                             value={selectedVariant}
                             onValueChange={setSelectedVariant}
                           >
-                            <SelectTrigger id="variant-select">
+                            <SelectTrigger
+                              id="variant-select"
+                              className="h-11 rounded-xl"
+                            >
                               <SelectValue placeholder="Select a product variant" />
                             </SelectTrigger>
                             <SelectContent>
                               {availableVariants.map((variant) => (
                                 <SelectItem key={variant.id} value={variant.id}>
-                                  <div className="flex justify-between items-center w-full">
+                                  <div className="flex justify-between items-center w-full gap-4">
                                     <span>
                                       {variant.productName} - {variant.name}
                                     </span>
-                                    <span className="text-slate-500">
+                                    <span className="text-slate-500 font-semibold">
                                       ৳{variant.price}
                                     </span>
                                   </div>
@@ -601,15 +649,18 @@ export function CheckoutForm({
                       )}
 
                       {selectedVariant && (
-                        <div>
-                          <Label htmlFor="quantity">Quantity</Label>
-                        <div className="flex items-center justify-between p-4 rounded-2xl bg-white/50 border border-white shadow-sm mt-4">
-                          <Label htmlFor="quantity" className="text-xs font-black uppercase tracking-widest text-slate-500">Order Quantity</Label>
-                          <div className="flex items-center gap-4">
+                        <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                          <Label
+                            htmlFor="quantity"
+                            className="text-xs font-bold uppercase tracking-wider text-slate-600"
+                          >
+                            Order Quantity
+                          </Label>
+                          <div className="inline-flex items-center bg-white p-1 rounded-xl border border-slate-200">
                             <Button
                               type="button"
-                              className="w-10 h-10 rounded-xl border-slate-100 hover:bg-pink-50 hover:text-pink-600 transition-colors"
-                              variant="outline"
+                              className="w-8 h-8 rounded-lg hover:bg-pink-50 hover:text-[#ca428b] border-none cursor-pointer"
+                              variant="ghost"
                               size="icon"
                               onClick={() =>
                                 setDirectQuantity(
@@ -620,11 +671,16 @@ export function CheckoutForm({
                             >
                               -
                             </Button>
-                            <span className="text-lg font-black w-8 text-center" style={{ color: baseColor }}>{directQuantity}</span>
+                            <span
+                              className="text-sm font-black w-10 text-center"
+                              style={{ color: baseColor }}
+                            >
+                              {directQuantity}
+                            </span>
                             <Button
                               type="button"
-                              className="w-10 h-10 rounded-xl border-slate-100 hover:bg-pink-50 hover:text-pink-600 transition-colors"
-                              variant="outline"
+                              className="w-8 h-8 rounded-lg hover:bg-pink-50 hover:text-[#ca428b] border-none cursor-pointer"
+                              variant="ghost"
                               size="icon"
                               onClick={() =>
                                 setDirectQuantity(directQuantity + 1)
@@ -634,7 +690,6 @@ export function CheckoutForm({
                             </Button>
                           </div>
                         </div>
-                        </div>
                       )}
                     </CardContent>
                   </Card>
@@ -642,38 +697,46 @@ export function CheckoutForm({
 
               {/* Cart Items Display for Cart Checkout */}
               {watchCheckoutType === "CART" && cartItems.length > 0 && (
-                <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
+                <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                  <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/60 flex flex-row items-center justify-between">
+                    <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                      <ShoppingCart
+                        className="h-4 w-4"
+                        style={{ color: baseColor }}
+                      />
                       Cart Items
                     </CardTitle>
+                    <Badge
+                      variant="secondary"
+                      className="bg-pink-50 text-[#ca428b] border border-pink-100 font-bold text-xs"
+                    >
+                      {cartItems.length}{" "}
+                      {cartItems.length === 1 ? "item" : "items"}
+                    </Badge>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="p-4 sm:p-5">
                     <div className="space-y-3">
                       {cartItems.map((item, index) => (
                         <div
                           key={item.variantId || index}
-                          className="flex items-center justify-between p-5 bg-white rounded-2xl border border-slate-100"
+                          className="flex items-center justify-between gap-4 p-4 bg-slate-50/60 hover:bg-pink-50/25 rounded-xl border border-slate-200/70 transition-colors"
                         >
-                          <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center font-black text-slate-300 text-xs">
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center font-bold text-[#ca428b] text-xs shrink-0 shadow-2xs">
                               {index + 1}
                             </div>
-                            <div>
-                              <p
-                                className="font-black text-lg tracking-tight"
-                                style={{ color: baseColor }}
-                              >
+                            <div className="min-w-0">
+                              <p className="font-bold text-sm sm:text-base text-slate-900 truncate">
                                 {item.productName || "Product"}
                               </p>
-                              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+                              <p className="text-xs text-slate-500 mt-0.5">
                                 Qty: {item.quantity} × ৳{item.price?.toFixed(2)}
                               </p>
                             </div>
                           </div>
-                          <div className="text-right">
+                          <div className="text-right shrink-0">
                             <p
-                              className="font-black text-xl tracking-tighter"
+                              className="font-black text-base sm:text-lg tracking-tight"
                               style={{ color: baseColor }}
                             >
                               ৳{((item.price || 0) * item.quantity).toFixed(2)}
@@ -687,83 +750,96 @@ export function CheckoutForm({
               )}
 
               {/* Delivery Zone Selection */}
-              <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
+              <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/60">
+                  <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                    <Truck className="h-4 w-4" style={{ color: baseColor }} />
                     Delivery Zone
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4 sm:p-5">
                   <FormField
                     control={form.control}
                     name="deliveryZone"
                     render={({ field }) => (
-                      <FormItem className="space-y-3">
+                      <FormItem>
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex flex-col space-y-1"
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                           >
-                            <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent cursor-pointer">
-                              <div className="flex items-center space-x-2">
+                            <Label
+                              htmlFor="inside-dhaka"
+                              className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                                field.value === "INSIDE_DHAKA"
+                                  ? "border-[#ca428b] bg-pink-50/50"
+                                  : "border-slate-200 hover:border-slate-300 bg-white"
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
                                 <RadioGroupItem
                                   value="INSIDE_DHAKA"
                                   id="inside-dhaka"
+                                  className="mt-1"
                                 />
-                                  <Label
-                                    htmlFor="inside-dhaka"
-                                    className="cursor-pointer"
-                                  >
-                                    <div>
-                                      <p className="font-medium">
-                                        {shippingConfigs.find(c => c.zoneName === "INSIDE_DHAKA")?.description || "Inside Dhaka"}
-                                      </p>
-                                      <p className="text-sm text-slate-500">
-                                        {shippingConfigs.find(c => c.zoneName === "INSIDE_DHAKA")?.description ? "Dhaka City Corporation areas" : "Dhaka City Corporation areas"}
-                                      </p>
-                                    </div>
-                                  </Label>
-                                </div>
-                                <div className="text-right">
-                                  <p
-                                    className="font-semibold"
-                                    style={{ color: baseColor }}
-                                  >
-                                    ৳{shippingConfigs.find(c => c.zoneName === "INSIDE_DHAKA")?.charge ?? DEFAULT_DELIVERY_CHARGES.INSIDE_DHAKA}
+                                <div>
+                                  <p className="font-bold text-sm text-slate-900">
+                                    {shippingConfigs.find(
+                                      (c) => c.zoneName === "INSIDE_DHAKA",
+                                    )?.description || "Inside Dhaka"}
+                                  </p>
+                                  <p className="text-xs text-slate-500 mt-0.5">
+                                    Dhaka City Corporation areas
                                   </p>
                                 </div>
-                            </div>
+                              </div>
+                              <span
+                                className="font-black text-base shrink-0 ml-2"
+                                style={{ color: baseColor }}
+                              >
+                                ৳
+                                {shippingConfigs.find(
+                                  (c) => c.zoneName === "INSIDE_DHAKA",
+                                )?.charge ?? DEFAULT_DELIVERY_CHARGES.INSIDE_DHAKA}
+                              </span>
+                            </Label>
 
-                            <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent cursor-pointer">
-                              <div className="flex items-center space-x-2">
+                            <Label
+                              htmlFor="outside-dhaka"
+                              className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                                field.value === "OUTSIDE_DHAKA"
+                                  ? "border-[#ca428b] bg-pink-50/50"
+                                  : "border-slate-200 hover:border-slate-300 bg-white"
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
                                 <RadioGroupItem
                                   value="OUTSIDE_DHAKA"
                                   id="outside-dhaka"
+                                  className="mt-1"
                                 />
-                                  <Label
-                                    htmlFor="outside-dhaka"
-                                    className="cursor-pointer"
-                                  >
-                                    <div>
-                                      <p className="font-medium">
-                                        {shippingConfigs.find(c => c.zoneName === "OUTSIDE_DHAKA")?.description || "Outside Dhaka"}
-                                      </p>
-                                      <p className="text-sm text-slate-500">
-                                        {shippingConfigs.find(c => c.zoneName === "OUTSIDE_DHAKA")?.description ? "Other cities and districts" : "Other cities and districts"}
-                                      </p>
-                                    </div>
-                                  </Label>
-                                </div>
-                                <div className="text-right">
-                                  <p
-                                    className="font-semibold"
-                                    style={{ color: baseColor }}
-                                  >
-                                    ৳{shippingConfigs.find(c => c.zoneName === "OUTSIDE_DHAKA")?.charge ?? DEFAULT_DELIVERY_CHARGES.OUTSIDE_DHAKA}
+                                <div>
+                                  <p className="font-bold text-sm text-slate-900">
+                                    {shippingConfigs.find(
+                                      (c) => c.zoneName === "OUTSIDE_DHAKA",
+                                    )?.description || "Outside Dhaka"}
+                                  </p>
+                                  <p className="text-xs text-slate-500 mt-0.5">
+                                    Other cities and districts
                                   </p>
                                 </div>
-                            </div>
+                              </div>
+                              <span
+                                className="font-black text-base shrink-0 ml-2"
+                                style={{ color: baseColor }}
+                              >
+                                ৳
+                                {shippingConfigs.find(
+                                  (c) => c.zoneName === "OUTSIDE_DHAKA",
+                                )?.charge ?? DEFAULT_DELIVERY_CHARGES.OUTSIDE_DHAKA}
+                              </span>
+                            </Label>
                           </RadioGroup>
                         </FormControl>
                         <FormMessage />
@@ -774,26 +850,29 @@ export function CheckoutForm({
               </Card>
 
               {/* Delivery Information Form */}
-               <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
+              <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                <CardHeader className="pb-3 border-b border-slate-100 bg-slate-50/60">
+                  <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                    <MapPin className="h-4 w-4" style={{ color: baseColor }} />
                     Shipping Details
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-8">
+                <CardContent className="p-5 space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name *</FormLabel>
+                          <FormLabel className="text-xs font-semibold text-slate-700">
+                            Full Name *
+                          </FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                               <Input
                                 placeholder="John Doe"
-                                className="pl-9"
+                                className="pl-10 h-11 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
                                 {...field}
                               />
                             </div>
@@ -808,13 +887,15 @@ export function CheckoutForm({
                       name="phone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Phone Number *</FormLabel>
+                          <FormLabel className="text-xs font-semibold text-slate-700">
+                            Phone Number *
+                          </FormLabel>
                           <FormControl>
                             <div className="relative">
-                              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                              <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                               <Input
                                 placeholder="017XXXXXXXX"
-                                className="pl-9"
+                                className="pl-10 h-11 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
                                 {...field}
                               />
                             </div>
@@ -830,19 +911,19 @@ export function CheckoutForm({
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>
+                        <FormLabel className="text-xs font-semibold text-slate-700">
                           Email Address{" "}
-                          <span className="text-slate-400 text-xs font-normal">
+                          <span className="text-slate-400 font-normal">
                             (Optional)
                           </span>
                         </FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
                             <Input
                               type="email"
                               placeholder="john@example.com"
-                              className="pl-9"
+                              className="pl-10 h-11 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
                               {...field}
                             />
                           </div>
@@ -857,13 +938,15 @@ export function CheckoutForm({
                     name="address"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Delivery Address *</FormLabel>
+                        <FormLabel className="text-xs font-semibold text-slate-700">
+                          Delivery Address *
+                        </FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Home className="absolute left-3 top-3 text-slate-400 w-4 h-4" />
+                            <Home className="absolute left-3.5 top-3.5 text-slate-400 w-4 h-4" />
                             <Textarea
-                              placeholder="123 Main St, Apt 4B"
-                              className="min-h-20 pl-9"
+                              placeholder="House, Road, Area, Apartment"
+                              className="min-h-20 pl-10 pt-3 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
                               {...field}
                             />
                           </div>
@@ -879,9 +962,15 @@ export function CheckoutForm({
                       name="city"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>City</FormLabel>
+                          <FormLabel className="text-xs font-semibold text-slate-700">
+                            City
+                          </FormLabel>
                           <FormControl>
-                            <Input placeholder="Dhaka" {...field} />
+                            <Input
+                              placeholder="Dhaka"
+                              className="h-11 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
+                              {...field}
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -893,14 +982,18 @@ export function CheckoutForm({
                       name="postalCode"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>
+                          <FormLabel className="text-xs font-semibold text-slate-700">
                             Postal Code{" "}
-                            <span className="text-slate-400 text-xs font-normal">
+                            <span className="text-slate-400 font-normal">
                               (Optional)
                             </span>
                           </FormLabel>
                           <FormControl>
-                            <Input placeholder="1212" {...field} />
+                            <Input
+                              placeholder="1212"
+                              className="h-11 rounded-xl border-slate-200 focus-visible:ring-[#ca428b]/25"
+                              {...field}
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -912,276 +1005,303 @@ export function CheckoutForm({
             </div>
 
             {/* Right Column - Order Summary */}
-            <div className="space-y-6">
-              <Card className="shadow-xs border-slate-100 bg-white overflow-hidden rounded-3xl sticky top-6">
-                <CardHeader className="pb-6">
-                  <CardTitle className="text-sm font-black uppercase tracking-widest" style={{ color: baseColor }}>
-                    Order Summary
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {/* Items Summary */}
-                  <div>
-                    <h3 className="font-semibold mb-2">
-                      {watchCheckoutType === "CART"
-                        ? `Items (${cartItems.length})`
-                        : "Item Details"}
-                    </h3>
-                    <div className="space-y-2">
-                      {watchCheckoutType === "CART"
-                        ? cartItems.map((item, index) => (
-                            <div
-                              key={index}
-                              className="flex justify-between text-sm"
-                            >
-                              <span className="truncate max-w-37.5">
-                                {item.productName || "Product"}
-                                <span className="text-slate-500 ml-1">
-                                  ×{item.quantity}
-                                </span>
-                              </span>
-                              <span>
-                                ৳
-                                {((item.price || 0) * item.quantity).toFixed(2)}
-                              </span>
-                            </div>
-                          ))
-                        : selectedVariant && (
-                            <div className="flex justify-between text-sm">
-                              <span>
-                                {
-                                  availableVariants.find(
-                                    (v) => v.id === selectedVariant,
-                                  )?.productName
-                                }
-                                <span className="text-slate-500 ml-1">
-                                  ×{directQuantity}
-                                </span>
-                              </span>
-                              <span>৳{productTotal.toFixed(2)}</span>
-                            </div>
-                          )}
-                    </div>
-                  </div>
-
-                  <div className="py-2 border-t border-dashed border-slate-200" />
-
-                  {/* Coupon Code Section */}
-                  <div className="space-y-3">
+            <div className="lg:col-span-4 space-y-5">
+              <div className="sticky top-24 space-y-5">
+                <Card className="shadow-sm border border-pink-100/90 bg-white overflow-hidden rounded-3xl">
+                  {/* Gradient Header Strip matching Cart */}
+                  <div
+                    className="px-6 py-4 text-white flex items-center justify-between"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #6b205a 0%, #ca428b 100%)",
+                    }}
+                  >
                     <div className="flex items-center gap-2">
-                      <Ticket className="w-4 h-4 text-slate-400" />
-                      <span className="text-xs font-black uppercase tracking-wider text-slate-700">
-                        Have a Coupon?
-                      </span>
+                      <ShoppingCart className="w-4 h-4" />
+                      <h2 className="text-base font-bold tracking-tight">
+                        Order Summary
+                      </h2>
                     </div>
-
-                    {appliedCoupon ? (
-                      <div className="flex items-center justify-between p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-2xl">
-                        <div className="flex items-center gap-2.5">
-                          <Tag className="w-4 h-4 text-emerald-600" />
-                          <div>
-                            <span className="font-bold text-xs text-emerald-800 tracking-wide">
-                              {appliedCoupon.coupon.code}
-                            </span>
-                            <span className="ml-2 text-[11px] font-semibold text-emerald-600">
-                              (-৳{appliedCoupon.discountAmount.toFixed(2)})
-                            </span>
-                          </div>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={handleRemoveCoupon}
-                          className="h-7 w-7 p-0 text-slate-400 hover:text-red-500 hover:bg-white rounded-full cursor-pointer"
-                          title="Remove coupon"
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ) : (
-                      <div className="flex gap-2">
-                        <Input
-                          placeholder="Enter coupon code"
-                          value={couponInput}
-                          onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                          className="uppercase text-xs font-semibold h-10 rounded-xl"
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") {
-                              e.preventDefault();
-                              handleApplyCoupon();
-                            }
-                          }}
-                        />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handleApplyCoupon}
-                          disabled={isApplyingCoupon || !couponInput.trim()}
-                          className="h-10 px-4 text-xs font-bold shrink-0 rounded-xl hover:bg-slate-50 cursor-pointer"
-                        >
-                          {isApplyingCoupon ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : (
-                            "Apply"
-                          )}
-                        </Button>
-                      </div>
-                    )}
+                    <span className="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">
+                      {watchCheckoutType === "CART"
+                        ? `${cartItems.length} ${cartItems.length === 1 ? "item" : "items"}`
+                        : `${directQuantity} ${directQuantity === 1 ? "item" : "items"}`}
+                    </span>
                   </div>
 
-                  <div className="py-2 border-t border-dashed border-slate-200" />
-
-                  {/* Pricing Breakdown */}
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-center text-sm font-bold text-slate-500 uppercase tracking-widest">
-                      <span>Subtotal</span>
-                      <span className="text-slate-900 font-black">৳{productTotal.toFixed(2)}</span>
+                  <CardContent className="p-6 space-y-5">
+                    {/* Items Summary */}
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                        {watchCheckoutType === "CART"
+                          ? `Items (${cartItems.length})`
+                          : "Item Details"}
+                      </h3>
+                      <div className="space-y-2">
+                        {watchCheckoutType === "CART"
+                          ? cartItems.map((item, index) => (
+                              <div
+                                key={index}
+                                className="flex justify-between items-center text-sm gap-2"
+                              >
+                                <span className="truncate text-slate-700 font-medium">
+                                  {item.productName || "Product"}
+                                  <span className="text-slate-400 ml-1">
+                                    ×{item.quantity}
+                                  </span>
+                                </span>
+                                <span className="font-semibold text-slate-900 shrink-0">
+                                  ৳
+                                  {((item.price || 0) * item.quantity).toFixed(2)}
+                                </span>
+                              </div>
+                            ))
+                          : selectedVariant && (
+                              <div className="flex justify-between items-center text-sm gap-2">
+                                <span className="truncate text-slate-700 font-medium">
+                                  {
+                                    availableVariants.find(
+                                      (v) => v.id === selectedVariant,
+                                    )?.productName
+                                  }
+                                  <span className="text-slate-400 ml-1">
+                                    ×{directQuantity}
+                                  </span>
+                                </span>
+                                <span className="font-semibold text-slate-900 shrink-0">
+                                  ৳{productTotal.toFixed(2)}
+                                </span>
+                              </div>
+                            )}
+                      </div>
                     </div>
 
-                    {discountAmount > 0 && (
-                      <div className="flex justify-between items-center text-emerald-600 font-bold text-sm">
-                        <div className="flex items-center gap-1.5">
-                          <Tag className="w-3.5 h-3.5" />
-                          <span>Coupon Discount</span>
-                        </div>
-                        <span>-৳{discountAmount.toFixed(2)}</span>
-                      </div>
-                    )}
+                    <div className="border-t border-dashed border-slate-200" />
 
-                    <div className="flex justify-between items-center">
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">Shipping</span>
-                        <span className="text-[11px] font-bold text-slate-600">
-                          {watchDeliveryZone === "INSIDE_DHAKA"
-                            ? "Inside Dhaka delivery"
-                            : "Outside Dhaka delivery"}
+                    {/* Coupon Code Section */}
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <Ticket className="w-3.5 h-3.5 text-[#ca428b]" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                          Have a Coupon?
                         </span>
                       </div>
-                      <span className="text-slate-900 font-black">৳{deliveryCharge.toFixed(2)}</span>
+
+                      {appliedCoupon ? (
+                        <div className="flex items-center justify-between p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+                          <div className="flex items-center gap-2">
+                            <Tag className="w-4 h-4 text-emerald-600" />
+                            <div>
+                              <span className="font-bold text-xs text-emerald-800">
+                                {appliedCoupon.coupon.code}
+                              </span>
+                              <span className="ml-1.5 text-xs font-semibold text-emerald-600">
+                                (-৳{appliedCoupon.discountAmount.toFixed(2)})
+                              </span>
+                            </div>
+                          </div>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={handleRemoveCoupon}
+                            className="h-7 w-7 p-0 text-slate-400 hover:text-rose-500 hover:bg-white rounded-full cursor-pointer"
+                            title="Remove coupon"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex gap-2">
+                          <Input
+                            placeholder="Enter coupon code"
+                            value={couponInput}
+                            onChange={(e) =>
+                              setCouponInput(e.target.value.toUpperCase())
+                            }
+                            className="uppercase text-xs font-semibold h-10 rounded-xl border-slate-200"
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleApplyCoupon();
+                              }
+                            }}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={handleApplyCoupon}
+                            disabled={isApplyingCoupon || !couponInput.trim()}
+                            className="h-10 px-4 text-xs font-bold shrink-0 rounded-xl border-pink-200 text-[#ca428b] hover:bg-pink-50 cursor-pointer"
+                          >
+                            {isApplyingCoupon ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              "Apply"
+                            )}
+                          </Button>
+                        </div>
+                      )}
                     </div>
-                    
-                    <div className="py-2 border-t border-dashed border-slate-200" />
-                    
-                    <div className="flex flex-col gap-1">
-                      <div className="flex justify-between items-end">
-                        <span className="text-xs font-black text-slate-900 uppercase tracking-widest">Total Amount</span>
-                        <span 
-                          className="text-4xl font-black tracking-tighter"
-                          style={{ 
-                            background: `linear-gradient(135deg, ${baseColor}, #db2777)`,
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent",
-                            backgroundClip: "text"
-                          }}
+
+                    <div className="border-t border-dashed border-slate-200" />
+
+                    {/* Pricing Breakdown */}
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-slate-500 font-medium">
+                          Subtotal
+                        </span>
+                        <span className="text-slate-900 font-bold">
+                          ৳{productTotal.toFixed(2)}
+                        </span>
+                      </div>
+
+                      {discountAmount > 0 && (
+                        <div className="flex justify-between items-center text-emerald-600 font-semibold text-sm">
+                          <div className="flex items-center gap-1.5">
+                            <Tag className="w-3.5 h-3.5" />
+                            <span>Coupon Discount</span>
+                          </div>
+                          <span>-৳{discountAmount.toFixed(2)}</span>
+                        </div>
+                      )}
+
+                      <div className="flex justify-between items-center text-sm">
+                        <div>
+                          <span className="text-slate-500 font-medium block">
+                            Shipping
+                          </span>
+                          <span className="text-[11px] text-slate-400">
+                            {watchDeliveryZone === "INSIDE_DHAKA"
+                              ? "Inside Dhaka delivery"
+                              : "Outside Dhaka delivery"}
+                          </span>
+                        </div>
+                        <span className="text-slate-900 font-bold">
+                          ৳{deliveryCharge.toFixed(2)}
+                        </span>
+                      </div>
+
+                      <div className="border-t border-slate-100 pt-3 flex items-baseline justify-between">
+                        <div>
+                          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                            Total Amount
+                          </span>
+                          <span className="text-[11px] text-slate-400">
+                            Inclusive of all taxes
+                          </span>
+                        </div>
+                        <span
+                          className="text-2xl sm:text-3xl font-black tracking-tight"
+                          style={{ color: baseColor }}
                         >
                           ৳{grandTotal.toFixed(2)}
                         </span>
                       </div>
-                      <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest text-right">Inclusive of all taxes</p>
                     </div>
-                  </div>
 
-                  <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
-                    <p className="text-[10px] font-bold text-slate-500 leading-relaxed uppercase tracking-wider">
-                      Secured by SSL Encryption. Your order is safe with us.
-                    </p>
-                  </div>
-                </CardContent>
-                <CardFooter className="pt-6">
-                  <Button
-                    type="submit"
-                    form="checkout-form"
-                    className="w-full shadow-lg hover:shadow-xl transition-all duration-300"
-                    size="lg"
-                    style={{
-                      background: `linear-gradient(135deg, ${baseColor}, #db2777)`,
-                    }}
-                    disabled={
-                      isLoading ||
-                      (watchCheckoutType === "CART" &&
-                        cartItems.length === 0) ||
-                      (watchCheckoutType === "DIRECT" && !selectedVariant)
-                    }
-                  >
-                    {isLoading ? (
-                      <>
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        Processing Your Order...
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="mr-2 h-5 w-5" />
-                        Place Order - ৳{grandTotal.toFixed(2)}
-                      </>
-                    )}
-                  </Button>
-                </CardFooter>
-              </Card>
+                    <Button
+                      type="submit"
+                      form="checkout-form"
+                      className="w-full h-12 rounded-2xl text-sm sm:text-base font-bold text-white shadow-lg shadow-pink-500/20 hover:opacity-95 transition-all cursor-pointer"
+                      style={{
+                        background: `linear-gradient(135deg, ${baseColor}, #db2777)`,
+                      }}
+                      disabled={
+                        isLoading ||
+                        (watchCheckoutType === "CART" &&
+                          cartItems.length === 0) ||
+                        (watchCheckoutType === "DIRECT" && !selectedVariant)
+                      }
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Processing Your Order...
+                        </>
+                      ) : (
+                        <>
+                          <CreditCard className="mr-2 h-4 w-4" />
+                          Place Order - ৳{grandTotal.toFixed(2)}
+                        </>
+                      )}
+                    </Button>
 
-              {/* Delivery Info Card */}
-              <Card className="shadow-lg border-0 bg-white/80 backdrop-blur overflow-hidden">
-                <div
-                  className="h-2 w-full"
-                  style={{
-                    background: `linear-gradient(90deg, ${baseColor}, #db2777)`,
-                  }}
-                />
-                <CardHeader>
-                  <CardTitle
-                    className="flex items-center gap-2"
-                    style={{ color: baseColor }}
-                  >
-                    <Truck className="h-5 w-5" />
-                    Delivery Info
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Zone</span>
-                    <span>
-                      {watchDeliveryZone === "INSIDE_DHAKA"
-                        ? "Inside Dhaka"
-                        : "Outside Dhaka"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Charge</span>
-                    <span>৳{deliveryCharge.toFixed(2)}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Estimated Time</span>
-                    <span>
-                      {watchDeliveryZone === "INSIDE_DHAKA"
-                        ? "1-2 business days"
-                        : "3-5 business days"}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Tracking</span>
-                    <span>Available after shipping</span>
-                  </div>
-                </CardContent>
-              </Card>
-              {/* Trust & Benefits Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { icon: ShieldCheck, title: "100% Authentic" },
-                  { icon: Lock, title: "Secure Payment" },
-                  { icon: Clock, title: "Fast Delivery" },
-                  { icon: CheckCircle, title: "Expert Support" }
-                ].map((item, idx) => (
-                  <div 
-                    key={idx} 
-                    className="p-4 rounded-2xl bg-white border border-slate-100 flex flex-col items-center text-center gap-2 group transition-all hover:bg-slate-50"
-                  >
-                    <item.icon className="w-5 h-5" style={{ color: baseColor }} />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 leading-tight">
-                      {item.title}
-                    </span>
-                  </div>
-                ))}
+                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 font-medium">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                      <span>Secured by SSL Encryption</span>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Delivery Info Card */}
+                <Card className="shadow-xs border border-slate-200/80 bg-white overflow-hidden rounded-2xl">
+                  <CardHeader className="py-3.5 px-5 border-b border-slate-100 bg-slate-50/60">
+                    <CardTitle
+                      className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider"
+                      style={{ color: baseColor }}
+                    >
+                      <Truck className="h-4 w-4" />
+                      Delivery Info
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-5 space-y-2.5 text-xs sm:text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Zone</span>
+                      <span className="font-semibold text-slate-800">
+                        {watchDeliveryZone === "INSIDE_DHAKA"
+                          ? "Inside Dhaka"
+                          : "Outside Dhaka"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Charge</span>
+                      <span className="font-semibold text-slate-800">
+                        ৳{deliveryCharge.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Estimated Time</span>
+                      <span className="font-semibold text-slate-800">
+                        {watchDeliveryZone === "INSIDE_DHAKA"
+                          ? "1-2 business days"
+                          : "3-5 business days"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">Tracking</span>
+                      <span className="font-semibold text-slate-800">
+                        Available after shipping
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Trust & Benefits Grid */}
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { icon: ShieldCheck, title: "100% Authentic" },
+                    { icon: Lock, title: "Secure Payment" },
+                    { icon: Clock, title: "Fast Delivery" },
+                    { icon: CheckCircle, title: "Expert Support" },
+                  ].map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-2.5 shadow-2xs"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-pink-50 flex items-center justify-center shrink-0">
+                        <item.icon
+                          className="w-4 h-4"
+                          style={{ color: baseColor }}
+                        />
+                      </div>
+                      <span className="text-xs font-semibold text-slate-700 leading-tight">
+                        {item.title}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

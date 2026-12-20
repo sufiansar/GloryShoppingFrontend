@@ -77,7 +77,7 @@ export const getAllProducts = async (queryString: string) => {
 
     const result = await makeApiCall<any>(`/product?${builtQueryString}`, {
       method: "GET",
-      next: { revalidate: 60, tags: ["products"] },
+      next: { revalidate: 300, tags: ["products"] },
     });
 
     return result;
@@ -216,14 +216,14 @@ export const getAllProductByCategory = async (
       `/product/category/${categoryId}?${builtQueryString}`,
       {
         method: "GET",
-        next: { revalidate: 60 },
+        next: { revalidate: 300 },
       },
     );
 
     return result;
   } catch (error) {
     console.error("Error fetching products by category:", error);
-    throw new Error("Failed to fetch products by category");
+    return { data: [] };
   }
 };
 

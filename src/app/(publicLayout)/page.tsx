@@ -22,9 +22,11 @@ const normalizeKey = (val?: string) =>
 const MainCategoryGroup = async ({
   mainItem,
   allCategories,
+  productPool,
 }: {
   mainItem: any;
   allCategories: Category[];
+  productPool: any[];
 }) => {
   const mainSlug = mainItem.href?.split("/").pop() || "";
   const normalizedMainSlug = normalizeKey(mainSlug);
@@ -64,6 +66,13 @@ const MainCategoryGroup = async ({
 
   if (categoryIds.length === 0) return null;
 
+  const categoryIdSet = new Set(categoryIds);
+  const categoryNameSet = new Set(
+    [mainCategory?.name, ...subCategories.map((c) => c.name)]
+      .filter(Boolean)
+      .map((n) => normalizeKey(n)),
+  );
+
   const showcaseCategory: Category = mainCategory || {
     id: categoryIds[0],
     name: mainItem.title,
@@ -71,17 +80,38 @@ const MainCategoryGroup = async ({
   };
 
   try {
-    const productResponses = await Promise.all(
-      categoryIds.map((id) => getAllProductByCategory("limit=15", id)),
-    );
+    // Fast path: reuse products already fetched in the single home product pool
+    const poolMatches = productPool.filter((p: any) => {
+      if (p?.categoryId && categoryIdSet.has(p.categoryId)) return true;
+      if (p?.secondaryCategoryId && categoryIdSet.has(p.secondaryCategoryId))
+        return true;
+      if (p?.category?.id && categoryIdSet.has(p.category.id)) return true;
+      if (p?.categoryName && categoryNameSet.has(normalizeKey(p.categoryName)))
+        return true;
+      return false;
+    });
 
-    const allProducts = productResponses.flatMap(
-      (res) => res?.data?.data || res?.data || [],
-    );
+    let combinedProducts = [...poolMatches];
+
+    // Only fetch extra category endpoints when pool doesn't have enough items for this section
+    if (combinedProducts.length < 8) {
+      const settled = await Promise.allSettled(
+        categoryIds
+          .slice(0, 6)
+          .map((id) => getAllProductByCategory("limit=12", id)),
+      );
+
+      const extraProducts = settled.flatMap((res) =>
+        res.status === "fulfilled"
+          ? res.value?.data?.data || res.value?.data || []
+          : [],
+      );
+      combinedProducts = [...combinedProducts, ...extraProducts];
+    }
 
     const uniqueProducts = Array.from(
-      new Map(allProducts.map((p) => [p.id, p])).values(),
-    );
+      new Map(combinedProducts.map((p) => [p.id, p])).values(),
+    ).slice(0, 20);
 
     if (uniqueProducts.length === 0) return null;
 
@@ -130,23 +160,25 @@ const PublicPage = async ({
   const limit = params.limit || "15";
 
   try {
-    // Parallel data fetching for instant above-the-fold render
+    // Parallel data fetching for instant above-the-fold render (single product pool shared across sections)
     const [
       sectionsResponse,
       allCategoriesResult,
-      bestProductsResult,
+      productPoolResult,
       dynamicNavItems,
     ] = await Promise.all([
       getSections(),
       fetchAllCategories("limit=1000"),
-      getAllProducts("limit=15&sortBy=createdAt&sortOrder=desc"),
+      getAllProducts("limit=120&sortBy=createdAt&sortOrder=desc"),
       getPublicNavbarItems(),
     ]);
 
     const allSections = sectionsResponse?.data || [];
     const allCategories =
       allCategoriesResult?.data?.data || allCategoriesResult?.data || [];
-    const initialBestProducts = bestProductsResult?.data || [];
+    const productPool =
+      productPoolResult?.data?.data || productPoolResult?.data || [];
+    const initialBestProducts = productPool.slice(0, 15);
 
     const heroSections = allSections
       .filter(
@@ -234,6 +266,7 @@ const PublicPage = async ({
               <MainCategoryGroup
                 mainItem={mainItem}
                 allCategories={allCategories}
+                productPool={productPool}
               />
             </Suspense>
           ))}
@@ -260,7 +293,9 @@ const PublicPage = async ({
           </div>
         </div>
 
-        <ProductsPage searchParams={Promise.resolve({ ...params, limit })} />
+        <Suspense fallback={<CategoryGroupSkeleton />}>
+          <ProductsPage searchParams={Promise.resolve({ ...params, limit })} />
+        </Suspense>
       </main>
     );
   } catch (error) {

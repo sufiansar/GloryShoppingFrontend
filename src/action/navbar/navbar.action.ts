@@ -39,7 +39,7 @@ export const getPublicNavbarItems = async (): Promise<NavItem[]> => {
   try {
     const res = await makeApiCall<any>("/navbar", {
       method: "GET",
-      next: { revalidate: 60 },
+      next: { revalidate: 300 },
     });
 
     const data = res?.data;
