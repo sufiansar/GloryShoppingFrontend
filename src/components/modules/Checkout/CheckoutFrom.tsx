@@ -127,6 +127,7 @@ export function CheckoutForm({
   const [couponInput, setCouponInput] = useState("");
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const hasTrackedBeginCheckout = React.useRef(false);
 
   const handleApplyCoupon = async () => {
     if (!couponInput.trim()) {
@@ -175,7 +176,7 @@ export function CheckoutForm({
     toast.info("Coupon removed");
   };
 
-  // Fetch shipping configurations & track begin_checkout
+  // Fetch shipping configurations
   useEffect(() => {
     const fetchShipping = async () => {
       const result = await getShippingConfigs();
@@ -184,19 +185,6 @@ export function CheckoutForm({
       }
     };
     fetchShipping();
-
-    // GTM begin_checkout tracking
-    if (cartItems.length > 0) {
-      trackBeginCheckout(
-        cartItems.map((item) => ({
-          item_id: item.variantId || item.id || "",
-          item_name: item.productName || "Product",
-          price: item.price || 0,
-          quantity: item.quantity,
-        })),
-        cartItems.reduce((sum, item) => sum + (item.price || 0) * item.quantity, 0)
-      );
-    }
   }, []);
 
   const baseColor = "oklch(52.801% 0.15987 344.323)";
@@ -219,6 +207,61 @@ export function CheckoutForm({
 
   const watchCheckoutType = form.watch("checkoutType");
   const watchDeliveryZone = form.watch("deliveryZone");
+
+  // Track GTM begin_checkout for both CART and DIRECT (Buy Now) checkouts
+  useEffect(() => {
+    if (hasTrackedBeginCheckout.current) return;
+
+    const fullName = form.getValues("name")?.trim() || "";
+    const firstName = fullName.split(/\s+/)[0] || "";
+    const userData = {
+      first_name: firstName,
+      email: form.getValues("email") || "",
+      phone_number: form.getValues("phone") || "",
+    };
+
+    if (watchCheckoutType === "CART" && cartItems.length > 0) {
+      hasTrackedBeginCheckout.current = true;
+      trackBeginCheckout(
+        cartItems.map((item) => ({
+          item_id: item.variantId || item.id || "",
+          item_name: item.productName || "Product",
+          price: item.price || 0,
+          quantity: item.quantity,
+        })),
+        cartItems.reduce((sum, item) => sum + (item.price || 0) * item.quantity, 0),
+        "BDT",
+        userData,
+      );
+    } else if (watchCheckoutType === "DIRECT" && availableVariants.length > 0) {
+      const targetVariant =
+        availableVariants.find((v) => v.id === selectedVariant) ||
+        availableVariants[0];
+      if (targetVariant) {
+        hasTrackedBeginCheckout.current = true;
+        trackBeginCheckout(
+          [
+            {
+              item_id: targetVariant.id,
+              item_name: targetVariant.productName || targetVariant.name,
+              price: targetVariant.price || 0,
+              quantity: directQuantity || 1,
+            },
+          ],
+          (targetVariant.price || 0) * (directQuantity || 1),
+          "BDT",
+          userData,
+        );
+      }
+    }
+  }, [
+    watchCheckoutType,
+    cartItems,
+    availableVariants,
+    selectedVariant,
+    directQuantity,
+    form,
+  ]);
 
   // Get delivery charge based on zone from API, fallback to defaults
   const deliveryCharge = React.useMemo(() => {
@@ -340,11 +383,16 @@ export function CheckoutForm({
                   quantity: directQuantity,
                 }));
 
+        const fullName = values.name?.trim() || "";
+        const firstName = fullName.split(/\s+/)[0] || "";
+
         trackPurchase({
           transaction_id: order.id || (order as any)._id || String(Date.now()),
           value: order.amount || grandTotal,
+          shipping: deliveryCharge,
           currency: "BDT",
           items: purchaseItems,
+          user_first_name: firstName,
           user_email: values.email || "",
           user_phone: values.phone || "",
         });

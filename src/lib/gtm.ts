@@ -11,6 +11,12 @@ export interface GTMItem {
   quantity?: number;
 }
 
+export interface GTMUserData {
+  first_name?: string;
+  email?: string;
+  phone_number?: string;
+}
+
 export interface GTMPurchaseDetails {
   transaction_id: string;
   value: number;
@@ -18,6 +24,7 @@ export interface GTMPurchaseDetails {
   shipping?: number;
   currency?: string;
   items: GTMItem[];
+  user_first_name?: string;
   user_email?: string;
   user_phone?: string;
 }
@@ -94,12 +101,22 @@ export const trackRemoveFromCart = (item: GTMItem, currency: string = "BDT") => 
 /**
  * Track GA4 begin_checkout event
  */
-export const trackBeginCheckout = (items: GTMItem[], totalValue: number, currency: string = "BDT") => {
+export const trackBeginCheckout = (
+  items: GTMItem[],
+  totalValue: number,
+  currency: string = "BDT",
+  userData?: GTMUserData,
+) => {
   sendGTMEvent("begin_checkout", {
     ecommerce: {
       currency,
       value: totalValue,
       items,
+    },
+    user_data: {
+      first_name: userData?.first_name || "",
+      email: userData?.email || "",
+      phone_number: userData?.phone_number || "",
     },
   });
 };
@@ -118,6 +135,7 @@ export const trackPurchase = (details: GTMPurchaseDetails) => {
       items: details.items,
     },
     user_data: {
+      first_name: details.user_first_name || "",
       email: details.user_email || "",
       phone_number: details.user_phone || "",
     },
