@@ -216,9 +216,8 @@ export function CheckoutForm({
 
     const fullName =
       form.getValues("name")?.trim() || session?.user?.name?.trim() || "";
-    const firstName = fullName.split(/\s+/)[0] || "";
     const userData = {
-      first_name: firstName,
+      first_name: fullName,
       email: form.getValues("email") || session?.user?.email || "",
       phone_number: form.getValues("phone") || "",
     };
@@ -388,7 +387,6 @@ export function CheckoutForm({
                 }));
 
         const fullName = values.name?.trim() || "";
-        const firstName = fullName.split(/\s+/)[0] || "";
 
         trackPurchase({
           transaction_id: order.id || (order as any)._id || String(Date.now()),
@@ -396,7 +394,7 @@ export function CheckoutForm({
           shipping: deliveryCharge,
           currency: "BDT",
           items: purchaseItems,
-          user_first_name: firstName,
+          user_first_name: fullName,
           user_email: values.email || "",
           user_phone: values.phone || "",
         });
