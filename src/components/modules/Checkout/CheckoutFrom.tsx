@@ -220,6 +220,8 @@ export function CheckoutForm({
       first_name: fullName,
       email: form.getValues("email") || session?.user?.email || "",
       phone_number: form.getValues("phone") || "",
+      city: form.getValues("city")?.trim() || "",
+      postal_code: form.getValues("postalCode")?.trim() || "",
     };
 
     if (watchCheckoutType === "CART" && cartItems.length > 0) {
@@ -397,6 +399,8 @@ export function CheckoutForm({
           user_first_name: fullName,
           user_email: values.email || "",
           user_phone: values.phone || "",
+          user_city: values.city?.trim() || "",
+          user_postal_code: values.postalCode?.trim() || "",
         });
       } catch (gtmErr) {
         console.error("GTM purchase tracking error:", gtmErr);

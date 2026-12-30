@@ -15,6 +15,8 @@ export interface GTMUserData {
   first_name?: string;
   email?: string;
   phone_number?: string;
+  city?: string;
+  postal_code?: string;
 }
 
 export interface GTMPurchaseDetails {
@@ -27,6 +29,8 @@ export interface GTMPurchaseDetails {
   user_first_name?: string;
   user_email?: string;
   user_phone?: string;
+  user_city?: string;
+  user_postal_code?: string;
 }
 
 declare global {
@@ -117,6 +121,8 @@ export const trackBeginCheckout = (
       first_name: userData?.first_name || "",
       email: userData?.email || "",
       phone_number: userData?.phone_number || "",
+      city: userData?.city || "",
+      postal_code: userData?.postal_code || "",
     },
   });
 };
@@ -138,6 +144,8 @@ export const trackPurchase = (details: GTMPurchaseDetails) => {
       first_name: details.user_first_name || "",
       email: details.user_email || "",
       phone_number: details.user_phone || "",
+      city: details.user_city || "",
+      postal_code: details.user_postal_code || "",
     },
   });
 };
