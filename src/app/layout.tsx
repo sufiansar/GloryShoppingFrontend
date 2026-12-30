@@ -138,7 +138,7 @@ export default function RootLayout({
       <body className="antialiased min-h-screen">
         <AuthProviders>
           <Suspense fallback={null}>
-            <FacebookPixel />
+            {/* <FacebookPixel /> */}
             <GoogleTagManager />
             <TokenSyncProvider>
               <SocketProvider>
